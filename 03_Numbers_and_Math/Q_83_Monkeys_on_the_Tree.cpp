@@ -51,9 +51,17 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MONKEYS ON THE TREE
+// ────────────────────────────────────────────────────────────────────────────
+// Monkey ya k bananas khata hai ya j peanuts.
+// Utre = m / k + p / j. Kuch bacha (m % k ya p % j) to ek aur (sirf EK).
+// Negative count ya k, j <= 0 -> INVALID INPUT.
+// COMPLEX: Time O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     long long n, k, j, m, p;
@@ -63,6 +71,7 @@ int main() {
         return 0;
     }
     long long down = m / k + p / j;
-    if (m % k || p % j) down++;
+    if (m % k || p % j) down++;                        // leftovers wala ek monkey
     cout << "Number of Monkeys left on the Tree:" << max(0LL, n - down) << "\n";
+    return 0;
 }
