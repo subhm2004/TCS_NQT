@@ -40,23 +40,36 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <map>
-#include <set>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// RADIANT GEMSTONES — kitne letters HAR string me hain
+// ────────────────────────────────────────────────────────────────────────────
+// Har string ke UNIQUE letters lo (set), aur har letter ka count badhao.
+// Jis letter ka count = n, wo har string me hai.
+// COMPLEX: Time O(total letters)  |  Space O(26)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── countGems: har string me aane wale letters ki ginti ─────────────────────
+//   1) Har string ka set<char> — ek string me letter ek hi baar gino
+//   2) cnt[c]++
+//   3) cnt[c] == n wale gino
+int countGems(const vector<string> &words) {
+    map<char, int> cnt;
+    for (auto &s : words)
+        for (char c : set<char>(s.begin(), s.end())) cnt[c]++;
+    int ans = 0;
+    for (auto &[c, k] : cnt)
+        if (k == (int)words.size()) ans++;
+    return ans;
+}
 
 int main() {
     int n;
     cin >> n;
-    map<char, int> cnt;
-    for (int i = 0; i < n; i++) {
-        string s;
-        cin >> s;
-        for (char c : set<char>(s.begin(), s.end())) cnt[c]++;
-    }
-    int ans = 0;
-    for (auto &[c, k] : cnt)
-        if (k == n) ans++;
-    cout << ans << "\n";
+    vector<string> words(n);
+    for (auto &s : words) cin >> s;
+    cout << countGems(words) << "\n";
+    return 0;
 }
