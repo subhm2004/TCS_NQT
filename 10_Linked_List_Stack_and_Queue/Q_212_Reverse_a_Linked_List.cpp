@@ -43,13 +43,36 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// REVERSE A LINKED LIST — teen pointer
+// ────────────────────────────────────────────────────────────────────────────
+// prev = null, cur = head. Har kadam: next yaad rakho, cur->next = prev (link ulta),
+// prev aur cur ek kadam aage. End me prev = naya head.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 struct Node {
     int val;
     Node *next;
 };
+
+// ── reverseList: links ulte, naya head return ───────────────────────────────
+//   1) prev = null, cur = head
+//   2) next = cur->next, cur->next = prev
+//   3) prev = cur, cur = next
+Node *reverseList(Node *head) {
+    Node *prev = nullptr, *cur = head;
+    while (cur) {
+        Node *next = cur->next;                        // aage ka raasta yaad
+        cur->next = prev;                              // link ulta
+        prev = cur;
+        cur = next;
+    }
+    return prev;
+}
 
 int main() {
     int n;
@@ -59,19 +82,12 @@ int main() {
         int x;
         cin >> x;
         Node *t = new Node{x, nullptr};
-        if (!head)
-            head = tail = t;
+        if (!head) head = tail = t;
         else {
-            tail->next = t;
+            tail->next = t;                            // end me jodo
             tail = t;
         }
     }
-    Node *prev = nullptr, *cur = head;
-    while (cur) {
-        Node *next = cur->next;
-        cur->next = prev;
-        prev = cur;
-        cur = next;
-    }
-    for (Node *p = prev; p; p = p->next) cout << p->val << " ";
+    for (Node *p = reverseList(head); p; p = p->next) cout << p->val << " ";
+    return 0;
 }
