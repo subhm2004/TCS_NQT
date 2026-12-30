@@ -50,23 +50,39 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MERGE INTERVALS — start se sort, greedy merge
+// ────────────────────────────────────────────────────────────────────────────
+// Har interval ko ans ke last se compare:
+//   start <= last end -> overlap/touch, last end = max
+//   warna -> naya interval
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── merge: overlapping/touching intervals jodo ──────────────────────────────
+//   1) Sort
+//   2) ans khali ya start > last end -> push
+//   3) Warna last end extend
+vector<vector<int>> merge(vector<vector<int>> &intervals) {
+    sort(intervals.begin(), intervals.end());
+    vector<vector<int>> ans;
+    for (auto &iv : intervals) {
+        if (!ans.empty() && iv[0] <= ans.back()[1])
+            ans.back()[1] = max(ans.back()[1], iv[1]); // merge extend
+        else
+            ans.push_back(iv);                         // naya interval
+    }
+    return ans;
+}
 
 int main() {
     int n;
     cin >> n;
-    vector<pair<int, int>> v(n), out;
-    for (auto &[s, e] : v) cin >> s >> e;
-    sort(v.begin(), v.end());
-    for (auto [s, e] : v) {
-        if (!out.empty() && s <= out.back().second)
-            out.back().second = max(out.back().second, e);
-        else
-            out.push_back({s, e});
-    }
-    for (auto [s, e] : out) cout << s << " " << e << "\n";
+    vector<vector<int>> v(n, vector<int>(2));
+    for (auto &iv : v) cin >> iv[0] >> iv[1];
+    for (auto &iv : merge(v)) cout << iv[0] << " " << iv[1] << "\n";
+    return 0;
 }
