@@ -102,7 +102,7 @@ Har file ka upar wala hissa comment hai, usi me sab samjhaya hai:
 | Complexity | Time aur space |
 | Code | Poora program |
 
-**DP wali files me isse zyada hai:** DP kyun lagana hai, state, transition, base case, order, answer kahan milega, Example 1 ka poora dry run table, common galtiyan, aur do code: `solveMemo()` (recursion + memo) aur `solveTab()` (loops). `main()` me `solveTab()` chalta hai. Dono check kiye hue hain.
+**DP wali files me isse zyada hai:** DP kyun lagana hai, state, transition, base case, order, answer kahan milega, Example 1 ka poora dry run table, common galtiyan, aur do code: `solveME()` (recursion + memo) aur `solveTab()` (loops). `main()` me `solveTab()` chalta hai. Dono check kiye hue hain.
 
 <a id="run"></a>
 
@@ -156,7 +156,7 @@ LeetCode me function milta hai aur input khud aa jata hai. **TCS NQT me aisa nah
 - Editor khali hota hai. Headers, `main()`, input, output sab khud likhna hai. Shuru karne ke liye [IO_00 Exam Template](<00_Input_Output_Guide/IO_00_Exam_Template.cpp>) yaad kar lo.
 - Function se return karna kaafi nahi, answer **print** karna padta hai.
 - "Enter N:" jaisa koi prompt print mat karo. Judge pura output character-by-character milata hai, ek extra word aur saare test fail.
-- Compiler GCC hota hai, isliye wahan `#include <bits/stdc++.h>` chal jata hai. Is repo ki files me alag-alag headers hain, dono chalte hain.
+- Compiler GCC hota hai, isliye wahan `#include <bits/stdc++.h>` chal jata hai. Is repo ki Medium/Hard files bhi `bits/stdc++.h` use karti hain. Easy files me alag-alag headers hain, dono chalte hain.
 - Custom input box me apna input daal ke "Compile and Run" se pehle khud check kar sakte ho. Submit se pehle ek baar zaroor karo.
 
 <a id="f-pick"></a>
@@ -328,13 +328,14 @@ long long n = stoll(s);
 ```cpp
 int n, m;
 cin >> n >> m;
-vector<vector<pair<int,int>>> adj(n + 1);   // nodes 1 se n
+unordered_map<int, list<pair<int,int>>> adj_List;   // adj_List[u] = {(v, w)}
 for (int i = 0; i < m; i++) {
     int u, v, w;
     cin >> u >> v >> w;
-    adj[u].push_back({v, w});
-    adj[v].push_back({u, w});               // directed ho to ye line hatao
+    adj_List[u].push_back({v, w});
+    adj_List[v].push_back({u, w});          // directed ho to ye line hatao
 }
+// unweighted: unordered_map<int, list<int>> adj_List;  aur push_back(v)
 ```
 
 **13. Bahut bada number** ([IO_14](<00_Input_Output_Guide/IO_14_Big_Numbers_As_String.cpp>))
