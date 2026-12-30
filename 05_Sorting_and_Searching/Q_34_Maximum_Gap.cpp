@@ -41,19 +41,31 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAXIMUM GAP — sort ke baad paas-paas ka sabse bada fark
+// ────────────────────────────────────────────────────────────────────────────
+// Sort, phir har a[i] - a[i-1]. long long me — int extremes ka fark overflow karta.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maximumGap: sorted neighbours ka max difference ─────────────────────────
+//   1) Sort
+//   2) Har i: best = max(best, a[i] - a[i-1])
+long long maximumGap(vector<int> a) {
+    sort(a.begin(), a.end());
+    long long best = 0;
+    for (size_t i = 1; i < a.size(); i++) best = max(best, (long long)a[i] - a[i - 1]);
+    return best;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-
-    sort(a.begin(), a.end());
-    long long best = 0;
-    for (int i = 1; i < n; i++) best = max(best, (long long)a[i] - a[i - 1]);
-    cout << best << "\n";
+    cout << maximumGap(a) << "\n";
+    return 0;
 }
