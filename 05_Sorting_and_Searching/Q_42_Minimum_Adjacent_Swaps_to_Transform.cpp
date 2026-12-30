@@ -49,10 +49,36 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MIN ADJACENT SWAPS TO TRANSFORM — greedy
+// ────────────────────────────────────────────────────────────────────────────
+// Position i par x[i] chahiye: s me i ke aage SABSE PAAS wala x[i] dhoondo (j).
+// Use ek-ek swap se peeche laao = j - i swaps.
+// Na mile -> -1.
+// COMPLEX: Time O(N^2)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minSwaps: s ko x banane ke kam se kam adjacent swaps ────────────────────
+//   1) Har i: j = i se aage pehla s[j] == x[i]
+//   2) j == n -> -1
+//   3) j se i tak swap karte jao, swaps++
+long long minSwaps(vector<int> s, const vector<int> &x) {
+    int n = s.size();
+    long long swaps = 0;
+    for (int i = 0; i < n; i++) {
+        int j = i;
+        while (j < n && s[j] != x[i]) j++;             // sabse paas wala match
+        if (j == n) return -1;
+        for (; j > i; j--) {
+            swap(s[j], s[j - 1]);
+            swaps++;
+        }
+    }
+    return swaps;
+}
 
 int main() {
     int n;
@@ -60,18 +86,6 @@ int main() {
     vector<int> s(n), x(n);
     for (int &v : s) cin >> v;
     for (int &v : x) cin >> v;
-    long long swaps = 0;
-    for (int i = 0; i < n; i++) {
-        int j = i;
-        while (j < n && s[j] != x[i]) j++;  // sabse paas wala match
-        if (j == n) {
-            cout << -1 << "\n";
-            return 0;
-        }
-        for (; j > i; j--) {
-            swap(s[j], s[j - 1]);
-            swaps++;
-        }
-    }
-    cout << swaps << "\n";
+    cout << minSwaps(s, x) << "\n";
+    return 0;
 }
