@@ -1,0 +1,2 @@
+Before: A=-3 B=0
+After: A=0 B=-3
