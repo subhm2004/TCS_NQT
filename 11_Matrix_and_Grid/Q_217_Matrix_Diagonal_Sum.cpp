@@ -43,8 +43,16 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MATRIX DIAGONAL SUM
+// ────────────────────────────────────────────────────────────────────────────
+// Main diagonal: i == j. Ulta diagonal: i + j == n - 1.
+// Ek hi condition me OR — odd N ka centre apne aap ek baar judta hai.
+// COMPLEX: Time O(N^2)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n;
@@ -53,7 +61,8 @@ int main() {
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++) {
             cin >> x;
-            if (i == j || i + j == n - 1) sum += x;
+            if (i == j || i + j == n - 1) sum += x;    // koi bhi diagonal
         }
     cout << sum << "\n";
+    return 0;
 }
