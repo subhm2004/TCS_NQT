@@ -66,9 +66,9 @@
     - Capacity upar ki taraf chalane se ek item kai baar lag jata hai.
     - Value/weight wala greedy sirf fractional knapsack me sahi hai.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·W), Space O(W) (memo me O(N·W))
 
@@ -76,42 +76,51 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, W;
-vector<int> w, v;
-vector<vector<long long>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// 0/1 KNAPSACK — har item ek hi baar
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, c) = items i se aage, capacity c me max value
+// solveTab : dp[c] = max(dp[c], dp[c - w] + v), c ULTA chalao
+// Seedha chalaya to item kai baar lagega (wo unbounded knapsack hai).
+// COMPLEX: Time O(N * W)  |  Space O(W)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, c): items i se aage, capacity c bachi hai
-long long f(int i, int c) {
-    if (i == n) return 0;
+// ── f: items i se aage, capacity c bachi ────────────────────────────────────
+//   1) chhodo: f(i+1, c)
+//   2) w[i] <= c to lo: v[i] + f(i+1, c - w[i])
+long long f(int i, int c, const vector<int> &w, const vector<int> &v, vector<vector<long long>> &memo) {
+    if (i == (int)w.size()) return 0;
     if (memo[i][c] != -1) return memo[i][c];
-    long long best = f(i + 1, c);                                // chhodo
-    if (w[i] <= c) best = max(best, v[i] + f(i + 1, c - w[i]));  // lo
+    long long best = f(i + 1, c, w, v, memo);                               // chhodo
+    if (w[i] <= c) best = max(best, v[i] + f(i + 1, c - w[i], w, v, memo)); // lo
     return memo[i][c] = best;
 }
 
-long long solveMemo() {
-    memo.assign(n, vector<long long>(W + 1, -1));
-    return f(0, W);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+long long solveME(const vector<int> &w, const vector<int> &v, int W) {
+    vector<vector<long long>> memo(w.size(), vector<long long>(W + 1, -1));
+    return f(0, W, w, v, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
+// ── solveTab: 1D dp, capacity ulta ──────────────────────────────────────────
+//   1) Har item i: c = W se w[i] tak
+//   2) dp[c] = max(dp[c], dp[c - w[i]] + v[i])
+long long solveTab(const vector<int> &w, const vector<int> &v, int W) {
     vector<long long> dp(W + 1, 0);
-    for (int i = 0; i < n; i++)
+    for (size_t i = 0; i < w.size(); i++)
         for (int c = W; c >= w[i]; c--) dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
     return dp[W];
 }
 
 int main() {
+    int n, W;
     cin >> n >> W;
-    w.resize(n);
-    v.resize(n);
+    vector<int> w(n), v(n);
     for (int i = 0; i < n; i++) cin >> w[i] >> v[i];
-    cout << solveTab() << "\n";
+    cout << solveTab(w, v, W) << "\n";
+    return 0;
 }
