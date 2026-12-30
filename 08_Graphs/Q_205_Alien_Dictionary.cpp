@@ -53,35 +53,44 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <map>
-#include <set>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// ALIEN DICTIONARY — letters par topological sort
+// ────────────────────────────────────────────────────────────────────────────
+// Paas-paas ke words me pehla alag letter: a[k] -> b[k] edge.
+// "abc" ke baad "ab" (lamba pehle) -> Invalid.
+// adj_List[c] = jo letters c ke baad aate hain. Har pair se max ek edge (set se check).
+// Kahn: indeg 0 wale ready, chhota letter pehle (set).
+// COMPLEX: Time O(total letters)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n;
     cin >> n;
     vector<string> w(n);
     for (auto &s : w) cin >> s;
-    map<char, set<char>> g;
-    map<char, int> indeg;
+
+    unordered_map<char, list<char>> adj_List;
+    map<char, int> indeg;                              // har letter node hai
+    set<pair<char, char>> edgeSeen;                    // duplicate edge na jude
     for (auto &s : w)
-        for (char c : s) {
-            g[c];
-            indeg[c];
-        }
+        for (char c : s) indeg[c];
+
     bool bad = false;
     for (int i = 0; i + 1 < n; i++) {
         string &a = w[i], &b = w[i + 1];
         size_t k = 0;
         while (k < a.size() && k < b.size() && a[k] == b[k]) k++;
         if (k == b.size() && a.size() > b.size())
-            bad = true;
-        else if (k < a.size() && k < b.size() && g[a[k]].insert(b[k]).second)
+            bad = true;                                // lamba word prefix se pehle
+        else if (k < a.size() && k < b.size() && edgeSeen.insert({a[k], b[k]}).second) {
+            adj_List[a[k]].push_back(b[k]);
             indeg[b[k]]++;
+        }
     }
+
     set<char> ready;
     string order;
     for (auto &[c, d] : indeg)
@@ -90,8 +99,9 @@ int main() {
         char c = *ready.begin();
         ready.erase(ready.begin());
         order += c;
-        for (char x : g[c])
+        for (char x : adj_List[c])
             if (--indeg[x] == 0) ready.insert(x);
     }
-    cout << (bad || order.size() < g.size() ? "Invalid Dictionary" : order) << "\n";
+    cout << (bad || order.size() < indeg.size() ? "Invalid Dictionary" : order) << "\n";
+    return 0;
 }
