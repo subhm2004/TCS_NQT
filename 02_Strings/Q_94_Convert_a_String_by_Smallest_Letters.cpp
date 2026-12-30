@@ -45,23 +45,39 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <set>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// CONVERT STRING BY SMALLEST LETTERS
+// ────────────────────────────────────────────────────────────────────────────
+// Ek move: kuch positions chuno, sabko unme ke sabse chhote letter se badlo.
+// - Letter sirf chhota ho sakta hai: A[i] < B[i] kahin bhi -> -1
+// - Target letter (B[i] jahan A[i] != B[i]) A me kahin hona chahiye, warna -1
+// - Har alag target letter = ek move
+// COMPLEX: Time O(N)  |  Space O(26)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minMoves: A ko B banane ke kam se kam moves ─────────────────────────────
+//   1) have = A ke letters
+//   2) A[i] < B[i] -> impossible, A[i] != B[i] -> need me B[i]
+//   3) need ka har letter have me hona chahiye
+//   4) need.size() = answer
+int minMoves(const string &a, const string &b) {
+    set<char> have(a.begin(), a.end()), need;
+    for (size_t i = 0; i < a.size(); i++) {
+        if (a[i] < b[i]) return -1;                    // bada nahi kar sakte
+        if (a[i] != b[i]) need.insert(b[i]);
+    }
+    for (char c : need)
+        if (!have.count(c)) return -1;
+    return need.size();
+}
 
 int main() {
     int n;
     string a, b;
     cin >> n >> a >> b;
-    set<char> have(a.begin(), a.end()), need;
-    bool ok = true;
-    for (int i = 0; i < n; i++) {
-        if (a[i] < b[i]) ok = false;
-        if (a[i] != b[i]) need.insert(b[i]);
-    }
-    for (char c : need)
-        if (!have.count(c)) ok = false;
-    cout << (ok ? (int)need.size() : -1) << "\n";
+    cout << minMoves(a, b) << "\n";
+    return 0;
 }
