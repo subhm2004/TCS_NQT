@@ -60,45 +60,64 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <list>
-#include <string>
-#include <unordered_map>
-#include <utility>
+#include <bits/stdc++.h>
 using namespace std;
 
+// ════════════════════════════════════════════════════════════════════════════
+// LRU CACHE — list + unordered_map, O(1)
+// ────────────────────────────────────────────────────────────────────────────
+// list: front = most recent, back = least recent.
+// pos[key] = list me us node ka iterator (O(1) dhoondna).
+// GET/PUT par node front par splice (recently used).
+// Naya key aur size > cap -> back (LRU) hatao.
+// COMPLEX: Time O(1) per op  |  Space O(C)
+// ════════════════════════════════════════════════════════════════════════════
+
+int cap;
+list<pair<int, int>> items;                            // (key, value)
+unordered_map<int, list<pair<int, int>>::iterator> pos;
+
+// ── get: value ya -1, aur key recently used ─────────────────────────────────
+//   1) Nahi hai -> -1
+//   2) Front par splice, value return
+int get(int key) {
+    auto it = pos.find(key);
+    if (it == pos.end()) return -1;
+    items.splice(items.begin(), items, it->second);
+    return it->second->second;
+}
+
+// ── put: insert/update, zarurat ho to LRU hatao ─────────────────────────────
+//   1) Hai -> value update, front par
+//   2) Nahi -> front par daalo, size > cap to back hatao
+void put(int key, int value) {
+    auto it = pos.find(key);
+    if (it != pos.end()) {
+        it->second->second = value;
+        items.splice(items.begin(), items, it->second);
+        return;
+    }
+    items.push_front({key, value});
+    pos[key] = items.begin();
+    if ((int)items.size() > cap) {
+        pos.erase(items.back().first);                 // least recently used bahar
+        items.pop_back();
+    }
+}
+
 int main() {
-    int cap, q;
+    int q;
     cin >> cap >> q;
-    list<pair<int, int>> items;
-    unordered_map<int, list<pair<int, int>>::iterator> pos;
     while (q--) {
         string op;
         int k;
         cin >> op >> k;
-        auto it = pos.find(k);
-        if (op == "GET") {
-            if (it == pos.end()) {
-                cout << -1 << "\n";
-                continue;
-            }
-            items.splice(items.begin(), items, it->second);
-            cout << it->second->second << "\n";
-        } else {
+        if (op == "GET") cout << get(k) << "\n";
+        else {
             int v;
             cin >> v;
-            if (it != pos.end()) {
-                it->second->second = v;
-                items.splice(items.begin(), items, it->second);
-            } else {
-                items.push_front({k, v});
-                pos[k] = items.begin();
-                if ((int)items.size() > cap) {
-                    pos.erase(items.back().first);
-                    items.pop_back();
-                }
-            }
+            put(k, v);
         }
     }
+    return 0;
 }
