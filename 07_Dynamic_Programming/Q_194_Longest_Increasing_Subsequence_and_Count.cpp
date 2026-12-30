@@ -61,9 +61,9 @@
     - Answer len[N-1] nahi, saare i ka maximum hai.
     - Sirf length chahiye ho to binary search se O(N log N) bhi hota hai.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N²), Space O(N)
 
@@ -71,68 +71,83 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<int> a;
-const long long MOD = 1e9 + 7;
-typedef pair<int, long long> pr;  // (length, count)
+// ════════════════════════════════════════════════════════════════════════════
+// LIS LENGTH AND COUNT (mod 1e9+7)
+// ────────────────────────────────────────────────────────────────────────────
+// Har i: (length, count) — i par khatam hone wali LIS.
+// better(x, y): lambi jeetegi, barabar ho to count judega.
+// solveME  : f(i) recursion se
+// solveTab : len[i], cnt[i] loops se
+// COMPLEX: Time O(N^2)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
-// do results jodo: lambi jeetegi, barabar ho to count judega
-pr better(pr x, pr y) {
+const long long MOD = 1e9 + 7;
+
+// ── better: do (length, count) jodo ─────────────────────────────────────────
+//   1) Length alag -> badi wali
+//   2) Barabar -> counts add
+pair<int, long long> better(pair<int, long long> x, pair<int, long long> y) {
     if (x.first != y.first) return x.first > y.first ? x : y;
     return {x.first, (x.second + y.second) % MOD};
 }
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-vector<pr> memo;
-
-// f(i): i par khatam hone wali LIS ki (length, count)
-pr f(int i) {
+// ── f: i par khatam hone wali LIS ki (length, count) ────────────────────────
+//   1) memo[i].first != 0 -> ho chuka
+//   2) Har j < i, a[j] < a[i]: f(j) ko better me jodo
+//   3) length + 1
+pair<int, long long> f(int i, const vector<int> &a, vector<pair<int, long long>> &memo) {
     if (memo[i].first) return memo[i];
-    pr best = {0, 1};
+    pair<int, long long> best = {0, 1};
     bool any = false;
     for (int j = 0; j < i; j++)
         if (a[j] < a[i]) {
-            best = any ? better(best, f(j)) : f(j);
+            best = any ? better(best, f(j, a, memo)) : f(j, a, memo);
             any = true;
         }
     return memo[i] = {best.first + 1, best.second};
 }
 
-pr solveMemo() {
-    memo.assign(n, {0, 0});
-    pr ans = f(0);
-    for (int i = 1; i < n; i++) ans = better(ans, f(i));
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+pair<int, long long> solveME(const vector<int> &a) {
+    int n = a.size();
+    vector<pair<int, long long>> memo(n, {0, 0});
+    pair<int, long long> ans = f(0, a, memo);
+    for (int i = 1; i < n; i++) ans = better(ans, f(i, a, memo));
     return ans;
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-pr solveTab() {
+// ── solveTab: len[i], cnt[i] ────────────────────────────────────────────────
+//   1) len = 1, cnt = 1 se shuru
+//   2) a[j] < a[i]: lambi mili -> replace, barabar -> count add
+//   3) Sab i ka better
+pair<int, long long> solveTab(const vector<int> &a) {
+    int n = a.size();
     vector<int> len(n, 1);
     vector<long long> cnt(n, 1);
     for (int i = 0; i < n; i++)
         for (int j = 0; j < i; j++)
             if (a[j] < a[i]) {
-                if (len[j] + 1 > len[i]) {
+                if (len[j] + 1 > len[i]) {             // lambi mili: replace
                     len[i] = len[j] + 1;
                     cnt[i] = cnt[j];
-                }  // lambi mili: replace
-                else if (len[j] + 1 == len[i])
+                } else if (len[j] + 1 == len[i])       // barabar: add
                     cnt[i] = (cnt[i] + cnt[j]) % MOD;
-            }  // barabar: add
-    pr ans = {len[0], cnt[0]};
+            }
+    pair<int, long long> ans = {len[0], cnt[0]};
     for (int i = 1; i < n; i++) ans = better(ans, {len[i], cnt[i]});
     return ans;
 }
 
 int main() {
+    int n;
     cin >> n;
-    a.resize(n);
+    vector<int> a(n);
     for (int &x : a) cin >> x;
-    auto ans = solveTab();
+    pair<int, long long> ans = solveTab(a);
     cout << "LIS Length: " << ans.first << "\nCount: " << ans.second << "\n";
+    return 0;
 }
