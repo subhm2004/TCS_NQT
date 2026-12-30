@@ -44,10 +44,29 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// ROTATE ARRAY RIGHT BY K — reversal trick, O(1) space
+// ────────────────────────────────────────────────────────────────────────────
+// 1 2 3 4 5, k = 2:
+//   poora ulta   -> 5 4 3 2 1
+//   pehle k ulta -> 4 5 3 2 1
+//   baaki ulta   -> 4 5 1 2 3
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── rotateRight: array ko jagah par k right ghumao ──────────────────────────
+//   1) k %= n — n baar ghumane par wahi array
+//   2) Teen reverse: poora, [0, k), [k, n)
+void rotateRight(vector<int> &a, int k) {
+    int n = a.size();
+    k %= n;
+    reverse(a.begin(), a.end());
+    reverse(a.begin(), a.begin() + k);
+    reverse(a.begin() + k, a.end());
+}
 
 int main() {
     int n;
@@ -56,9 +75,8 @@ int main() {
     for (int &x : a) cin >> x;
     int k;
     cin >> k;
-    k %= n;
-    reverse(a.begin(), a.end());
-    reverse(a.begin(), a.begin() + k);
-    reverse(a.begin() + k, a.end());
+
+    rotateRight(a, k);
     for (int x : a) cout << x << " ";
+    return 0;
 }
