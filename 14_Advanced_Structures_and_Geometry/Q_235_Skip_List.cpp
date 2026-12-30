@@ -56,28 +56,34 @@
 ============================================================================
 */
 
-#include <climits>
-#include <iostream>
-#include <random>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-const int LV = 16;
+// ════════════════════════════════════════════════════════════════════════════
+// SKIP LIST — kai levels wali sorted linked list
+// ────────────────────────────────────────────────────────────────────────────
+// Har node ki height random (coin flip). Upar ke levels "express lane" hain.
+// before(x): har level par x se theek pehle wala node — upar se neeche utro.
+// INSERT: random height, har level par jodo. DELETE: jahan-jahan juda hai wahan se hatao.
+// SEARCH: level 0 par agla node x hai? PRINT: level 0 par chalo.
+// COMPLEX: Time O(log N) expected per op
+// ════════════════════════════════════════════════════════════════════════════
 
+const int LV = 16;
 struct Node {
     int val;
-    vector<Node *> next;
-
-    Node(int v, int h) : val(v), next(h, nullptr) {
-    }
+    vector<Node *> next;                               // next[l] = level l par agla
+    Node(int v, int h) : val(v), next(h, nullptr) {}
 };
+Node *head = new Node(INT_MIN, LV);                    // sabse chhota sentinel
 
-Node *head = new Node(INT_MIN, LV);
-
+// ── before: har level par x se pehle wala node ──────────────────────────────
+//   1) u = head, level upar se neeche
+//   2) Jab tak agla < x, aage badho
+//   3) p[l] = u
 vector<Node *> before(int x) {
     vector<Node *> p(LV);
-    Node *u = head;  // har level par x se pehle wala node
+    Node *u = head;
     for (int l = LV - 1; l >= 0; l--) {
         while (u->next[l] && u->next[l]->val < x) u = u->next[l];
         p[l] = u;
@@ -99,23 +105,24 @@ int main() {
             continue;
         }
         cin >> x;
-        auto p = before(x);
+        vector<Node *> p = before(x);
         Node *t = p[0]->next[0];
         bool found = t && t->val == x;
         if (op == "SEARCH")
             cout << (found ? "Found" : "Not Found") << "\n";
         else if (op == "INSERT") {
             int h = 1;
-            while (h < LV && rng() % 2) h++;
+            while (h < LV && rng() % 2) h++;           // coin flip se height
             Node *u = new Node(x, h);
             for (int l = 0; l < h; l++) {
                 u->next[l] = p[l]->next[l];
                 p[l]->next[l] = u;
             }
-        } else if (found) {
+        } else if (found) {                            // DELETE
             for (size_t l = 0; l < t->next.size(); l++)
                 if (p[l]->next[l] == t) p[l]->next[l] = t->next[l];
             delete t;
         }
     }
+    return 0;
 }
