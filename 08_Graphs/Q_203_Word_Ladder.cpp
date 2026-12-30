@@ -57,12 +57,40 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <string>
-#include <unordered_set>
-#include <utility>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// WORD LADDER — BFS on words
+// ────────────────────────────────────────────────────────────────────────────
+// Har word ek node, ek letter ka fark = edge. Shortest = BFS.
+// Neighbours: har position par 'a'..'z' try. Dict me hai to edge.
+// Dict se erase karna hi "visited" mark karna hai.
+// COMPLEX: Time O(N * L * 26)  |  Space O(N * L)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── ladderLength: begin se target tak min changes, warna 0 ──────────────────
+//   1) (begin, 0) queue me, dict se begin hatao
+//   2) Pop: target mila -> steps
+//   3) Har position x har letter: dict.erase(x) mila to push
+int ladderLength(const string &b, const string &t, unordered_set<string> &dict) {
+    queue<pair<string, int>> q;
+    q.push({b, 0});
+    dict.erase(b);
+    while (!q.empty()) {
+        auto [w, d] = q.front();
+        q.pop();
+        if (w == t) return d;
+        for (size_t i = 0; i < w.size(); i++) {
+            string x = w;
+            for (char c = 'a'; c <= 'z'; c++) {
+                x[i] = c;
+                if (dict.erase(x)) q.push({x, d + 1}); // tha aur ab visited
+            }
+        }
+    }
+    return 0;
+}
 
 int main() {
     string b, t;
@@ -74,23 +102,6 @@ int main() {
         cin >> w;
         dict.insert(w);
     }
-    queue<pair<string, int>> q;
-    q.push({b, 0});
-    dict.erase(b);
-    while (!q.empty()) {
-        auto [w, d] = q.front();
-        q.pop();
-        if (w == t) {
-            cout << d << "\n";
-            return 0;
-        }
-        for (size_t i = 0; i < w.size(); i++) {
-            string x = w;
-            for (char c = 'a'; c <= 'z'; c++) {
-                x[i] = c;
-                if (dict.erase(x)) q.push({x, d + 1});
-            }
-        }
-    }
-    cout << 0 << "\n";
+    cout << ladderLength(b, t, dict) << "\n";
+    return 0;
 }
