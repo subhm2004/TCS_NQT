@@ -54,33 +54,44 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, m, oldC, newC;
-vector<vector<int>> g;
+// ════════════════════════════════════════════════════════════════════════════
+// FLOOD FILL — DFS 4 dishaon me
+// ────────────────────────────────────────────────────────────────────────────
+// Cell andar hai aur purane rang ka -> naya rang, phir chaaron padosi.
+// Naya rang lagate hi cell "visited". Purana == naya -> kuch mat karo (warna infinite).
+// COMPLEX: Time O(N * M)  |  Space O(N * M)
+// ════════════════════════════════════════════════════════════════════════════
 
-void fill(int r, int c) {
+// ── fill: (r, c) se purana rang naye se badlo ───────────────────────────────
+//   1) Bahar ya rang alag -> return
+//   2) g[r][c] = newC
+//   3) Neeche, upar, right, left
+void fill(int r, int c, int oldC, int newC, vector<vector<int>> &g) {
+    int n = g.size(), m = g[0].size();
     if (r < 0 || c < 0 || r >= n || c >= m || g[r][c] != oldC) return;
     g[r][c] = newC;
-    fill(r + 1, c);
-    fill(r - 1, c);
-    fill(r, c + 1);
-    fill(r, c - 1);
+    fill(r + 1, c, oldC, newC, g);
+    fill(r - 1, c, oldC, newC, g);
+    fill(r, c + 1, oldC, newC, g);
+    fill(r, c - 1, oldC, newC, g);
 }
 
 int main() {
+    int n, m;
     cin >> n >> m;
-    g.assign(n, vector<int>(m));
+    vector<vector<int>> g(n, vector<int>(m));
     for (auto &r : g)
         for (int &x : r) cin >> x;
-    int sr, sc;
+    int sr, sc, newC;
     cin >> sr >> sc >> newC;
-    oldC = g[sr][sc];
-    if (oldC != newC) fill(sr, sc);
+    int oldC = g[sr][sc];
+    if (oldC != newC) fill(sr, sc, oldC, newC, g);
     for (auto &r : g) {
         for (int x : r) cout << x << " ";
         cout << "\n";
     }
+    return 0;
 }
