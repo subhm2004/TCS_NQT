@@ -56,9 +56,9 @@
     - Har baar palindrome check loop se karoge to O(N³).
     - Cuts chahiye, tukde nahi. Tukde = cuts + 1.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N²), Space O(N²)
 
@@ -66,44 +66,55 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-string s;
-int n;
-vector<vector<char>> pal;
-vector<int> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// PALINDROME PARTITIONING — kam se kam cuts
+// ────────────────────────────────────────────────────────────────────────────
+// Pehle pal[i][j] = s[i..j] palindrome? (i ulta, taaki pal[i+1][j-1] ready ho)
+// solveME  : f(i) = s[i..] ke min tukde — answer = tukde - 1
+// solveTab : cut[j] = min(cut[i] + 1) jahan s[i..j-1] palindrome, cut[0] = -1
+// COMPLEX: Time O(N^2)  |  Space O(N^2)
+// ════════════════════════════════════════════════════════════════════════════
 
-// pal[i][j] = s[i..j] palindrome hai?
-void buildPal() {
-    pal.assign(n, vector<char>(n, 0));
+// ── buildPal: pal table ─────────────────────────────────────────────────────
+//   1) s[i] == s[j] aur (length < 3 ya andar wala palindrome)
+vector<vector<char>> buildPal(const string &s) {
+    int n = s.size();
+    vector<vector<char>> pal(n, vector<char>(n, 0));
     for (int i = n - 1; i >= 0; i--)
         for (int j = i; j < n; j++) pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+    return pal;
 }
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i): s[i..] ko kitne kam tukdon me tod sakte hain
-int f(int i) {
+// ── f: s[i..] ko kitne kam tukdon me ────────────────────────────────────────
+//   1) i == n -> 0
+//   2) Har j jahan s[i..j] palindrome: 1 + f(j+1)
+int f(int i, int n, const vector<vector<char>> &pal, vector<int> &memo) {
     if (i == n) return 0;
     if (memo[i] != -1) return memo[i];
     int best = n;
     for (int j = i; j < n; j++)
-        if (pal[i][j]) best = min(best, 1 + f(j + 1));
+        if (pal[i][j]) best = min(best, 1 + f(j + 1, n, pal, memo));
     return memo[i] = best;
 }
 
-int solveMemo() {
-    buildPal();
-    memo.assign(n, -1);
-    return f(0) - 1;
-}  // tukde - 1 = cuts
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const string &s) {
+    int n = s.size();
+    vector<vector<char>> pal = buildPal(s);
+    vector<int> memo(n, -1);
+    return f(0, n, pal, memo) - 1;                     // tukde - 1 = cuts
+}
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
-    buildPal();
+// ── solveTab: cut[j] = pehle j chars ke min cuts ────────────────────────────
+//   1) cut[0] = -1 — poori string palindrome to 0 cuts
+//   2) pal[i][j-1] -> cut[j] = min(cut[j], cut[i] + 1)
+int solveTab(const string &s) {
+    int n = s.size();
+    vector<vector<char>> pal = buildPal(s);
     vector<int> cut(n + 1, n);
     cut[0] = -1;
     for (int j = 1; j <= n; j++)
@@ -113,7 +124,8 @@ int solveTab() {
 }
 
 int main() {
+    string s;
     cin >> s;
-    n = s.size();
-    cout << solveTab() << "\n";
+    cout << solveTab(s) << "\n";
+    return 0;
 }
