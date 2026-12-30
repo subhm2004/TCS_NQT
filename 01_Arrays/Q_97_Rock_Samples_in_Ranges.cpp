@@ -54,10 +54,17 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// ROCK SAMPLES IN RANGES — counting + prefix sum
+// ────────────────────────────────────────────────────────────────────────────
+// Size 1..1000 tak — pre[v] = size <= v wale samples.
+// Query [lo, hi] = pre[hi] - pre[lo-1], O(1).
+// 1000 se bade size ko 1001 wale dabbe me daalo — kisi range me nahi aayenge.
+// COMPLEX: Time O(S + R + 1000)  |  Space O(1000)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     ios::sync_with_stdio(false);
@@ -68,9 +75,9 @@ int main() {
     vector<int> pre(M + 1, 0);
     while (s--) {
         cin >> x;
-        pre[min(x, M)]++;
+        pre[min(x, M)]++;                              // pehle count
     }
-    for (int i = 1; i <= M; i++) pre[i] += pre[i - 1];
+    for (int i = 1; i <= M; i++) pre[i] += pre[i - 1]; // phir prefix sum
     while (r--) {
         int lo, hi;
         cin >> lo >> hi;
@@ -78,4 +85,5 @@ int main() {
         hi = min(hi, M);
         cout << (lo > hi ? 0 : pre[hi] - pre[lo - 1]) << "\n";
     }
+    return 0;
 }
