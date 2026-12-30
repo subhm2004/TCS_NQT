@@ -60,9 +60,9 @@
     - Gol colony (pehla aur aakhri paas) ho to do baar chalao: ek baar pehla hata ke, ek
       baar aakhri hata ke.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N), Space O(1) (memo me O(N))
 
@@ -70,31 +70,40 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<int> a;
-vector<long long> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// HOUSES PROBLEM (HOUSE ROBBER) — paas-paas ke do ghar nahi
+// ────────────────────────────────────────────────────────────────────────────
+// Har ghar: lo (i+2 se aage) ya chhodo (i+1 se aage).
+// solveME  : f(i) = ghar i se aage ka max — recursion + memo
+// solveTab : dp[i] = max(dp[i-1], dp[i-2] + a[i]) — sirf do variables
+// COMPLEX: Time O(N)  |  Space O(1) (memo me O(N))
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── f: ghar i se aage ka maximum ────────────────────────────────────────────
+//   1) i >= n -> 0
+//   2) memo me hai to wahi
+//   3) max(chhodo f(i+1), lo a[i] + f(i+2))
+long long f(int i, const vector<int> &a, vector<long long> &memo) {
+    if (i >= (int)a.size()) return 0;
+    if (memo[i] != -1) return memo[i];
+    return memo[i] = max(f(i + 1, a, memo), a[i] + f(i + 2, a, memo));   // chhodo ya lo
+}
 
 // ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i): ghar i se aage ka maximum
-long long f(int i) {
-    if (i >= n) return 0;
-    if (memo[i] != -1) return memo[i];
-    return memo[i] = max(f(i + 1), a[i] + f(i + 2));
-}  // chhodo ya lo
-
-long long solveMemo() {
-    memo.assign(n, -1);
-    return f(0);
+long long solveME(const vector<int> &a) {
+    vector<long long> memo(a.size(), -1);
+    return f(0, a, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
-    long long prev2 = 0, prev1 = 0;  // dp[i-2], dp[i-1]
+// ── solveTab: prev2 = dp[i-2], prev1 = dp[i-1] ──────────────────────────────
+//   1) Har x: cur = max(prev1, prev2 + x)
+//   2) Window aage khiskao
+long long solveTab(const vector<int> &a) {
+    long long prev2 = 0, prev1 = 0;
     for (int x : a) {
         long long cur = max(prev1, prev2 + x);
         prev2 = prev1;
@@ -104,8 +113,10 @@ long long solveTab() {
 }
 
 int main() {
+    int n;
     cin >> n;
-    a.resize(n);
+    vector<int> a(n);
     for (int &x : a) cin >> x;
-    cout << solveTab() << "\n";
+    cout << solveTab(a) << "\n";
+    return 0;
 }
