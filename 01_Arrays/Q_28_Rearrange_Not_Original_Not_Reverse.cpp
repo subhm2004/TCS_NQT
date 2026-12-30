@@ -47,10 +47,30 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// REARRANGE — na original, na reverse
+// ────────────────────────────────────────────────────────────────────────────
+// Sorted se next_permutation chalao, pehli jo dono se alag ho wahi answer.
+// Original + reverse sirf 2 arrangements hain — max 3 permutation dekhni padti.
+// Na mile (n <= 2, sab same) to -1.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── rearrange: valid arrangement lautao, na mile to khaali ──────────────────
+//   1) rev = ulta array, p = sorted copy
+//   2) do-while next_permutation: p != a aur p != rev -> return p
+//   3) Kuch na mila -> {}
+vector<int> rearrange(const vector<int> &a) {
+    vector<int> rev(a.rbegin(), a.rend()), p = a;
+    sort(p.begin(), p.end());
+    do {
+        if (p != a && p != rev) return p;
+    } while (next_permutation(p.begin(), p.end()));
+    return {};
+}
 
 int main() {
     int n;
@@ -58,13 +78,11 @@ int main() {
     vector<int> a(n);
     for (int &x : a) cin >> x;
 
-    vector<int> rev(a.rbegin(), a.rend()), p = a;
-    sort(p.begin(), p.end());
-    do {
-        if (p != a && p != rev) {
-            for (int x : p) cout << x << " ";
-            return 0;
-        }
-    } while (next_permutation(p.begin(), p.end()));
-    cout << -1 << "\n";
+    vector<int> ans = rearrange(a);
+    if (ans.empty()) {
+        cout << -1 << "\n";
+        return 0;
+    }
+    for (int x : ans) cout << x << " ";
+    return 0;
 }
