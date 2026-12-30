@@ -46,21 +46,39 @@
 ============================================================================
 */
 
-#include <deque>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SLIDING WINDOW MAXIMUM — deque, O(N)
+// ────────────────────────────────────────────────────────────────────────────
+// Deque me index, values ghat-ti order me (front = max).
+// Naya aaya: peeche se chhote/barabar hatao (ab kabhi max nahi banenge).
+// Front window se bahar (<= i - k) to hatao. i >= k-1 par front = answer.
+// COMPLEX: Time O(N)  |  Space O(K)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxSlidingWindow: har k-window ka max ───────────────────────────────────
+//   1) back se a[back] <= a[i] hatao, i push
+//   2) front <= i - k -> pop_front
+//   3) Window poori -> a[front]
+vector<int> maxSlidingWindow(const vector<int> &a, int k) {
+    vector<int> res;
+    deque<int> d;
+    for (int i = 0; i < (int)a.size(); i++) {
+        while (!d.empty() && a[d.back()] <= a[i]) d.pop_back();
+        d.push_back(i);
+        if (d.front() <= i - k) d.pop_front();         // window se bahar
+        if (i >= k - 1) res.push_back(a[d.front()]);
+    }
+    return res;
+}
 
 int main() {
     int n, k;
     cin >> n >> k;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-    deque<int> d;
-    for (int i = 0; i < n; i++) {
-        while (!d.empty() && a[d.back()] <= a[i]) d.pop_back();
-        d.push_back(i);
-        if (d.front() <= i - k) d.pop_front();
-        if (i >= k - 1) cout << a[d.front()] << " ";
-    }
+    for (int x : maxSlidingWindow(a, k)) cout << x << " ";
+    return 0;
 }
