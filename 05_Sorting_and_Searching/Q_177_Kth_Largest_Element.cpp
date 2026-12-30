@@ -43,11 +43,29 @@
 ============================================================================
 */
 
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// KTH LARGEST ELEMENT — size k ka min-heap
+// ────────────────────────────────────────────────────────────────────────────
+// Har element heap me daalo, size > k ho to top (sabse chhota) nikaalo.
+// End me heap me k sabse bade — unka top = k-th largest.
+// COMPLEX: Time O(N log K)  |  Space O(K)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── findKthLargest: k-th sabse bada (repeat alag gine) ──────────────────────
+//   1) min-heap (greater<int>)
+//   2) push, size > k to pop
+//   3) top return
+int findKthLargest(const vector<int> &a, int k) {
+    priority_queue<int, vector<int>, greater<int>> pq;
+    for (int x : a) {
+        pq.push(x);
+        if ((int)pq.size() > k) pq.pop();              // sabse chhota bahar
+    }
+    return pq.top();
+}
 
 int main() {
     int n;
@@ -56,10 +74,6 @@ int main() {
     for (int &x : a) cin >> x;
     int k;
     cin >> k;
-    priority_queue<int, vector<int>, greater<int>> pq;
-    for (int x : a) {
-        pq.push(x);
-        if ((int)pq.size() > k) pq.pop();
-    }
-    cout << pq.top() << "\n";
+    cout << findKthLargest(a, k) << "\n";
+    return 0;
 }
