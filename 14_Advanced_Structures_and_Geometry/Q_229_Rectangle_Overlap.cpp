@@ -43,13 +43,22 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// RECTANGLE OVERLAP — common width aur height dono positive?
+// ────────────────────────────────────────────────────────────────────────────
+// Common width  = min(right edges) - max(left edges)
+// Common height = min(top edges)   - max(bottom edges)
+// Dono > 0 tabhi overlap. Edge par chhoona (0) overlap nahi.
+// COMPLEX: Time O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int a, b, c, d, e, f, g, h;
     cin >> a >> b >> c >> d >> e >> f >> g >> h;
     int width = min(c, g) - max(a, e), height = min(d, h) - max(b, f);
     cout << (width > 0 && height > 0 ? "Overlap" : "No Overlap") << "\n";
+    return 0;
 }
