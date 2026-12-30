@@ -66,9 +66,9 @@
     - LCS print karna ho to last cell se ulta chalo: same letter par diagonal, warna bade
       wale ki taraf.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·M), Space O(N·M)
 
@@ -76,44 +76,53 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-string a, b;
-vector<vector<int>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// LONGEST COMMON SUBSEQUENCE
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, j) = a[i..] aur b[j..] ka LCS
+// solveTab : dp[i][j] = a ke pehle i aur b ke pehle j ka LCS
+// Match -> dono aage +1. Nahi -> ek chhod ke dekho, jo bada.
+// COMPLEX: Time O(N * M)  |  Space O(N * M)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, j): a me i se aage aur b me j se aage ka LCS
-int f(int i, int j) {
+// ── f: a me i se aage, b me j se aage ka LCS ────────────────────────────────
+//   1) Koi khatam -> 0
+//   2) a[i] == b[j] -> 1 + f(i+1, j+1)
+//   3) Warna max(f(i+1, j), f(i, j+1))
+int f(int i, int j, const string &a, const string &b, vector<vector<int>> &memo) {
     if (i == (int)a.size() || j == (int)b.size()) return 0;
     if (memo[i][j] != -1) return memo[i][j];
-    if (a[i] == b[j]) return memo[i][j] = 1 + f(i + 1, j + 1);
-    return memo[i][j] = max(f(i + 1, j), f(i, j + 1));
+    if (a[i] == b[j]) return memo[i][j] = 1 + f(i + 1, j + 1, a, b, memo);
+    return memo[i][j] = max(f(i + 1, j, a, b, memo), f(i, j + 1, a, b, memo));
 }
 
-int solveMemo() {
-    memo.assign(a.size(), vector<int>(b.size(), -1));
-    return f(0, 0);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const string &a, const string &b) {
+    vector<vector<int>> memo(a.size(), vector<int>(b.size(), -1));
+    return f(0, 0, a, b, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
+// ── solveTab: row/col 0 = khaali string ─────────────────────────────────────
+//   1) Match -> dp[i-1][j-1] + 1
+//   2) Warna max(upar, left)
+int solveTab(const string &a, const string &b) {
     int n = a.size(), m = b.size();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     for (int i = 1; i <= n; i++)
         for (int j = 1; j <= m; j++) {
-            if (a[i - 1] == b[j - 1])
-                dp[i][j] = dp[i - 1][j - 1] + 1;
-            else
-                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
+            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
         }
     return dp[n][m];
 }
 
 int main() {
+    string a, b;
     cin >> a >> b;
-    cout << solveTab() << "\n";
+    cout << solveTab(a, b) << "\n";
+    return 0;
 }
