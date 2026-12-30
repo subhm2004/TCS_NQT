@@ -68,9 +68,9 @@
     - N 20 se upar ho to ye nahi chalega, 2^N bahut bada ho jata hai.
     - 1 << j likho, 2^j nahi. C++ me ^ XOR hai.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(2^N · N²), Space O(2^N · N)
 
@@ -78,40 +78,53 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<vector<int>> d, memo;
+// ════════════════════════════════════════════════════════════════════════════
+// TRAVELLING SALESMAN (small N) — bitmask DP
+// ────────────────────────────────────────────────────────────────────────────
+// mask = kaunsi cities ho gayi (bit j ON = city j visited).
+// solveME  : f(mask, i) = mask ghoom ke i par — baaki ghoom ke 0 par lautne ka min
+// solveTab : dp[mask][i] = 0 se shuru, mask ghoom ke i par khatam ka min
+// COMPLEX: Time O(2^N * N^2)  |  Space O(2^N * N)
+// ════════════════════════════════════════════════════════════════════════════
+
 const int INF = 1e9;
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(mask, i): mask ghoom chuke, i par khade. Baaki ghoom ke 0 par lautne ka minimum
-int f(int mask, int i) {
+// ── f: mask ghoom chuke, i par khade ────────────────────────────────────────
+//   1) Sab ho gayi -> d[i][0] (ghar wapas)
+//   2) Har unvisited j: d[i][j] + f(mask | j, j) ka min
+int f(int mask, int i, const vector<vector<int>> &d, vector<vector<int>> &memo) {
+    int n = d.size();
     if (mask == (1 << n) - 1) return d[i][0];
     if (memo[mask][i] != -1) return memo[mask][i];
     int best = INF;
     for (int j = 0; j < n; j++)
-        if (!(mask >> j & 1)) best = min(best, d[i][j] + f(mask | 1 << j, j));
+        if (!(mask >> j & 1)) best = min(best, d[i][j] + f(mask | 1 << j, j, d, memo));
     return memo[mask][i] = best;
 }
 
-int solveMemo() {
-    memo.assign(1 << n, vector<int>(n, -1));
-    return f(1, 0);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const vector<vector<int>> &d) {
+    int n = d.size();
+    vector<vector<int>> memo(1 << n, vector<int>(n, -1));
+    return f(1, 0, d, memo);                           // mask 1 = sirf city 0
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
+// ── solveTab: dp[1][0] = 0 se aage push ─────────────────────────────────────
+//   1) Har (mask, i) reachable: unvisited j par jao
+//   2) End: dp[full][i] + d[i][0] ka min
+int solveTab(const vector<vector<int>> &d) {
+    int n = d.size();
     vector<vector<int>> dp(1 << n, vector<int>(n, INF));
     dp[1][0] = 0;
     for (int mask = 1; mask < (1 << n); mask++)
         for (int i = 0; i < n; i++) {
-            if (dp[mask][i] >= INF) continue;
+            if (dp[mask][i] >= INF) continue;          // yahan pahunche hi nahi
             for (int j = 0; j < n; j++) {
-                if (mask >> j & 1) continue;  // j ho chuki
+                if (mask >> j & 1) continue;           // j ho chuki
                 int nm = mask | 1 << j;
                 dp[nm][j] = min(dp[nm][j], dp[mask][i] + d[i][j]);
             }
@@ -123,9 +136,11 @@ int solveTab() {
 }
 
 int main() {
+    int n;
     cin >> n;
-    d.assign(n, vector<int>(n));
+    vector<vector<int>> d(n, vector<int>(n));
     for (auto &r : d)
         for (int &x : r) cin >> x;
-    cout << solveTab() << "\n";
+    cout << solveTab(d) << "\n";
+    return 0;
 }
