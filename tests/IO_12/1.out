@@ -1,0 +1,5 @@
+Average (printf): 18.33
+Average (cout): 18.33
+Space separated: 10 20 25
+Comma separated: 10,20,25
+Is sum odd: Yes
