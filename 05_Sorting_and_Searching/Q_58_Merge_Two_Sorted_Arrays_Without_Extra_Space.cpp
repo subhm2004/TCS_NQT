@@ -52,10 +52,17 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MERGE TWO SORTED ARRAYS WITHOUT EXTRA SPACE — gap method
+// ────────────────────────────────────────────────────────────────────────────
+// Dono ko ek lambi virtual array maano: 0..n-1 = a, n..n+m-1 = b.
+// gap = ceil(total / 2) se shuru. i aur i+gap galat order me hon to swap.
+// gap aadha (ceil) karte jao jab tak gap 1 wala round na ho jaye.
+// COMPLEX: Time O((N+M) log(N+M))  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n, m;
@@ -65,9 +72,10 @@ int main() {
     cin >> m;
     vector<int> b(m);
     for (int &x : b) cin >> x;
-    auto at = [&](int i) -> int & { return i < n ? a[i] : b[i - n]; };
+
+    auto at = [&](int i) -> int & { return i < n ? a[i] : b[i - n]; };   // virtual index -> element
     for (int gap = n + m; gap > 1;) {
-        gap = (gap + 1) / 2;
+        gap = (gap + 1) / 2;                           // ceil(gap / 2)
         for (int i = 0; i + gap < n + m; i++)
             if (at(i) > at(i + gap)) swap(at(i), at(i + gap));
     }
@@ -75,4 +83,5 @@ int main() {
     cout << "\n";
     for (int x : b) cout << x << " ";
     cout << "\n";
+    return 0;
 }
