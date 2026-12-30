@@ -49,9 +49,33 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// KTH SMALLEST IN SORTED MATRIX — binary search on value
+// ────────────────────────────────────────────────────────────────────────────
+// Range [a[0][0], a[n-1][n-1]]. mid ke liye <= mid wale gino (staircase O(N)):
+// neeche-left se: a[r][c] <= mid -> us column me r+1 sab chhote, right jao; warna upar.
+// count >= k -> hi = mid, warna lo = mid + 1.
+// COMPLEX: Time O(N log(range))
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── countAtMost: kitne elements <= x ────────────────────────────────────────
+//   1) r = n-1, c = 0
+//   2) a[r][c] <= x -> count += r + 1, c++; warna r--
+long long countAtMost(const vector<vector<long long>> &a, long long x) {
+    int n = a.size(), r = n - 1, c = 0;
+    long long count = 0;
+    while (r >= 0 && c < n) {
+        if (a[r][c] <= x) {
+            count += r + 1;
+            c++;
+        } else
+            r--;
+    }
+    return count;
+}
 
 int main() {
     long long n, k;
@@ -61,19 +85,10 @@ int main() {
         for (auto &x : r) cin >> x;
     long long lo = a[0][0], hi = a[n - 1][n - 1];
     while (lo < hi) {
-        long long mid = lo + (hi - lo) / 2, count = 0;
-        int r = n - 1, c = 0;
-        while (r >= 0 && c < n) {
-            if (a[r][c] <= mid) {
-                count += r + 1;
-                c++;
-            } else
-                r--;
-        }
-        if (count >= k)
-            hi = mid;
-        else
-            lo = mid + 1;
+        long long mid = lo + (hi - lo) / 2;            // overflow se bacho
+        if (countAtMost(a, mid) >= k) hi = mid;
+        else lo = mid + 1;
     }
     cout << lo << "\n";
+    return 0;
 }
