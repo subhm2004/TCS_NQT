@@ -64,9 +64,9 @@
     - Memo me s == 0 par turant 1 return mat karo, aage zero bache ho sakte hain. Pura array
       khatam hone par check karo.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·S), Space O(S) (memo me O(N·S))
 
@@ -74,31 +74,38 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, S;
-vector<int> a;
-vector<vector<long long>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// COUNT SUBSETS WITH GIVEN SUM
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, s) = i se aage, s aur chahiye — kitne tareeke
+// solveTab : dp[s] += dp[s - x], s ulta (x ek hi baar)
+// COMPLEX: Time O(N * S)  |  Space O(S)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, s): elements i se aage, abhi s aur chahiye. Kitne tareeke
-long long f(int i, int s) {
-    if (i == n) return s == 0;
+// ── f: i se aage, s chahiye — tareeke ───────────────────────────────────────
+//   1) i == n -> s == 0 ? 1 : 0
+//   2) chhodo + (fit ho to) lo
+long long f(int i, int s, const vector<int> &a, vector<vector<long long>> &memo) {
+    if (i == (int)a.size()) return s == 0;
     if (memo[i][s] != -1) return memo[i][s];
-    long long ways = f(i + 1, s);               // chhodo
-    if (a[i] <= s) ways += f(i + 1, s - a[i]);  // lo
+    long long ways = f(i + 1, s, a, memo);                       // chhodo
+    if (a[i] <= s) ways += f(i + 1, s - a[i], a, memo);          // lo
     return memo[i][s] = ways;
 }
 
-long long solveMemo() {
-    memo.assign(n, vector<long long>(S + 1, -1));
-    return f(0, S);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+long long solveME(const vector<int> &a, int S) {
+    vector<vector<long long>> memo(a.size(), vector<long long>(S + 1, -1));
+    return f(0, S, a, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
+// ── solveTab: dp[0] = 1 (khaali subset) ─────────────────────────────────────
+//   1) Har x: s = S se x tak ulta, dp[s] += dp[s-x]
+long long solveTab(const vector<int> &a, int S) {
     vector<long long> dp(S + 1, 0);
     dp[0] = 1;
     for (int x : a)
@@ -107,9 +114,11 @@ long long solveTab() {
 }
 
 int main() {
+    int n, S;
     cin >> n;
-    a.resize(n);
+    vector<int> a(n);
     for (int &x : a) cin >> x;
     cin >> S;
-    cout << solveTab() << "\n";
+    cout << solveTab(a, S) << "\n";
+    return 0;
 }
