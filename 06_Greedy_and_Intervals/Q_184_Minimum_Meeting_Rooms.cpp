@@ -48,22 +48,37 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MINIMUM MEETING ROOMS — starts aur ends alag sort
+// ────────────────────────────────────────────────────────────────────────────
+// Start times par chalo. Jo meetings is start tak khatam (end <= start) — room free (j++).
+// Abhi chal rahi = (i + 1) - j. Iska max = answer.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minRooms: kam se kam rooms ──────────────────────────────────────────────
+//   1) s aur e alag sort
+//   2) Har i: e[j] <= s[i] tak j++
+//   3) best = max(best, i - j + 1)
+int minRooms(vector<int> s, vector<int> e) {
+    sort(s.begin(), s.end());
+    sort(e.begin(), e.end());
+    int j = 0, best = 0;
+    for (int i = 0; i < (int)s.size(); i++) {
+        while (e[j] <= s[i]) j++;                      // end time par room free
+        best = max(best, i - j + 1);
+    }
+    return best;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> s(n), e(n);
     for (int i = 0; i < n; i++) cin >> s[i] >> e[i];
-    sort(s.begin(), s.end());
-    sort(e.begin(), e.end());
-    int j = 0, best = 0;
-    for (int i = 0; i < n; i++) {
-        while (e[j] <= s[i]) j++;
-        best = max(best, i - j + 1);
-    }
-    cout << best << "\n";
+    cout << minRooms(s, e) << "\n";
+    return 0;
 }
