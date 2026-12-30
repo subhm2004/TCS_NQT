@@ -51,21 +51,36 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-vector<vector<int>> g;
+// ════════════════════════════════════════════════════════════════════════════
+// 2-SAT — implication graph + Tarjan SCC
+// ────────────────────────────────────────────────────────────────────────────
+// Har variable ke 2 node: x sach = 2(x-1), x jhooth = 2(x-1)+1. id ^ 1 = ulta.
+// (a OR b) = NOT a -> b, aur NOT b -> a.
+// x aur NOT x same SCC -> Unsatisfiable.
+// Tarjan SCCs ulte topological order me number deta hai — comp[x] < comp[NOT x] to x = True.
+// COMPLEX: Time O(N + M)  |  Space O(N + M)
+// ════════════════════════════════════════════════════════════════════════════
+
 vector<int> num, low, comp, st;
 int timer_ = 0, cc = 0;
 
-void dfs(int u) {
+// ── id: literal -> node number ──────────────────────────────────────────────
+//   1) +x -> 2(x-1) (sach), -x -> 2(x-1)+1 (jhooth)
+int id(int x) { return x > 0 ? 2 * (x - 1) : 2 * (-x - 1) + 1; }
+
+// ── dfs: Tarjan, comp[] bharta hai ──────────────────────────────────────────
+//   1) num = low = ++timer, stack
+//   2) comp < 0 matlab abhi stack par
+//   3) low == num -> pop karke comp = cc
+void dfs(int u, unordered_map<int, list<int>> &adj_List) {
     num[u] = low[u] = ++timer_;
     st.push_back(u);
-    for (int v : g[u]) {
+    for (int v : adj_List[u]) {
         if (!num[v]) {
-            dfs(v);
+            dfs(v, adj_List);
             low[u] = min(low[u], low[v]);
         } else if (comp[v] < 0)
             low[u] = min(low[u], num[v]);
@@ -84,21 +99,18 @@ void dfs(int u) {
 int main() {
     int n, m;
     cin >> n >> m;
-    g.resize(2 * n);
+    unordered_map<int, list<int>> adj_List;
     num.assign(2 * n, 0);
     low.assign(2 * n, 0);
     comp.assign(2 * n, -1);
-    auto id = [](int x) {
-        return x > 0 ? 2 * (x - 1) : 2 * (-x - 1) + 1;
-    };  // even = sach, odd = jhooth
-    while (m--) {
+    for (int i = 0; i < m; i++) {
         int a, b;
         cin >> a >> b;
-        g[id(a) ^ 1].push_back(id(b));
-        g[id(b) ^ 1].push_back(id(a));
+        adj_List[id(a) ^ 1].push_back(id(b));          // NOT a -> b
+        adj_List[id(b) ^ 1].push_back(id(a));          // NOT b -> a
     }
     for (int i = 0; i < 2 * n; i++)
-        if (!num[i]) dfs(i);
+        if (!num[i]) dfs(i, adj_List);
     for (int i = 0; i < n; i++)
         if (comp[2 * i] == comp[2 * i + 1]) {
             cout << "Unsatisfiable\n";
@@ -107,4 +119,5 @@ int main() {
     cout << "Satisfiable\n";
     for (int i = 0; i < n; i++)
         cout << "x" << i + 1 << "=" << (comp[2 * i] < comp[2 * i + 1] ? "True" : "False") << " ";
+    return 0;
 }
