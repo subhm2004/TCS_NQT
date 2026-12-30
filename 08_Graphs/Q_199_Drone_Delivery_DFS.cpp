@@ -49,34 +49,46 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-vector<vector<int>> g;
-vector<char> vis;
+// ════════════════════════════════════════════════════════════════════════════
+// DRONE DELIVERY DFS — directed, phir unreachable nodes
+// ────────────────────────────────────────────────────────────────────────────
+// adj_List[u] = u se jaane wale (directed, unweighted).
+// DFS: ek raaste par jitna gehra ja sako, phir laut ke agla — recursion = stack.
+// DFS ke baad jo visited nahi, wo unreachable.
+// COMPLEX: Time O(V + E log E)  |  Space O(V + E)
+// ════════════════════════════════════════════════════════════════════════════
 
-void dfs(int u) {
-    vis[u] = 1;
-    cout << u << " ";
-    for (int v : g[u])
-        if (!vis[v]) dfs(v);
+// ── dfs: u visit karo, order me daalo, unvisited neighbours par jao ─────────
+//   1) vis[u] = true, order me push
+//   2) Har v: unvisited to dfs(v)
+void dfs(int u, unordered_map<int, list<int>> &adj_List, vector<bool> &vis, vector<int> &order) {
+    vis[u] = true;
+    order.push_back(u);
+    for (int v : adj_List[u])
+        if (!vis[v]) dfs(v, adj_List, vis, order);
 }
 
 int main() {
-    int n, e, u, v;
+    int n, e;
     cin >> n >> e;
-    g.resize(n + 1);
-    vis.assign(n + 1, 0);
-    while (e--) {
+    unordered_map<int, list<int>> adj_List;
+    for (int i = 0; i < e; i++) {
+        int u, v;
         cin >> u >> v;
-        g[u].push_back(v);
+        adj_List[u].push_back(v);                      // directed: sirf u -> v
     }
-    for (auto &x : g) sort(x.begin(), x.end());
+    for (auto &it : adj_List) it.second.sort();
+
+    vector<bool> vis(n + 1, false);
+    vector<int> order;
+    dfs(1, adj_List, vis, order);
     cout << "DFS: ";
-    dfs(1);
+    for (int x : order) cout << x << " ";
     cout << "\n";
+
     bool all = true;
     for (int i = 1; i <= n; i++)
         if (!vis[i]) {
@@ -86,4 +98,5 @@ int main() {
         }
     if (all) cout << "All Reachable";
     cout << "\n";
+    return 0;
 }
