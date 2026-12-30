@@ -1,0 +1,7 @@
+{
+  "C_Cpp.default.cppStandard": "c++17",
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "cpp": "clang++ -std=c++17 -O2 \"$fullFileName\" -o \"$workspaceRoot/main\" && \"$workspaceRoot/main\""
+  }
+}
