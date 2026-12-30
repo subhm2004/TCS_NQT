@@ -48,41 +48,55 @@
 ============================================================================
 */
 
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<vector<pair<int, int>>> g(n + 1);
-    while (m--) {
-        int u, v, w;
-        cin >> u >> v >> w;
-        g[u].push_back({v, w});
-        g[v].push_back({u, w});
-    }
-    int S, D;
-    cin >> S >> D;
+// ════════════════════════════════════════════════════════════════════════════
+// AMBULANCE SHORTEST PATH — Dijkstra
+// ────────────────────────────────────────────────────────────────────────────
+// adj_List[u] = {(v, w)} — weighted, undirected.
+// dist[S] = 0, min-heap se sabse chhota dist wala node nikaalo — wo pakka.
+// Har neighbour: dist[u] + w < dist[v] -> update, heap me daalo.
+// Heap ki purani (badi) entries skip.
+// COMPLEX: Time O((V + E) log V)  |  Space O(V + E)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── dijkstra: src se har node ki shortest distance ──────────────────────────
+//   1) dist = INF, dist[src] = 0, pq me (0, src)
+//   2) Top nikaalo, d > dist[u] to purani entry — skip
+//   3) Relax: d + w < dist[v] -> update + push
+vector<long long> dijkstra(int n, unordered_map<int, list<pair<int, int>>> &adj_List, int src) {
     const long long INF = 1e18;
     vector<long long> dist(n + 1, INF);
-    priority_queue<pair<long long, int>, vector<pair<long long, int>>,
-                   greater<pair<long long, int>>>
-        pq;
-    dist[S] = 0;
-    pq.push({0, S});
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    dist[src] = 0;
+    pq.push({0, src});
     while (!pq.empty()) {
         auto [d, u] = pq.top();
         pq.pop();
-        if (d > dist[u]) continue;  // purani entry
-        for (auto [v, w] : g[u])
+        if (d > dist[u]) continue;                     // purani entry
+        for (auto [v, w] : adj_List[u])
             if (d + w < dist[v]) {
                 dist[v] = d + w;
                 pq.push({dist[v], v});
             }
     }
-    cout << (dist[D] == INF ? -1 : dist[D]) << "\n";
+    return dist;
+}
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    unordered_map<int, list<pair<int, int>>> adj_List;
+    for (int i = 0; i < m; i++) {
+        int u, v, w;
+        cin >> u >> v >> w;
+        adj_List[u].push_back({v, w});
+        adj_List[v].push_back({u, w});                 // undirected road
+    }
+    int S, D;
+    cin >> S >> D;
+    vector<long long> dist = dijkstra(n, adj_List, S);
+    cout << (dist[D] == (long long)1e18 ? -1 : dist[D]) << "\n";
+    return 0;
 }
