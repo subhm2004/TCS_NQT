@@ -45,27 +45,44 @@
 ============================================================================
 */
 
-#include <climits>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    string s, t;
-    cin >> s >> t;
+// ════════════════════════════════════════════════════════════════════════════
+// MINIMUM WINDOW SUBSTRING — expand jab tak valid, phir shrink
+// ────────────────────────────────────────────────────────────────────────────
+// need[c] = window me c ke kitne aur chahiye (negative = extra)
+// missing = t ke kitne chars abhi window me nahi
+// r badhao: zaroori char aaya -> missing--.
+// missing == 0 -> valid: l se sikodo, har baar best update.
+// COMPLEX: Time O(|S| + |T|)  |  Space O(256)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minWindow: s ka sabse chhota substring jisme t ke saare chars ───────────
+//   1) need array t se
+//   2) r expand: need[s[r]]-- > 0 to missing--
+//   3) missing == 0 tak: best update, l se hatao, zaroori nikla to missing++
+//   4) Na mile to ""
+string minWindow(const string &s, const string &t) {
     vector<int> need(256, 0);
     for (unsigned char c : t) need[c]++;
     int missing = t.size(), start = 0, len = INT_MAX;
     for (int l = 0, r = 0; r < (int)s.size(); r++) {
-        if (need[(unsigned char)s[r]]-- > 0) missing--;
+        if (need[(unsigned char)s[r]]-- > 0) missing--;          // zaroori char mila
         while (missing == 0) {
             if (r - l + 1 < len) {
                 len = r - l + 1;
                 start = l;
             }
-            if (++need[(unsigned char)s[l++]] > 0) missing++;
+            if (++need[(unsigned char)s[l++]] > 0) missing++;    // zaroori char nikal gaya
         }
     }
-    cout << (len == INT_MAX ? "\"\"" : s.substr(start, len)) << "\n";
+    return len == INT_MAX ? "\"\"" : s.substr(start, len);
+}
+
+int main() {
+    string s, t;
+    cin >> s >> t;
+    cout << minWindow(s, t) << "\n";
+    return 0;
 }
