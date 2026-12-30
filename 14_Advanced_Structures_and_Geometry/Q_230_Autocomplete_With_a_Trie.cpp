@@ -56,18 +56,39 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <map>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// AUTOCOMPLETE WITH A TRIE
+// ────────────────────────────────────────────────────────────────────────────
+// Har node: next[c] (map — alphabetical order apne aap) + end flag.
+// Insert: har char ka child banao/chalo, last par end = true.
+// Query: prefix tak chalo; na mile -> No Suggestions.
+// Mila to us node ke neeche DFS — map ki wajah se words alphabetical aate hain.
+// COMPLEX: Time O(total letters + output)
+// ════════════════════════════════════════════════════════════════════════════
 
 struct Node {
     map<char, Node *> next;
     bool end = false;
 };
 
+// ── insert: word trie me daalo ──────────────────────────────────────────────
+//   1) root se, har char ka child (na ho to banao)
+//   2) Last node par end = true
+void insert(Node *root, const string &s) {
+    Node *u = root;
+    for (char c : s) {
+        if (!u->next[c]) u->next[c] = new Node();
+        u = u->next[c];
+    }
+    u->end = true;
+}
+
+// ── collect: u ke neeche saare words (w = ab tak ka prefix) ─────────────────
+//   1) end -> w out me
+//   2) Har child: char jodo, recursion, hatao
 void collect(Node *u, string &w, vector<string> &out) {
     if (u->end) out.push_back(w);
     for (auto &[c, v] : u->next) {
@@ -84,18 +105,13 @@ int main() {
     string s;
     while (n--) {
         cin >> s;
-        Node *u = root;
-        for (char c : s) {
-            if (!u->next[c]) u->next[c] = new Node();
-            u = u->next[c];
-        }
-        u->end = true;
+        insert(root, s);
     }
     cin >> q;
     while (q--) {
         cin >> s;
         Node *u = root;
-        for (char c : s) {
+        for (char c : s) {                             // prefix tak chalo
             auto it = u->next.find(c);
             if (it == u->next.end()) {
                 u = nullptr;
@@ -109,4 +125,5 @@ int main() {
         for (size_t i = 0; i < out.size(); i++) cout << (i ? "," : "") << out[i];
         cout << "\n";
     }
+    return 0;
 }
