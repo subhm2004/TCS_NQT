@@ -45,28 +45,45 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <stack>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<long long> a(n);
-    for (auto &x : a) cin >> x;
-    a.push_back(0);  // sentinel, sab pop ho jayenge
+// ════════════════════════════════════════════════════════════════════════════
+// LARGEST RECTANGLE IN HISTOGRAM — monotonic stack
+// ────────────────────────────────────────────────────────────────────────────
+// Har bar height ho to left-right kitna fail sakta? Jab tak chhota bar na mile.
+// Stack me index, height badhti hui. Naya chhota aaya -> top ka right boundary i,
+// left boundary stack me uske neeche. Width = i - left - 1.
+// End me 0 height sentinel — sab pop ho jayein.
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── largestRectangle: max area ──────────────────────────────────────────────
+//   1) a.push_back(0) sentinel
+//   2) a[top] >= a[i] tak pop: area = h * (i - left - 1)
+//   3) i push
+long long largestRectangle(vector<long long> a) {
+    int n = a.size();
+    a.push_back(0);                                    // sentinel
     stack<int> st;
     long long best = 0;
     for (int i = 0; i <= n; i++) {
         while (!st.empty() && a[st.top()] >= a[i]) {
             long long h = a[st.top()];
             st.pop();
-            int left = st.empty() ? -1 : st.top();
+            int left = st.empty() ? -1 : st.top();     // left me pehla chhota
             best = max(best, h * (i - left - 1));
         }
         st.push(i);
     }
-    cout << best << "\n";
+    return best;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<long long> a(n);
+    for (auto &x : a) cin >> x;
+    cout << largestRectangle(a) << "\n";
+    return 0;
 }
