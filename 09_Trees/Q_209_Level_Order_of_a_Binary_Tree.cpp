@@ -41,14 +41,24 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// LEVEL ORDER OF ARRAY TREE — array ka order hi level order hai
+// ────────────────────────────────────────────────────────────────────────────
+// Index 1 se, node i ke bachche 2i aur 2i+1:
+//   index 1 -> level 0, index 2,3 -> level 1, index 4..7 -> level 2 ...
+// Isliye bas left se right padho, -1 (khaali) skip. Queue ki zaroorat nahi.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n, x;
     cin >> n;
     while (n--) {
         cin >> x;
-        if (x != -1) cout << x << " ";
+        if (x != -1) cout << x << " ";                 // -1 = node nahi
     }
+    return 0;
 }
