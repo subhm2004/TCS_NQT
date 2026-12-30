@@ -44,28 +44,41 @@
 ============================================================================
 */
 
-#include <cctype>
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// CUSTOM CAESAR CIPHER — letters aur digits dono shift
+// ────────────────────────────────────────────────────────────────────────────
+// lowercase: (c - 'a' + k) % 26 + 'a'
+// uppercase: (c - 'A' + k) % 26 + 'A'
+// digit    : (c - '0' + k) % 10 + '0'
+// Baaki (space, symbol) waise hi. k < 0 -> INVALID INPUT.
+// COMPLEX: Time O(length)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── encrypt: har char ko k aage khiskao ─────────────────────────────────────
+//   1) islower / isupper / isdigit check
+//   2) Apni range me % se ghuma do
+string encrypt(string s, int k) {
+    for (char &ch : s) {
+        unsigned char c = ch;
+        if (islower(c)) ch = (c - 'a' + k) % 26 + 'a';
+        else if (isupper(c)) ch = (c - 'A' + k) % 26 + 'A';
+        else if (isdigit(c)) ch = (c - '0' + k) % 10 + '0';
+    }
+    return s;
+}
 
 int main() {
     string s;
     int k;
-    getline(cin, s);
+    getline(cin, s);                                   // text me space ho sakte hain
     cin >> k;
     if (k < 0) {
         cout << "INVALID INPUT\n";
         return 0;
     }
-    for (char &ch : s) {
-        unsigned char c = ch;
-        if (islower(c))
-            ch = (c - 'a' + k) % 26 + 'a';
-        else if (isupper(c))
-            ch = (c - 'A' + k) % 26 + 'A';
-        else if (isdigit(c))
-            ch = (c - '0' + k) % 10 + '0';
-    }
-    cout << "The encrypted Text is: " << s << "\n";
+    cout << "The encrypted Text is: " << encrypt(s, k) << "\n";
+    return 0;
 }
