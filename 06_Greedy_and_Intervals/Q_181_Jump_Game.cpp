@@ -40,24 +40,35 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// JUMP GAME — sabse door reach track karo
+// ────────────────────────────────────────────────────────────────────────────
+// reach = ab tak ka sabse door index.
+// i > reach -> i tak pahunch hi nahi sakte. Warna reach = max(reach, i + a[i]).
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── canJump: last index tak pahunch sakte hain? ─────────────────────────────
+//   1) reach = 0
+//   2) Har i: i > reach -> false
+//   3) reach update
+bool canJump(const vector<int> &a) {
+    int reach = 0;
+    for (int i = 0; i < (int)a.size(); i++) {
+        if (i > reach) return false;
+        reach = max(reach, i + a[i]);
+    }
+    return true;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-    int reach = 0;
-    bool ok = true;
-    for (int i = 0; i < n; i++) {
-        if (i > reach) {
-            ok = false;
-            break;
-        }
-        reach = max(reach, i + a[i]);
-    }
-    cout << (ok ? "Can Reach" : "Cannot Reach") << "\n";
+    cout << (canJump(a) ? "Can Reach" : "Cannot Reach") << "\n";
+    return 0;
 }
