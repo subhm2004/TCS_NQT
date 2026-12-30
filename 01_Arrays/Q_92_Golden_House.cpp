@@ -46,33 +46,52 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <unordered_map>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n;
-    long long k;
-    cin >> n >> k;
+// ════════════════════════════════════════════════════════════════════════════
+// GOLDEN HOUSE — sum exactly k wali range, sabse chhota L phir sabse chhota R
+// ────────────────────────────────────────────────────────────────────────────
+// p[i] = pehle i houses ka sum. Range [L, R] sum = p[R] - p[L-1].
+// Chahiye p[R] = p[L-1] + k.
+// L ko peeche se chalao, map me "prefix value -> sabse chhota index" rakho:
+//   - map me sirf L ya aage ke R
+//   - same value ka index chhota hota jata hai (sabse chhota R)
+//   - last match = sabse chhota L
+// COMPLEX: Time O(N) average  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── findRange: {L, R} (1-based) ya {-1, -1} ─────────────────────────────────
+//   1) Prefix sum banao
+//   2) l = n-1 se 0: at[p[l+1]] = l+1, phir p[l] + k dhoondo
+//   3) Mila to bl, br update
+pair<int, int> findRange(const vector<long long> &a, long long k) {
+    int n = a.size();
     vector<long long> p(n + 1, 0);
-    for (int i = 1; i <= n; i++) {
-        cin >> p[i];
-        p[i] += p[i - 1];
-    }
-    unordered_map<long long, int> at;
+    for (int i = 1; i <= n; i++) p[i] = p[i - 1] + a[i - 1];
+
+    unordered_map<long long, int> at;                  // prefix value -> sabse chhota R
     int bl = -1, br = -1;
     for (int l = n - 1; l >= 0; l--) {
-        at[p[l + 1]] = l + 1;
+        at[p[l + 1]] = l + 1;                          // R = l + 1 ab allowed
         auto it = at.find(p[l] + k);
         if (it != at.end()) {
             bl = l + 1;
             br = it->second;
         }
     }
-    if (bl < 0)
-        cout << -1 << "\n";
-    else
-        cout << bl << " " << br << "\n";
+    return {bl, br};
+}
+
+int main() {
+    int n;
+    long long k;
+    cin >> n >> k;
+    vector<long long> a(n);
+    for (auto &x : a) cin >> x;
+
+    pair<int, int> ans = findRange(a, k);
+    if (ans.first < 0) cout << -1 << "\n";
+    else cout << ans.first << " " << ans.second << "\n";
+    return 0;
 }
