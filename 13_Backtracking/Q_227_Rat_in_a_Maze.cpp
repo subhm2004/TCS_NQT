@@ -51,17 +51,23 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<vector<int>> g;
-bool found = false;
-string path;
+// ════════════════════════════════════════════════════════════════════════════
+// RAT IN A MAZE — backtracking, sirf D aur R
+// ────────────────────────────────────────────────────────────────────────────
+// Har cell: pehle D try, phir R. Path me move jodo, laut ke hatao (pop).
+// D pehle likhne se paths apne aap alphabetical (D < R).
+// COMPLEX: Time O(2^(2N))  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
-void go(int r, int c) {
+// ── go: (r, c) se end tak saare raaste print ────────────────────────────────
+//   1) Bahar ya 0 -> return
+//   2) End -> path print, found = true
+//   3) D push, go, pop; R push, go, pop
+void go(int r, int c, const vector<vector<int>> &g, string &path, bool &found) {
+    int n = g.size();
     if (r >= n || c >= n || !g[r][c]) return;
     if (r == n - 1 && c == n - 1) {
         cout << path << "\n";
@@ -69,18 +75,22 @@ void go(int r, int c) {
         return;
     }
     path.push_back('D');
-    go(r + 1, c);
-    path.pop_back();
+    go(r + 1, c, g, path, found);
+    path.pop_back();                                   // backtrack
     path.push_back('R');
-    go(r, c + 1);
+    go(r, c + 1, g, path, found);
     path.pop_back();
 }
 
 int main() {
+    int n;
     cin >> n;
-    g.assign(n, vector<int>(n));
+    vector<vector<int>> g(n, vector<int>(n));
     for (auto &r : g)
         for (int &x : r) cin >> x;
-    go(0, 0);
+    string path;
+    bool found = false;
+    go(0, 0, g, path, found);
     if (!found) cout << "No Path\n";
+    return 0;
 }
