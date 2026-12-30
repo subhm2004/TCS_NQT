@@ -47,17 +47,35 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    long long a, b, m;
-    cin >> a >> b >> m;
+// ════════════════════════════════════════════════════════════════════════════
+// MODULAR EXPONENTIATION — a^b mod m, O(log b)
+// ────────────────────────────────────────────────────────────────────────────
+// b ko binary me socho: a^13 = a^8 * a^4 * a^1.
+// a ko square karte jao, jahan b ki bit 1 hai wahan result me guna.
+// r = 1 % m se shuru — m = 1 par answer 0 aana chahiye.
+// COMPLEX: Time O(log b)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── modPow: a^b % m ─────────────────────────────────────────────────────────
+//   1) r = 1 % m, a %= m
+//   2) b ki har bit: ON to r = r*a % m
+//   3) a = a*a % m, b >>= 1
+long long modPow(long long a, long long b, long long m) {
     long long r = 1 % m;
     a %= m;
     for (; b; b >>= 1) {
         if (b & 1) r = r * a % m;
         a = a * a % m;
     }
-    cout << r << "\n";
+    return r;
+}
+
+int main() {
+    long long a, b, m;
+    cin >> a >> b >> m;
+    cout << modPow(a, b, m) << "\n";
+    return 0;
 }
