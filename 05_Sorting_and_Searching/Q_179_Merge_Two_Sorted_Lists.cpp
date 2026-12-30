@@ -43,9 +43,29 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MERGE TWO SORTED LISTS — two pointers, O(N + M)
+// ────────────────────────────────────────────────────────────────────────────
+// Dono ke shuru par pointer. Jo chhota wo output, uska pointer aage.
+// Ek khatam ho jaye to doosri ka bacha hissa seedha. Barabar par pehli list.
+// COMPLEX: Time O(N + M)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── mergeSorted: do sorted arrays ko ek sorted array ────────────────────────
+//   1) i, j = 0
+//   2) j khatam ya a[i] <= b[j] -> a se lo, warna b se
+vector<int> mergeSorted(const vector<int> &a, const vector<int> &b) {
+    vector<int> res;
+    size_t i = 0, j = 0;
+    while (i < a.size() || j < b.size()) {
+        if (j == b.size() || (i < a.size() && a[i] <= b[j])) res.push_back(a[i++]);
+        else res.push_back(b[j++]);
+    }
+    return res;
+}
 
 int main() {
     int n, m;
@@ -55,11 +75,6 @@ int main() {
     cin >> m;
     vector<int> b(m);
     for (int &x : b) cin >> x;
-    int i = 0, j = 0;
-    while (i < n || j < m) {
-        if (j == m || (i < n && a[i] <= b[j]))
-            cout << a[i++] << " ";
-        else
-            cout << b[j++] << " ";
-    }
+    for (int x : mergeSorted(a, b)) cout << x << " ";
+    return 0;
 }
