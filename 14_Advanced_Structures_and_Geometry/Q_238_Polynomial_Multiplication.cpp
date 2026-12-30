@@ -48,15 +48,25 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <cmath>
-#include <complex>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// POLYNOMIAL MULTIPLICATION — FFT
+// ────────────────────────────────────────────────────────────────────────────
+// Seedha guna O(N * M) — 10^5 par bahut slow.
+// FFT: coefficients ko points par values me badlo (O(N log N)), point-wise guna,
+// phir inverse FFT se wapas coefficients. Size = N + M + 1 se bada 2 ka power.
+// Answer double me aata hai — llround se integer.
+// COMPLEX: Time O((N + M) log(N + M))
+// ════════════════════════════════════════════════════════════════════════════
 
 typedef complex<double> cd;
 
+// ── fft: in-place FFT (inv = true -> inverse) ───────────────────────────────
+//   1) Bit-reversal order me rakho
+//   2) len = 2, 4, 8 ...: butterfly u + v*w, u - v*w
+//   3) Inverse me end par n se divide
 void fft(vector<cd> &a, bool inv) {
     int n = a.size();
     for (int i = 1, j = 0; i < n; i++) {
@@ -94,12 +104,13 @@ int main() {
         b.push_back(x);
     }
     int s = 1;
-    while (s < n + m + 1) s *= 2;
+    while (s < n + m + 1) s *= 2;                      // 2 ka power
     a.resize(s);
     b.resize(s);
     fft(a, false);
     fft(b, false);
-    for (int i = 0; i < s; i++) a[i] *= b[i];
+    for (int i = 0; i < s; i++) a[i] *= b[i];          // point-wise guna
     fft(a, true);
     for (int i = 0; i <= n + m; i++) cout << llround(a[i].real()) << " ";
+    return 0;
 }
