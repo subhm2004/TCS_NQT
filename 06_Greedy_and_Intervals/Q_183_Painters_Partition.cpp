@@ -45,32 +45,52 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// PAINTERS PARTITION — binary search on answer
+// ────────────────────────────────────────────────────────────────────────────
+// Limit L me ho sakta hai to L se bade me bhi — monotonic.
+// Range: [sabse bada board, sab ka sum].
+// Check: greedy boards dete jao, L cross ho to naya painter. painters <= k -> possible.
+// COMPLEX: Time O(N log(sum))
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── paintersNeeded: limit mid me kitne painters ─────────────────────────────
+//   1) cur + x > mid -> naya painter, cur = 0
+//   2) cur += x
+int paintersNeeded(const vector<long long> &a, long long mid) {
+    long long cur = 0;
+    int painters = 1;
+    for (long long x : a) {
+        if (cur + x > mid) {
+            painters++;
+            cur = 0;
+        }
+        cur += x;
+    }
+    return painters;
+}
+
+// ── minLargestSum: sabse bada group-sum minimum ─────────────────────────────
+//   1) lo = max board, hi = total
+//   2) mid possible -> hi = mid, warna lo = mid + 1
+long long minLargestSum(const vector<long long> &a, int k) {
+    long long lo = *max_element(a.begin(), a.end()), hi = accumulate(a.begin(), a.end(), 0LL);
+    while (lo < hi) {
+        long long mid = (lo + hi) / 2;
+        if (paintersNeeded(a, mid) <= k) hi = mid;     // ho gaya — aur chhota try
+        else lo = mid + 1;
+    }
+    return lo;
+}
 
 int main() {
     int n, k;
     cin >> n >> k;
     vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    long long lo = *max_element(a.begin(), a.end()), hi = accumulate(a.begin(), a.end(), 0LL);
-    while (lo < hi) {
-        long long mid = (lo + hi) / 2, cur = 0;
-        int painters = 1;
-        for (long long x : a) {
-            if (cur + x > mid) {
-                painters++;
-                cur = 0;
-            }
-            cur += x;
-        }
-        if (painters <= k)
-            hi = mid;
-        else
-            lo = mid + 1;
-    }
-    cout << lo << "\n";
+    cout << minLargestSum(a, k) << "\n";
+    return 0;
 }
