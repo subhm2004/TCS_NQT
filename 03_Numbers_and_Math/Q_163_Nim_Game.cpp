@@ -43,15 +43,24 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// NIM GAME — saare piles ka XOR
+// ────────────────────────────────────────────────────────────────────────────
+// XOR != 0 -> pehla player jeetega (hamesha XOR ko 0 bana sakta hai)
+// XOR == 0 -> doosra player jeetega
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n, x, r = 0;
     cin >> n;
     while (n--) {
         cin >> x;
-        r ^= x;
+        r ^= x;                                        // sab piles ka XOR
     }
     cout << (r ? "First Player Wins" : "Second Player Wins") << "\n";
+    return 0;
 }
