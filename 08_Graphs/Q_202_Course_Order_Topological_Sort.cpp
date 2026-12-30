@@ -50,22 +50,24 @@
 ============================================================================
 */
 
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n, e, a, b;
-    cin >> n >> e;
-    vector<vector<int>> g(n + 1);
-    vector<int> indeg(n + 1, 0);
-    while (e--) {
-        cin >> a >> b;
-        g[a].push_back(b);
-        indeg[b]++;
-    }
+// ════════════════════════════════════════════════════════════════════════════
+// COURSE ORDER — topological sort (Kahn's algorithm)
+// ────────────────────────────────────────────────────────────────────────────
+// adj_List[a] = jo courses a ke baad aate hain. indeg[v] = v se pehle kitne zaroori.
+// indeg 0 wale ready. Ek lo, uske baad walon ka indeg--, 0 hua to ready.
+// Saare nahi nikle -> cycle -> Impossible.
+// Min-heap: kai ready hon to chhota number pehle.
+// COMPLEX: Time O((V + E) log V)  |  Space O(V + E)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── topoSort: valid order, cycle ho to khaali ───────────────────────────────
+//   1) indeg 0 wale pq me
+//   2) Pop -> order, neighbours ka indeg--
+//   3) order.size() < n -> cycle
+vector<int> topoSort(int n, unordered_map<int, list<int>> &adj_List, vector<int> &indeg) {
     priority_queue<int, vector<int>, greater<int>> pq;
     vector<int> order;
     for (int i = 1; i <= n; i++)
@@ -74,12 +76,28 @@ int main() {
         int u = pq.top();
         pq.pop();
         order.push_back(u);
-        for (int v : g[u])
+        for (int v : adj_List[u])
             if (--indeg[v] == 0) pq.push(v);
     }
-    if ((int)order.size() < n)
-        cout << "Impossible";
+    if ((int)order.size() < n) return {};
+    return order;
+}
+
+int main() {
+    int n, e;
+    cin >> n >> e;
+    unordered_map<int, list<int>> adj_List;
+    vector<int> indeg(n + 1, 0);
+    for (int i = 0; i < e; i++) {
+        int a, b;
+        cin >> a >> b;
+        adj_List[a].push_back(b);                      // a pehle, b baad me
+        indeg[b]++;
+    }
+    vector<int> order = topoSort(n, adj_List, indeg);
+    if (order.empty()) cout << "Impossible";
     else
         for (int x : order) cout << x << " ";
     cout << "\n";
+    return 0;
 }
