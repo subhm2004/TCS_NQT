@@ -47,31 +47,30 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <string>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MINIMUM DEPTH OF BINARY TREE — BFS, pehla leaf
+// ────────────────────────────────────────────────────────────────────────────
+// Root se sabse paas wale LEAF tak kitne nodes.
+// BFS level by level — jo pehla leaf mile wahi answer.
+// (DFS me min(left, right) likhne par ek bachche wale node par galti: khaali
+//  side 0 deti hai jabki wo leaf nahi.)
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
 struct Node {
     int val;
     Node *left = nullptr, *right = nullptr;
-
-    Node(int v) : val(v) {
-    }
+    Node(int v) : val(v) {}
 };
 
-int main() {
-    int n;
-    cin >> n;
-    vector<string> t(n);
-    for (auto &s : t) cin >> s;
-    if (n == 0 || t[0] == "null") {
-        cout << 0 << "\n";
-        return 0;
-    }
-    // level order se tree banao
+// ── buildTree: level order ("null" = khaali) se ─────────────────────────────
+//   1) Root = t[0]
+//   2) Har parent: left, phir right
+Node *buildTree(const vector<string> &t) {
+    int n = t.size();
     Node *root = new Node(stoi(t[0]));
     queue<Node *> q;
     q.push(root);
@@ -86,17 +85,34 @@ int main() {
             i++;
         }
     }
-    // BFS me jo pehla leaf mile wahi answer
+    return root;
+}
+
+// ── minDepth: BFS me pehle leaf ki depth ────────────────────────────────────
+//   1) (root, 1) queue me
+//   2) Pop: leaf -> depth return
+//   3) Bachche (d + 1) ke saath push
+int minDepth(Node *root) {
     queue<pair<Node *, int>> bfs;
     bfs.push({root, 1});
     while (true) {
         auto [u, d] = bfs.front();
         bfs.pop();
-        if (!u->left && !u->right) {
-            cout << d << "\n";
-            return 0;
-        }
+        if (!u->left && !u->right) return d;           // pehla leaf
         if (u->left) bfs.push({u->left, d + 1});
         if (u->right) bfs.push({u->right, d + 1});
     }
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<string> t(n);
+    for (auto &s : t) cin >> s;
+    if (n == 0 || t[0] == "null") {
+        cout << 0 << "\n";
+        return 0;
+    }
+    cout << minDepth(buildTree(t)) << "\n";
+    return 0;
 }
