@@ -44,21 +44,36 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// KADANE — maximum subarray sum
+// ────────────────────────────────────────────────────────────────────────────
+// cur = i par khatam hone wala sabse bada sum.
+// Har element par: pichla sum saath lo (cur + a[i]) ya yahin se naya (a[i]).
+// 0 se shuru mat karo — sab negative ho to answer sabse bada negative hai, 0 nahi.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxSubArray: sabse bada lagatar sum ─────────────────────────────────────
+//   1) cur = best = a[0]
+//   2) cur = max(a[i], cur + a[i])
+//   3) best = max(best, cur)
+long long maxSubArray(const vector<int> &a) {
+    long long cur = a[0], best = a[0];
+    for (size_t i = 1; i < a.size(); i++) {
+        cur = max<long long>(a[i], cur + a[i]);        // naya shuru ya aage badhao
+        best = max(best, cur);
+    }
+    return best;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-
-    long long cur = a[0], best = a[0];  // 0 se start mat karo, all-negative fail hoga
-    for (int i = 1; i < n; i++) {
-        cur = max<long long>(a[i], cur + a[i]);
-        best = max(best, cur);
-    }
-    cout << best << "\n";
+    cout << maxSubArray(a) << "\n";
+    return 0;
 }
