@@ -61,9 +61,9 @@
       karta hai. Dono mat milana.
     - i = 0 wali row bhi loop me chalani hai, warna 'c*a*b' jaise case fail.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·M), Space O(N·M)
 
@@ -71,43 +71,53 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-string s, p;
-vector<vector<int>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// REGULAR EXPRESSION MATCHER — '.' koi ek char, 'x*' x zero ya zyada baar
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, j) = s[i..] aur p[j..] match?
+// solveTab : dp[i][j] = s ke pehle i aur p ke pehle j match?
+// "x*": zero baar (j+2) ya ek char khao aur x* wahin (i+1).
+// COMPLEX: Time O(N * M)  |  Space O(N * M)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, j): s[i..] aur p[j..] match karte hain?
-int f(int i, int j) {
+// ── f: s[i..] aur p[j..] match? ─────────────────────────────────────────────
+//   1) Pattern khatam -> s bhi khatam?
+//   2) first = current char match
+//   3) Agla '*' -> f(i, j+2) || (first && f(i+1, j))
+//   4) Warna first && f(i+1, j+1)
+int f(int i, int j, const string &s, const string &p, vector<vector<int>> &memo) {
     if (j == (int)p.size()) return i == (int)s.size();
     int &r = memo[i][j];
     if (r != -1) return r;
-    bool first = i < (int)s.size() && (p[j] == '.' || p[j] == s[i]);  // current letter match?
+    bool first = i < (int)s.size() && (p[j] == '.' || p[j] == s[i]);   // current letter match?
     if (j + 1 < (int)p.size() && p[j + 1] == '*')
-        return r = f(i, j + 2) || (first && f(i + 1, j));  // zero baar, ya ek baar aur
-    return r = first && f(i + 1, j + 1);
+        return r = f(i, j + 2, s, p, memo) || (first && f(i + 1, j, s, p, memo));   // zero baar, ya ek baar aur
+    return r = first && f(i + 1, j + 1, s, p, memo);
 }
 
-bool solveMemo() {
-    memo.assign(s.size() + 1, vector<int>(p.size() + 1, -1));
-    return f(0, 0);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+bool solveME(const string &s, const string &p) {
+    vector<vector<int>> memo(s.size() + 1, vector<int>(p.size() + 1, -1));
+    return f(0, 0, s, p, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-bool solveTab() {
+// ── solveTab: i = 0 se bhi (khaali s "a*b*" se match ho sakti) ──────────────
+//   1) '*': dp[i][j-2] (zero baar) ya (char match && dp[i-1][j])
+//   2) Normal: char match && dp[i-1][j-1]
+bool solveTab(const string &s, const string &p) {
     int n = s.size(), m = p.size();
     vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0));
     dp[0][0] = 1;
     for (int i = 0; i <= n; i++)
         for (int j = 1; j <= m; j++) {
             if (p[j - 1] == '*') {
-                if (j < 2) continue;      // '*' se pattern shuru nahi hota
-                dp[i][j] = dp[i][j - 2];  // zero baar
-                if (i > 0 && (p[j - 2] == '.' || p[j - 2] == s[i - 1]) && dp[i - 1][j])
-                    dp[i][j] = 1;
+                if (j < 2) continue;                   // '*' se pattern shuru nahi hota
+                dp[i][j] = dp[i][j - 2];               // zero baar
+                if (i > 0 && (p[j - 2] == '.' || p[j - 2] == s[i - 1]) && dp[i - 1][j]) dp[i][j] = 1;
             } else if (i > 0 && (p[j - 1] == '.' || p[j - 1] == s[i - 1]))
                 dp[i][j] = dp[i - 1][j - 1];
         }
@@ -115,7 +125,9 @@ bool solveTab() {
 }
 
 int main() {
+    string s, p;
     getline(cin, s);
     getline(cin, p);
-    cout << (solveTab() ? "Match" : "No Match") << "\n";
+    cout << (solveTab(s, p) ? "Match" : "No Match") << "\n";
+    return 0;
 }
