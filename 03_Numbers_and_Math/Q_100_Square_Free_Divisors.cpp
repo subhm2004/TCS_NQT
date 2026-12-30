@@ -42,12 +42,23 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    long long n;
-    cin >> n;
+// ════════════════════════════════════════════════════════════════════════════
+// SQUARE-FREE DIVISORS — 2^(distinct primes) - 1
+// ────────────────────────────────────────────────────────────────────────────
+// Square-free divisor me har prime max EK baar.
+// d alag primes -> har prime lo ya na lo = 2^d. "Kuch nahi liya" = 1, hatao.
+// Bas N ke alag prime factors gino (sqrt(N) tak).
+// COMPLEX: Time O(sqrt N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── countSquareFree: 1 ke alawa square-free divisors ────────────────────────
+//   1) p = 2 se sqrt tak: divide ho to d++, poora nikaal do
+//   2) Bacha n > 1 -> ek bada prime, d++
+//   3) (1 << d) - 1
+long long countSquareFree(long long n) {
     int d = 0;
     for (long long p = 2; p * p <= n; p++)
         if (n % p == 0) {
@@ -55,5 +66,12 @@ int main() {
             while (n % p == 0) n /= p;
         }
     if (n > 1) d++;
-    cout << (1LL << d) - 1 << "\n";
+    return (1LL << d) - 1;
+}
+
+int main() {
+    long long n;
+    cin >> n;
+    cout << countSquareFree(n) << "\n";
+    return 0;
 }
