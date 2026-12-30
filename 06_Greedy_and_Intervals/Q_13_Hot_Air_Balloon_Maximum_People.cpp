@@ -43,10 +43,29 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// HOT AIR BALLOON — zyada se zyada log
+// ────────────────────────────────────────────────────────────────────────────
+// Greedy: sabse halke pehle. Sort karke chadhate jao jab tak fit ho.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxPeople: capacity x me kitne log ──────────────────────────────────────
+//   1) Sort
+//   2) Har v: v > x to break, warna x -= v, count++
+int maxPeople(vector<long long> w, long long x) {
+    sort(w.begin(), w.end());
+    int count = 0;
+    for (long long v : w) {
+        if (v > x) break;                              // aage wale aur bhaari
+        x -= v;
+        count++;
+    }
+    return count;
+}
 
 int main() {
     int n;
@@ -54,12 +73,6 @@ int main() {
     cin >> n >> x;
     vector<long long> w(n);
     for (auto &v : w) cin >> v;
-    sort(w.begin(), w.end());
-    int count = 0;
-    for (long long v : w) {
-        if (v > x) break;
-        x -= v;
-        count++;
-    }
-    cout << count << "\n";
+    cout << maxPeople(w, x) << "\n";
+    return 0;
 }
