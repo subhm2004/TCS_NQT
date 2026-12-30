@@ -65,46 +65,73 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <climits>
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAXIMUM FLOW — Edmonds-Karp (Ford-Fulkerson + BFS)
+// ────────────────────────────────────────────────────────────────────────────
+// cap[u][v] = bachi capacity. adj_List[u] = u ke padosi (dono disha, residual ke liye).
+// BFS se 1 se N tak raasta jisme har edge cap > 0.
+// Bottleneck = raaste ki sabse kam cap. Aage ghatao, ulti badhao.
+// Raasta na mile to ruko.
+// COMPLEX: Time O(V * E^2)  |  Space O(V^2)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── bfsPath: 1 se n tak raasta, par[] bharo ─────────────────────────────────
+//   1) par[1] = 1 (visited), queue
+//   2) Padosi v: unvisited aur cap > 0 -> par[v] = u
+//   3) par[n] != 0 -> raasta mila
+bool bfsPath(int n, unordered_map<int, list<int>> &adj_List, vector<vector<long long>> &cap, vector<int> &par) {
+    par.assign(n + 1, 0);
+    par[1] = 1;
+    queue<int> q;
+    q.push(1);
+    while (!q.empty() && !par[n]) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj_List[u])
+            if (!par[v] && cap[u][v] > 0) {
+                par[v] = u;
+                q.push(v);
+            }
+    }
+    return par[n] != 0;
+}
+
+// ── maxFlow: kul flow ───────────────────────────────────────────────────────
+//   1) Jab tak raasta: bottleneck nikaalo
+//   2) cap[par][v] -= f, cap[v][par] += f
+long long maxFlow(int n, unordered_map<int, list<int>> &adj_List, vector<vector<long long>> &cap) {
+    long long flow = 0;
+    vector<int> par;
+    while (bfsPath(n, adj_List, cap, par)) {
+        long long f = LLONG_MAX;
+        for (int v = n; v != 1; v = par[v]) f = min(f, cap[par[v]][v]);
+        for (int v = n; v != 1; v = par[v]) {
+            cap[par[v]][v] -= f;                       // aage ki capacity kam
+            cap[v][par[v]] += f;                       // ulti (residual) zyada
+        }
+        flow += f;
+    }
+    return flow;
+}
 
 int main() {
     int n, e;
     cin >> n >> e;
     vector<vector<long long>> cap(n + 1, vector<long long>(n + 1, 0));
-    while (e--) {
+    unordered_map<int, list<int>> adj_List;
+    for (int i = 0; i < e; i++) {
         int u, v;
         long long c;
         cin >> u >> v >> c;
-        cap[u][v] += c;
-    }
-    long long flow = 0;
-    while (true) {
-        vector<int> par(n + 1, 0);
-        par[1] = 1;
-        queue<int> q;
-        q.push(1);
-        while (!q.empty() && !par[n]) {
-            int u = q.front();
-            q.pop();
-            for (int v = 1; v <= n; v++)
-                if (!par[v] && cap[u][v] > 0) {
-                    par[v] = u;
-                    q.push(v);
-                }
+        if (cap[u][v] == 0 && cap[v][u] == 0) {        // pehli baar ye pair — dono taraf padosi
+            adj_List[u].push_back(v);
+            adj_List[v].push_back(u);
         }
-        if (!par[n]) break;  // ab koi raasta nahi
-        long long f = LLONG_MAX;
-        for (int v = n; v != 1; v = par[v]) f = min(f, cap[par[v]][v]);
-        for (int v = n; v != 1; v = par[v]) {
-            cap[par[v]][v] -= f;
-            cap[v][par[v]] += f;
-        }
-        flow += f;
+        cap[u][v] += c;                                // same edge dobara: capacity jodo
     }
-    cout << flow << "\n";
+    cout << maxFlow(n, adj_List, cap) << "\n";
+    return 0;
 }
