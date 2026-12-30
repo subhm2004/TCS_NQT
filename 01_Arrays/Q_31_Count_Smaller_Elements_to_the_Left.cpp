@@ -47,28 +47,29 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-class BIT {
-    vector<int> t;
+// ════════════════════════════════════════════════════════════════════════════
+// COUNT SMALLER ELEMENTS TO THE LEFT — Fenwick tree (BIT) + rank
+// ────────────────────────────────────────────────────────────────────────────
+// Values ko rank 1..k me badlo (sort + unique + lower_bound).
+// Left se chalo: BIT me ab tak dekhe ranks. sum(rank - 1) = x se chhote.
+// Phir apna rank BIT me add. Barabar wale chhote nahi — isliye rank - 1.
+// COMPLEX: Time O(N log N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
-public:
-    BIT(int n) : t(n + 1, 0) {
-    }
+// ── add: rank i ka count +1 ─────────────────────────────────────────────────
+void add(vector<int> &t, int i) {
+    for (; i < (int)t.size(); i += i & -i) t[i]++;
+}
 
-    void add(int i) {
-        for (; i < (int)t.size(); i += i & -i) t[i]++;
-    }
-
-    int sum(int i) {
-        int s = 0;
-        for (; i > 0; i -= i & -i) s += t[i];
-        return s;
-    }
-};
+// ── sum: rank 1..i ka total count ───────────────────────────────────────────
+int sum(const vector<int> &t, int i) {
+    int s = 0;
+    for (; i > 0; i -= i & -i) s += t[i];
+    return s;
+}
 
 int main() {
     int n;
@@ -76,13 +77,14 @@ int main() {
     vector<int> a(n);
     for (int &x : a) cin >> x;
 
-    vector<int> v = a;
+    vector<int> v = a;                                 // rank ke liye sorted unique
     sort(v.begin(), v.end());
     v.erase(unique(v.begin(), v.end()), v.end());
-    BIT bit(v.size());
+    vector<int> t(v.size() + 1, 0);                    // BIT
     for (int x : a) {
         int r = lower_bound(v.begin(), v.end(), x) - v.begin() + 1;
-        cout << bit.sum(r - 1) << " ";
-        bit.add(r);
+        cout << sum(t, r - 1) << " ";                  // pehle aaye chhote
+        add(t, r);
     }
+    return 0;
 }
