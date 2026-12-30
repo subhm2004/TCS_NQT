@@ -42,24 +42,39 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <unordered_set>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// LONGEST CONSECUTIVE SEQUENCE — hash set, O(N)
+// ────────────────────────────────────────────────────────────────────────────
+// Sab values set me daalo.
+// Sequence sirf wahan se gino jahan x-1 set me NAHI hai (x shuruaat hai).
+// Isse har value ek hi baar gini jaati hai.
+// COMPLEX: Time O(N) average  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── longestConsecutive: sabse lambi x, x+1, x+2 ... chain ───────────────────
+//   1) unordered_set banao
+//   2) Har x: x-1 set me hai to skip (beech ka hai)
+//   3) Warna x+1, x+2 ... jitna mile gino, best update
+int longestConsecutive(const vector<int> &a) {
+    unordered_set<int> s(a.begin(), a.end());
+    int best = 0;
+    for (int x : s) {
+        if (s.count(x - 1)) continue;                  // x shuruaat nahi
+        int len = 1;
+        while (s.count(x + len)) len++;
+        best = max(best, len);
+    }
+    return best;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-    unordered_set<int> s(a.begin(), a.end());
-    int best = 0;
-    for (int x : s)
-        if (!s.count(x - 1)) {
-            int len = 1;
-            while (s.count(x + len)) len++;
-            best = max(best, len);
-        }
-    cout << best << "\n";
+    cout << longestConsecutive(a) << "\n";
+    return 0;
 }
