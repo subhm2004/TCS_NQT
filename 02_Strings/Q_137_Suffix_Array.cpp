@@ -41,16 +41,24 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <numeric>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    string s;
-    cin >> s;
+// ════════════════════════════════════════════════════════════════════════════
+// SUFFIX ARRAY — prefix doubling
+// ────────────────────────────────────────────────────────────────────────────
+// Pehle 1 char se rank, phir 2, 4, 8 ... chars se.
+// Length 2k ki key = (pehle k ka rank, agle k ka rank) — dono pichle round se pata.
+// Saare ranks alag ho jayein (max rank = n-1) to ruko.
+// COMPLEX: Time O(N log^2 N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── suffixArray: sorted suffixes ke starting index ──────────────────────────
+//   1) rk = character values, sa = 0..n-1
+//   2) key(i) = (rk[i], rk[i+k] ya -1) — is key se sa sort
+//   3) Naye ranks: key badli to +1
+//   4) Sab alag -> break, warna k *= 2
+vector<int> suffixArray(const string &s) {
     int n = s.size();
     vector<int> sa(n), rk(s.begin(), s.end()), tmp(n);
     iota(sa.begin(), sa.end(), 0);
@@ -60,7 +68,14 @@ int main() {
         tmp[sa[0]] = 0;
         for (int i = 1; i < n; i++) tmp[sa[i]] = tmp[sa[i - 1]] + (key(sa[i - 1]) < key(sa[i]));
         rk = tmp;
-        if (rk[sa[n - 1]] == n - 1) break;
+        if (rk[sa[n - 1]] == n - 1) break;             // sab ranks alag — done
     }
-    for (int x : sa) cout << x << " ";
+    return sa;
+}
+
+int main() {
+    string s;
+    cin >> s;
+    for (int x : suffixArray(s)) cout << x << " ";
+    return 0;
 }
