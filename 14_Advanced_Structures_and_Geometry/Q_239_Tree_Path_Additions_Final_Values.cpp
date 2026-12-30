@@ -55,30 +55,59 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// TREE PATH ADDITIONS, FINAL VALUES — LCA + difference on tree
+// ────────────────────────────────────────────────────────────────────────────
+// Path u-v par x: diff[u] += x, diff[v] += x, diff[lca] -= x, diff[parent(lca)] -= x.
+// End me har node ki value = uske subtree ka diff sum (bachche se parent me jodo).
+// LCA binary lifting: up[k][v] = v ka 2^k wala ancestor.
+// COMPLEX: Time O((N + Q) log N)  |  Space O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+int LOG;
+vector<vector<int>> up;
+vector<int> dep;
+
+// ── lca: u aur v ka lowest common ancestor ──────────────────────────────────
+//   1) Gehre ko upar laao barabar depth tak
+//   2) Same -> wahi
+//   3) Dono saath upar jab tak ancestors alag, phir parent
+int lca(int u, int v) {
+    if (dep[u] < dep[v]) swap(u, v);
+    for (int k = LOG - 1; k >= 0; k--)
+        if (dep[u] - dep[v] >= (1 << k)) u = up[k][u];
+    if (u == v) return u;
+    for (int k = LOG - 1; k >= 0; k--)
+        if (up[k][u] != up[k][v]) {
+            u = up[k][u];
+            v = up[k][v];
+        }
+    return up[0][u];
+}
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n, q;
     cin >> n >> q;
-    vector<vector<int>> g(n + 1);
+    unordered_map<int, list<int>> adj_List;
     for (int i = 1; i < n; i++) {
         int u, v;
         cin >> u >> v;
-        g[u].push_back(v);
-        g[v].push_back(u);
+        adj_List[u].push_back(v);
+        adj_List[v].push_back(u);
     }
-    int LOG = 1;
+    LOG = 1;
     while ((1 << LOG) <= n) LOG++;
-    vector<vector<int>> up(LOG, vector<int>(n + 1, 0));
-    vector<int> dep(n + 1, 0), order = {1};
+    up.assign(LOG, vector<int>(n + 1, 0));
+    dep.assign(n + 1, 0);
+    vector<int> order = {1};                           // BFS order
     for (int i = 0; i < (int)order.size(); i++) {
         int u = order[i];
-        for (int v : g[u])
+        for (int v : adj_List[u])
             if (v != up[0][u]) {
                 up[0][v] = u;
                 dep[v] = dep[u] + 1;
@@ -87,18 +116,7 @@ int main() {
     }
     for (int k = 1; k < LOG; k++)
         for (int v = 1; v <= n; v++) up[k][v] = up[k - 1][up[k - 1][v]];
-    auto lca = [&](int u, int v) {
-        if (dep[u] < dep[v]) swap(u, v);
-        for (int k = LOG - 1; k >= 0; k--)
-            if (dep[u] - dep[v] >= (1 << k)) u = up[k][u];
-        if (u == v) return u;
-        for (int k = LOG - 1; k >= 0; k--)
-            if (up[k][u] != up[k][v]) {
-                u = up[k][u];
-                v = up[k][v];
-            }
-        return up[0][u];
-    };
+
     vector<long long> diff(n + 1, 0);
     while (q--) {
         int u, v;
@@ -108,8 +126,9 @@ int main() {
         diff[u] += x;
         diff[v] += x;
         diff[l] -= x;
-        diff[up[0][l]] -= x;
+        diff[up[0][l]] -= x;                           // root ka parent 0 — bekaar index
     }
-    for (int i = n - 1; i > 0; i--) diff[up[0][order[i]]] += diff[order[i]];
+    for (int i = n - 1; i > 0; i--) diff[up[0][order[i]]] += diff[order[i]];   // bachche se parent
     for (int i = 1; i <= n; i++) cout << diff[i] << " ";
+    return 0;
 }
