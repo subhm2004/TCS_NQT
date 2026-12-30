@@ -62,9 +62,9 @@
       wale khali hote hain. Loop LENGTH par chalao.
     - N matrices ke N+1 dimensions hote hain, matrix i = p[i-1] × p[i].
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N³), Space O(N²)
 
@@ -72,33 +72,40 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <climits>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<long long> p;
-vector<vector<long long>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// MATRIX CHAIN MULTIPLICATION
+// ────────────────────────────────────────────────────────────────────────────
+// Matrix i ka size p[i-1] x p[i]. (i..k) x (k+1..j) ka kharcha p[i-1]*p[k]*p[j].
+// solveME  : f(i, j) = matrices i..j ka min, har split k try
+// solveTab : dp[i][j], chhoti length se badi
+// COMPLEX: Time O(N^3)  |  Space O(N^2)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, j): matrices i..j ka minimum cost
-long long f(int i, int j) {
+// ── f: matrices i..j ka minimum cost ────────────────────────────────────────
+//   1) i == j -> 0
+//   2) Har k: f(i,k) + f(k+1,j) + p[i-1]*p[k]*p[j] ka min
+long long f(int i, int j, const vector<long long> &p, vector<vector<long long>> &memo) {
     if (i == j) return 0;
     if (memo[i][j] != -1) return memo[i][j];
     long long best = LLONG_MAX;
-    for (int k = i; k < j; k++) best = min(best, f(i, k) + f(k + 1, j) + p[i - 1] * p[k] * p[j]);
+    for (int k = i; k < j; k++) best = min(best, f(i, k, p, memo) + f(k + 1, j, p, memo) + p[i - 1] * p[k] * p[j]);
     return memo[i][j] = best;
 }
 
-long long solveMemo() {
-    memo.assign(n + 1, vector<long long>(n + 1, -1));
-    return f(1, n);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+long long solveME(int n, const vector<long long> &p) {
+    vector<vector<long long>> memo(n + 1, vector<long long>(n + 1, -1));
+    return f(1, n, p, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
+// ── solveTab: length ke order me bharo ──────────────────────────────────────
+//   1) len = 2..n, i = 1.., j = i + len - 1
+//   2) dp[i][j] = min over k
+long long solveTab(int n, const vector<long long> &p) {
     vector<vector<long long>> dp(n + 1, vector<long long>(n + 1, 0));
     for (int len = 2; len <= n; len++)
         for (int i = 1; i + len - 1 <= n; i++) {
@@ -111,8 +118,10 @@ long long solveTab() {
 }
 
 int main() {
+    int n;
     cin >> n;
-    p.resize(n + 1);
+    vector<long long> p(n + 1);
     for (auto &x : p) cin >> x;
-    cout << solveTab() << "\n";
+    cout << solveTab(n, p) << "\n";
+    return 0;
 }
