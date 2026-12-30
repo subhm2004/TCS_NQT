@@ -46,9 +46,23 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// LIBRARY FINE — slab wise
+// ────────────────────────────────────────────────────────────────────────────
+// din 1-5: 5/din, din 6-10: 10/din, din 11+: 20/din
+// Har slab ke din min/max se: min(d,5), max(0, min(d,10)-5), max(0, d-10)
+// COMPLEX: Time O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── fine: ek book ka fine ───────────────────────────────────────────────────
+//   1) Teen slabs ke din nikaalo
+//   2) Har slab ke din x uska rate
+long long fine(int d) {
+    return min(d, 5) * 5 + max(0, min(d, 10) - 5) * 10 + max(0, d - 10) * 20;
+}
 
 int main() {
     int n, d;
@@ -56,7 +70,8 @@ int main() {
     long long total = 0;
     while (n--) {
         cin >> d;
-        total += min(d, 5) * 5 + max(0, min(d, 10) - 5) * 10 + max(0, d - 10) * 20;
+        total += fine(d);
     }
     cout << total << "\n";
+    return 0;
 }
