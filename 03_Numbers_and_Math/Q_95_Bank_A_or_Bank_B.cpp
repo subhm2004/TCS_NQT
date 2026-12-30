@@ -62,20 +62,29 @@
 ============================================================================
 */
 
-#include <cmath>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
-double P, T;
+// ════════════════════════════════════════════════════════════════════════════
+// BANK A OR BANK B — EMI slabs ka total
+// ────────────────────────────────────────────────────────────────────────────
+// Har slab: r = rate / 1200 (monthly), EMI = P*r / (1 - 1/(1+r)^(12T))
+// Slab ka payment = EMI x (slab years x 12). Jod = bank ka total.
+// Jiska total kam wahi bank.
+// COMPLEX: Time O(N1 + N2)
+// ════════════════════════════════════════════════════════════════════════════
 
-double total() {
+// ── bankTotal: input se ek bank ke slabs padho, total lautao ────────────────
+//   1) n slabs padho
+//   2) Har slab ka EMI x mahine jodo
+double bankTotal(double P, double T) {
     int n;
     cin >> n;
     double sum = 0;
     while (n--) {
         double years, rate;
         cin >> years >> rate;
-        double r = rate / 1200;
+        double r = rate / 1200;                        // 12 mahine x 100 percent
         double emi = P * r / (1 - 1 / pow(1 + r, T * 12));
         sum += emi * years * 12;
     }
@@ -83,7 +92,10 @@ double total() {
 }
 
 int main() {
+    double P, T;
     cin >> P >> T;
-    double a = total(), b = total();
+    double a = bankTotal(P, T);
+    double b = bankTotal(P, T);
     cout << (a < b ? "Bank A" : "Bank B") << "\n";
+    return 0;
 }
