@@ -50,10 +50,17 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// EV CHARGING COST — sasta slot pehle
+// ────────────────────────────────────────────────────────────────────────────
+// Energy kahin bhi baant sakte — sirf TOTAL need matter karti hai.
+// Slots sort (sasta pehle), har slot se max mc units.
+// Slot cost >= penalty -> penalty dena sasta, ruk jao. Bachi need par penalty.
+// COMPLEX: Time O(T log T)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n, t;
@@ -61,18 +68,18 @@ int main() {
     cin >> n >> t >> mc;
     for (int i = 0; i < n; i++) {
         cin >> x;
-        need += x;
+        need += x;                                     // total energy
     }
     vector<long long> cost(t);
     for (auto &c : cost) cin >> c;
     cin >> penalty;
-
     sort(cost.begin(), cost.end());
     for (long long c : cost) {
-        if (c >= penalty) break;  // penalty dena sasta hai
+        if (c >= penalty) break;                       // penalty dena sasta hai
         long long use = min(need, mc);
         total += use * c;
         need -= use;
     }
     cout << total + need * penalty << "\n";
+    return 0;
 }
