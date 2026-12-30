@@ -50,12 +50,23 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// STUDENT DISTRIBUTION — multinomial mod 1e9+7
+// ────────────────────────────────────────────────────────────────────────────
+// q = N / R, e = N % R -> e rooms me q+1, baaki R-e me q students.
+// Ways = C(R, e) x N! / ( (q!)^(R-e) x ((q+1)!)^e )
+// MOD prime hai — inverse = x^(MOD-2) (Fermat). Factorials ek baar 10^6 tak.
+// COMPLEX: Time O(maxN + T log MOD)  |  Space O(maxN)
+// ════════════════════════════════════════════════════════════════════════════
 
 const long long MOD = 1e9 + 7;
 
+// ── power: b^e % MOD, binary exponentiation ─────────────────────────────────
+//   1) e ki har bit: ON ho to r *= b
+//   2) b = b*b har kadam
 long long power(long long b, long long e) {
     long long r = 1;
     b %= MOD;
@@ -68,7 +79,7 @@ long long power(long long b, long long e) {
 
 int main() {
     const int M = 1000001;
-    vector<long long> f(M + 1, 1);
+    vector<long long> f(M + 1, 1);                     // f[i] = i! % MOD
     for (int i = 1; i <= M; i++) f[i] = f[i - 1] * i % MOD;
     int t;
     cin >> t;
@@ -76,8 +87,9 @@ int main() {
         long long r, n;
         cin >> r >> n;
         long long q = n / r, e = n % r;
-        long long down = power(f[q], r - e) * power(f[q + 1], e) % MOD;
-        long long choose = f[r] * power(f[e] * f[r - e] % MOD, MOD - 2) % MOD;
+        long long down = power(f[q], r - e) * power(f[q + 1], e) % MOD;          // neeche wala
+        long long choose = f[r] * power(f[e] * f[r - e] % MOD, MOD - 2) % MOD;   // C(R, e)
         cout << f[n] * power(down, MOD - 2) % MOD * choose % MOD << "\n";
     }
+    return 0;
 }
