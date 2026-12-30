@@ -51,11 +51,33 @@
 ============================================================================
 */
 
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// COLLECTING CANDIES — har baar do sabse chhote jodo (min-heap)
+// ────────────────────────────────────────────────────────────────────────────
+// Pehle juda dibba har agle jod me phir gina jaata hai — chhote pehle jodo.
+// Huffman jaisa: do chhote nikaalo, jodo, cost me jodo, wapas daalo.
+// COMPLEX: Time O(N log N) har test
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minTime: saare dibbe jodne ka kam se kam time ───────────────────────────
+//   1) Sab min-heap me
+//   2) size > 1 tak: do top nikaalo, cost += a + b, (a + b) wapas
+long long minTime(const vector<long long> &boxes) {
+    priority_queue<long long, vector<long long>, greater<long long>> pq(boxes.begin(), boxes.end());
+    long long cost = 0;
+    while (pq.size() > 1) {
+        long long a = pq.top();
+        pq.pop();
+        long long b = pq.top();
+        pq.pop();
+        cost += a + b;
+        pq.push(a + b);                                // juda hua dibba wapas
+    }
+    return cost;
+}
 
 int main() {
     int t;
@@ -63,21 +85,9 @@ int main() {
     while (t--) {
         int n;
         cin >> n;
-        priority_queue<long long, vector<long long>, greater<long long>> pq;
-        while (n--) {
-            long long x;
-            cin >> x;
-            pq.push(x);
-        }
-        long long cost = 0;
-        while (pq.size() > 1) {
-            long long a = pq.top();
-            pq.pop();
-            long long b = pq.top();
-            pq.pop();
-            cost += a + b;
-            pq.push(a + b);
-        }
-        cout << cost << "\n";
+        vector<long long> boxes(n);
+        for (auto &x : boxes) cin >> x;
+        cout << minTime(boxes) << "\n";
     }
+    return 0;
 }
