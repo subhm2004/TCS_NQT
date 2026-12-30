@@ -40,22 +40,37 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    string s;
-    cin >> s;
+// ════════════════════════════════════════════════════════════════════════════
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS — sliding window
+// ────────────────────────────────────────────────────────────────────────────
+// last[c] = c aakhri baar kahan dikha.
+// Naya c pehle window me aa chuka (last[c] >= l) -> l = last[c] + 1.
+// max isliye taaki l kabhi peeche na jaye.
+// COMPLEX: Time O(N)  |  Space O(256)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── lengthOfLongestSubstring: bina repeat ka sabse lamba substring ──────────
+//   1) last array -1 se
+//   2) Har r: l = max(l, last[c] + 1), last[c] = r
+//   3) best = max(best, r - l + 1)
+int lengthOfLongestSubstring(const string &s) {
     vector<int> last(256, -1);
     int l = 0, best = 0;
     for (int r = 0; r < (int)s.size(); r++) {
         unsigned char c = s[r];
-        l = max(l, last[c] + 1);
+        l = max(l, last[c] + 1);                       // repeat ho to window aage khiskao
         last[c] = r;
         best = max(best, r - l + 1);
     }
-    cout << best << "\n";
+    return best;
+}
+
+int main() {
+    string s;
+    cin >> s;
+    cout << lengthOfLongestSubstring(s) << "\n";
+    return 0;
 }
