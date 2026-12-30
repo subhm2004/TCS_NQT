@@ -1,0 +1,10 @@
+# Compiled binaries (Cmd + Shift + B ye banata hai)
+main
+a.out
+*.o
+*.dSYM/
+
+# macOS
+.DS_Store
+
+# Note: tests/*/N.out expected output files hain, unhe ignore MAT karna
