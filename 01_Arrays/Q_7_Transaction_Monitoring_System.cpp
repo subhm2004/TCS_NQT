@@ -52,22 +52,27 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <set>
-#include <string>
-#include <utility>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// TRANSACTION MONITORING — rules order me check, pehli galti par ruko
+// ────────────────────────────────────────────────────────────────────────────
+// 1) Same (from, to) pair dobara -> "error duplication transaction"
+// 2) Pichle se gap > 60 -> "fraud detected"
+// Sab theek -> "all transaction are valid"
+// COMPLEX: Time O(N log N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n;
     cin >> n;
-    set<pair<string, string>> seen;
+    set<pair<string, string>> seen;                    // ab tak ke (from, to)
     long long prev = 0;
     for (int i = 0; i < n; i++) {
         string from, to;
         long long t, amount;
-        cin >> from >> to >> t >> amount;
+        cin >> from >> to >> t >> amount;              // amount rule me nahi, par padhna zaroori
         if (seen.count({from, to})) {
             cout << "error duplication transaction\n";
             return 0;
@@ -80,4 +85,5 @@ int main() {
         prev = t;
     }
     cout << "all transaction are valid\n";
+    return 0;
 }
