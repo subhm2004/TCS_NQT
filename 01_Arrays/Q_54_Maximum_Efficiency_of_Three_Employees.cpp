@@ -45,16 +45,32 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAX PRODUCT OF THREE — sort, sirf 2 candidate
+// ────────────────────────────────────────────────────────────────────────────
+// 1) Teen sabse bade: a[n-1] * a[n-2] * a[n-3]
+// 2) Do sabse chhote (negative) x sabse bada: a[0] * a[1] * a[n-1]
+// Dono me jo bada wahi answer.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxProductOfThree: teen employees ka max product ────────────────────────
+//   1) Sort
+//   2) Dono candidates ka max return
+long long maxProductOfThree(vector<long long> a) {
+    sort(a.begin(), a.end());
+    int n = a.size();
+    return max(a[n - 1] * a[n - 2] * a[n - 3], a[0] * a[1] * a[n - 1]);
+}
 
 int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    sort(a.begin(), a.end());
-    cout << max(a[n - 1] * a[n - 2] * a[n - 3], a[0] * a[1] * a[n - 1]) << "\n";
+    cout << maxProductOfThree(a) << "\n";
+    return 0;
 }
