@@ -43,9 +43,33 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SUBARRAYS WITH PRODUCT BELOW K — sliding window (sab positive)
+// ────────────────────────────────────────────────────────────────────────────
+// r badhao, product me guna. product >= k to l se divide karke chhota karo.
+// Har r par [l..r], [l+1..r] ... [r..r] sab valid = r - l + 1 subarrays.
+// k <= 1 ho to koi subarray nahi (positive product 1 se kam nahi hota).
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── countProductBelowK: kitne subarrays ka product < k ──────────────────────
+//   1) k <= 1 -> 0
+//   2) Window [l, r], product maintain
+//   3) product >= k tak l++ (divide)
+//   4) count += r - l + 1
+long long countProductBelowK(const vector<long long> &a, long long k) {
+    if (k <= 1) return 0;
+    long long p = 1, count = 0;
+    for (int l = 0, r = 0; r < (int)a.size(); r++) {
+        p *= a[r];                                     // window me naya
+        while (p >= k) p /= a[l++];                    // limit cross — chhota karo
+        count += r - l + 1;
+    }
+    return count;
+}
 
 int main() {
     int n;
@@ -53,12 +77,6 @@ int main() {
     cin >> n >> k;
     vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    long long p = 1, count = 0;
-    if (k > 1)
-        for (int l = 0, r = 0; r < n; r++) {
-            p *= a[r];
-            while (p >= k) p /= a[l++];
-            count += r - l + 1;
-        }
-    cout << count << "\n";
+    cout << countProductBelowK(a, k) << "\n";
+    return 0;
 }
