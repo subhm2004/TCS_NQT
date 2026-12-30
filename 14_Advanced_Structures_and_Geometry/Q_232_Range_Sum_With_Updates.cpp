@@ -49,19 +49,25 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<long long> t;
+// ════════════════════════════════════════════════════════════════════════════
+// RANGE SUM WITH UPDATES — Fenwick tree (BIT)
+// ────────────────────────────────────────────────────────────────────────────
+// t[i] = ek range ka sum, range length = i ka lowest set bit (i & -i).
+// add: i se upar i += i & -i. sum(1..i): i se neeche i -= i & -i.
+// Range [l, r] = sum(r) - sum(l - 1).
+// COMPLEX: Time O(log N) per op  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
-void add(int i, long long x) {
+// ── add: position i par x jodo ──────────────────────────────────────────────
+void add(vector<long long> &t, int n, int i, long long x) {
     for (; i <= n; i += i & -i) t[i] += x;
 }
 
-long long sum(int i) {
+// ── sum: 1 se i tak ka jod ──────────────────────────────────────────────────
+long long sum(const vector<long long> &t, int i) {
     long long s = 0;
     for (; i > 0; i -= i & -i) s += t[i];
     return s;
@@ -70,21 +76,20 @@ long long sum(int i) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    int q;
+    int n, q;
     cin >> n >> q;
-    t.assign(n + 1, 0);
+    vector<long long> t(n + 1, 0);
     for (int i = 1; i <= n; i++) {
         long long x;
         cin >> x;
-        add(i, x);
+        add(t, n, i, x);
     }
     while (q--) {
         string op;
         long long a, b;
         cin >> op >> a >> b;
-        if (op == "ADD")
-            add(a, b);
-        else
-            cout << sum(b) - sum(a - 1) << "\n";
+        if (op == "ADD") add(t, n, a, b);
+        else cout << sum(t, b) - sum(t, a - 1) << "\n";
     }
+    return 0;
 }
