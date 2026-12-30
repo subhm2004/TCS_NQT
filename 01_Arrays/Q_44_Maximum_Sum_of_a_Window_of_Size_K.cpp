@@ -43,21 +43,35 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAX SUM WINDOW OF SIZE K — fixed sliding window
+// ────────────────────────────────────────────────────────────────────────────
+// Pehli window ka sum nikaalo. Aage har kadam: naya a[i] jodo, purana a[i-k] ghatao.
+// Har window ka sum dobara jodne ki zaroorat nahi.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxWindowSum: size k ki sabse badi window sum ───────────────────────────
+//   1) sum = pehle k ka jod, best = sum
+//   2) i = k se: sum += a[i] - a[i-k]
+//   3) best update
+long long maxWindowSum(const vector<long long> &a, int k) {
+    long long sum = accumulate(a.begin(), a.begin() + k, 0LL), best = sum;
+    for (size_t i = k; i < a.size(); i++) {
+        sum += a[i] - a[i - k];                        // naya andar, purana bahar
+        best = max(best, sum);
+    }
+    return best;
+}
 
 int main() {
     int n, k;
     cin >> n >> k;
     vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    long long sum = accumulate(a.begin(), a.begin() + k, 0LL), best = sum;
-    for (int i = k; i < n; i++) {
-        sum += a[i] - a[i - k];
-        best = max(best, sum);
-    }
-    cout << best << "\n";
+    cout << maxWindowSum(a, k) << "\n";
+    return 0;
 }
