@@ -57,18 +57,24 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <climits>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<vector<int>> g;
-vector<int> par, dep, sz, heavy, head_, pos_;
-vector<long long> mx, lz, val, base_;
+// ════════════════════════════════════════════════════════════════════════════
+// TREE PATH UPDATES AND MAXIMUM — Heavy-Light Decomposition + lazy segment tree
+// ────────────────────────────────────────────────────────────────────────────
+// Har node ka sabse bada subtree wala bachcha = heavy child. Heavy chains ko
+// lagatar positions do — koi bhi path max O(log N) chains me toot jaata hai.
+// Har chain ka hissa segment tree me ek range: range add + range max.
+// Lazy: lz[k] = poori range me joda gaya (neeche nahi dhakela, query me jodte hain).
+// COMPLEX: Time O(log^2 N) per op  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
+int n;
+vector<int> par, dep, sz, heavy, head_, pos_;
+vector<long long> mx, lz, base_;
+
+// ── build: segment tree base_ se ────────────────────────────────────────────
 void build(int k, int l, int r) {
     if (l == r) {
         mx[k] = base_[l];
@@ -80,6 +86,9 @@ void build(int k, int l, int r) {
     mx[k] = max(mx[2 * k], mx[2 * k + 1]);
 }
 
+// ── add: [a, b] me x jodo ───────────────────────────────────────────────────
+//   1) Poori range andar -> mx += x, lz += x
+//   2) Warna dono bachche, mx = max(children) + lz
 void add(int k, int l, int r, int a, int b, long long x) {
     if (b < l || r < a) return;
     if (a <= l && r <= b) {
@@ -93,6 +102,7 @@ void add(int k, int l, int r, int a, int b, long long x) {
     mx[k] = max(mx[2 * k], mx[2 * k + 1]) + lz[k];
 }
 
+// ── ask: [a, b] ka max (raaste ke lz jodte hue) ─────────────────────────────
 long long ask(int k, int l, int r, int a, int b) {
     if (b < l || r < a) return LLONG_MIN / 2;
     if (a <= l && r <= b) return mx[k];
@@ -100,15 +110,21 @@ long long ask(int k, int l, int r, int a, int b) {
     return max(ask(2 * k, l, m, a, b), ask(2 * k + 1, m + 1, r, a, b)) + lz[k];
 }
 
-template <class F>
-void path(int u, int v, F f) {
+// ── pathOp: u-v path ki har chain par add (isUpdate) ya max ─────────────────
+//   1) Jab tak alag chains: gehri chain ka head se u tak, phir u = head ka parent
+//   2) Ek chain bachi: u se v tak
+long long pathOp(int u, int v, bool isUpdate, long long x) {
+    long long best = LLONG_MIN;
     while (head_[u] != head_[v]) {
         if (dep[head_[u]] < dep[head_[v]]) swap(u, v);
-        f(pos_[head_[u]], pos_[u]);
+        if (isUpdate) add(1, 0, n - 1, pos_[head_[u]], pos_[u], x);
+        else best = max(best, ask(1, 0, n - 1, pos_[head_[u]], pos_[u]));
         u = par[head_[u]];
     }
     if (dep[u] > dep[v]) swap(u, v);
-    f(pos_[u], pos_[v]);
+    if (isUpdate) add(1, 0, n - 1, pos_[u], pos_[v], x);
+    else best = max(best, ask(1, 0, n - 1, pos_[u], pos_[v]));
+    return best;
 }
 
 int main() {
@@ -116,28 +132,29 @@ int main() {
     cin.tie(nullptr);
     int q;
     cin >> n >> q;
-    g.resize(n + 1);
-    val.resize(n + 1);
-    par.assign(n + 1, 0);
-    dep = sz = heavy = head_ = pos_ = par;
+    vector<long long> val(n + 1);
     for (int i = 1; i <= n; i++) cin >> val[i];
+    unordered_map<int, list<int>> adj_List;
     for (int i = 1; i < n; i++) {
         int u, v;
         cin >> u >> v;
-        g[u].push_back(v);
-        g[v].push_back(u);
+        adj_List[u].push_back(v);
+        adj_List[v].push_back(u);
     }
-    vector<int> order = {1};  // BFS order, recursion se bachne ke liye
+
+    par.assign(n + 1, 0);
+    dep = sz = heavy = head_ = pos_ = par;
+    vector<int> order = {1};                           // BFS order, recursion se bachne ke liye
     for (int i = 0; i < (int)order.size(); i++) {
         int u = order[i];
-        for (int v : g[u])
+        for (int v : adj_List[u])
             if (v != par[u]) {
                 par[v] = u;
                 dep[v] = dep[u] + 1;
                 order.push_back(v);
             }
     }
-    for (int i = n - 1; i >= 0; i--) {
+    for (int i = n - 1; i >= 0; i--) {                 // ulta BFS = bachche pehle
         int u = order[i];
         sz[u]++;
         int p = par[u];
@@ -146,16 +163,18 @@ int main() {
     }
     int cur = 0;
     for (int u : order)
-        if (u == 1 || heavy[par[u]] != u)
+        if (u == 1 || heavy[par[u]] != u)              // nayi chain ka head
             for (int v = u; v; v = heavy[v]) {
                 head_[v] = u;
                 pos_[v] = cur++;
             }
+
     base_.resize(n);
     for (int i = 1; i <= n; i++) base_[pos_[i]] = val[i];
     mx.assign(4 * n, 0);
     lz.assign(4 * n, 0);
     build(1, 0, n - 1);
+
     while (q--) {
         string op;
         int u, v;
@@ -163,11 +182,9 @@ int main() {
         if (op == "UPDATE") {
             long long x;
             cin >> x;
-            path(u, v, [&](int a, int b) { add(1, 0, n - 1, a, b, x); });
-        } else {
-            long long best = LLONG_MIN;
-            path(u, v, [&](int a, int b) { best = max(best, ask(1, 0, n - 1, a, b)); });
-            cout << best << "\n";
-        }
+            pathOp(u, v, true, x);
+        } else
+            cout << pathOp(u, v, false, 0) << "\n";
     }
+    return 0;
 }
