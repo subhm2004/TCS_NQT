@@ -44,25 +44,38 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    string s, st;
-    getline(cin, s);
-    bool ok = true;
+// ════════════════════════════════════════════════════════════════════════════
+// BALANCED BRACKETS — stack
+// ────────────────────────────────────────────────────────────────────────────
+// Khulne wala stack par. Band wala aaye to top par usi type ka khulne wala chahiye.
+// End me stack khaali hona chahiye. String ko hi stack ki tarah use kiya hai.
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── isBalanced: (), {}, [] sahi order me band? ──────────────────────────────
+//   1) Open -> push
+//   2) Close -> top match na kare ya khaali -> false, warna pop
+//   3) End me khaali?
+bool isBalanced(const string &s) {
+    string st;
     for (char c : s) {
         if (c == '(' || c == '{' || c == '[')
             st.push_back(c);
         else if (c == ')' || c == '}' || c == ']') {
             char open = c == ')' ? '(' : c == '}' ? '{' : '[';
-            if (st.empty() || st.back() != open) {
-                ok = false;
-                break;
-            }
+            if (st.empty() || st.back() != open) return false;
             st.pop_back();
         }
     }
-    cout << (ok && st.empty() ? "Balanced" : "Not Balanced") << "\n";
+    return st.empty();
+}
+
+int main() {
+    string s;
+    getline(cin, s);                                   // khaali string bhi ho sakti
+    cout << (isBalanced(s) ? "Balanced" : "Not Balanced") << "\n";
+    return 0;
 }
