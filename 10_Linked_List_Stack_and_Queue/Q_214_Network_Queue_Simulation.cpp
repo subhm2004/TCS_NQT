@@ -55,10 +55,17 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// NETWORK QUEUE SIMULATION — STL queue
+// ────────────────────────────────────────────────────────────────────────────
+// ENQUEUE x -> push, DEQUEUE -> front print + pop, PEEK -> front,
+// SIZE -> size(), ISEMPTY -> empty().
+// pop() kuch return nahi karta — pehle front() print karo.
+// COMPLEX: Time O(Q)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int q;
@@ -69,7 +76,7 @@ int main() {
         cin >> op;
         if (op == "ENQUEUE") {
             int x;
-            cin >> x;
+            cin >> x;                                  // sirf ENQUEUE ke saath number
             k.push(x);
         } else if (op == "DEQUEUE") {
             cout << k.front() << "\n";
@@ -81,4 +88,5 @@ int main() {
         else
             cout << (k.empty() ? "Empty" : "Not Empty") << "\n";
     }
+    return 0;
 }
