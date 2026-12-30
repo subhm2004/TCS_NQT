@@ -44,26 +44,39 @@
 ============================================================================
 */
 
-#include <cmath>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SMALLEST N-DIGIT NUMBER, SQUARED DIGITS
+// ────────────────────────────────────────────────────────────────────────────
+// Koi digit 0 nahi, aur digits ke square ka sum perfect square.
+// N chhota — 10^(N-1) se upar ek-ek check, pehla sahi wala answer.
+// COMPLEX: Brute force, chhote N ke liye kaafi
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── isValid: digits non-zero aur square-sum perfect square? ─────────────────
+//   1) Har digit: 0 ho to false, warna d*d jodo
+//   2) round(sqrt) — decimal ki galti se bachne ke liye
+bool isValid(long long x) {
+    int sum = 0;
+    for (long long t = x; t; t /= 10) {
+        int d = t % 10;
+        if (d == 0) return false;
+        sum += d * d;
+    }
+    int r = round(sqrt(sum));
+    return r * r == sum;
+}
 
 int main() {
     int n;
     cin >> n;
-    long long lo = pow(10, n - 1), hi = lo * 10;
-    for (long long x = lo; x < hi; x++) {
-        int sum = 0;
-        bool ok = true;
-        for (long long t = x; t; t /= 10) {
-            int d = t % 10;
-            if (d == 0) ok = false;
-            sum += d * d;
-        }
-        int r = round(sqrt(sum));
-        if (ok && r * r == sum) {
+    long long lo = pow(10, n - 1), hi = lo * 10;       // N-digit range [lo, hi)
+    for (long long x = lo; x < hi; x++)
+        if (isValid(x)) {
             cout << x << "\n";
             return 0;
         }
-    }
+    return 0;
 }
