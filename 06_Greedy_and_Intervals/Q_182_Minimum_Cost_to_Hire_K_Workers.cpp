@@ -51,23 +51,23 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <cstdio>
-#include <iostream>
-#include <queue>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n, k;
-    cin >> n >> k;
-    vector<pair<double, int>> w(n);
-    for (auto &[ratio, q] : w) {
-        double wage;
-        cin >> q >> wage;
-        ratio = wage / q;
-    }
+// ════════════════════════════════════════════════════════════════════════════
+// MIN COST TO HIRE K WORKERS — ratio sort + max-heap
+// ────────────────────────────────────────────────────────────────────────────
+// Group ka ratio = group me sabse bada (wage / quality). Cost = ratio x total quality.
+// Ratio se sort. Har worker ko "captain" (sabse bada ratio) maano —
+// pehle walon me se K sabse KAM quality chahiye: max-heap me K rakho.
+// COMPLEX: Time O(N log N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minCost: exactly k workers ka minimum total ─────────────────────────────
+//   1) (ratio, quality) pairs sort
+//   2) Heap me quality push, sum += q; size > k to sabse badi hatao
+//   3) size == k -> best = min(best, ratio * sum)
+double minCost(vector<pair<double, int>> w, int k) {
     sort(w.begin(), w.end());
     priority_queue<int> pq;
     long long sum = 0;
@@ -76,10 +76,23 @@ int main() {
         pq.push(q);
         sum += q;
         if ((int)pq.size() > k) {
-            sum -= pq.top();
+            sum -= pq.top();                           // sabse badi quality bahar
             pq.pop();
         }
         if ((int)pq.size() == k) best = min(best, ratio * sum);
     }
-    printf("%.5f\n", best);
+    return best;
+}
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<pair<double, int>> w(n);                    // (wage / quality, quality)
+    for (auto &[ratio, q] : w) {
+        double wage;
+        cin >> q >> wage;
+        ratio = wage / q;
+    }
+    printf("%.5f\n", minCost(w, k));
+    return 0;
 }
