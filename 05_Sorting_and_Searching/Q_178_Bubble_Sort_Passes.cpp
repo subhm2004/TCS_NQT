@@ -39,17 +39,23 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int &x : a) cin >> x;
-    int passes = 0;
+// ════════════════════════════════════════════════════════════════════════════
+// BUBBLE SORT PASSES — kitne passes me kam se kam ek swap
+// ────────────────────────────────────────────────────────────────────────────
+// Ek pass: paas-paas wale galat order me hon to swap.
+// Jis pass me swap nahi hua — sorted, ruk jao (wo pass nahi gina).
+// COMPLEX: Time O(N^2)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── countPasses: swap wale passes ki ginti ──────────────────────────────────
+//   1) while(true): ek pass chalao, swapped flag
+//   2) Swap nahi hua -> break
+//   3) Warna passes++
+int countPasses(vector<int> a) {
+    int n = a.size(), passes = 0;
     while (true) {
         bool swapped = false;
         for (int j = 0; j + 1 < n; j++)
@@ -60,5 +66,14 @@ int main() {
         if (!swapped) break;
         passes++;
     }
-    cout << passes << "\n";
+    return passes;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int &x : a) cin >> x;
+    cout << countPasses(a) << "\n";
+    return 0;
 }
