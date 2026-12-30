@@ -66,9 +66,9 @@
       knapsack hai).
     - Koi element limit me na aaye to answer 0, wo can[0] se apne aap aata hai.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·K), Space O(K) (memo me O(N·K))
 
@@ -76,32 +76,41 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, k;
-vector<int> a;
-vector<vector<int>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// MAX SUBSET SUM WITHIN LIMIT — 0/1 knapsack style
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, rem) = i se aage, rem jagah me max sum
+// solveTab : can[s] = exactly sum s ban sakta? k se neeche sabse bada true
+// Ulta loop (s = k se neeche) — har element ek hi baar.
+// COMPLEX: Time O(N * K)  |  Space O(K)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, rem): elements i se aage, itni jagah bachi hai. Maximum sum jo rem se zyada na ho
-int f(int i, int rem) {
-    if (i == n) return 0;
+// ── f: elements i se aage, rem bachi — max sum <= rem ───────────────────────
+//   1) chhodo: f(i+1, rem)
+//   2) a[i] <= rem to lo: a[i] + f(i+1, rem - a[i])
+int f(int i, int rem, const vector<int> &a, vector<vector<int>> &memo) {
+    if (i == (int)a.size()) return 0;
     if (memo[i][rem] != -1) return memo[i][rem];
-    int best = f(i + 1, rem);                                        // chhodo
-    if (a[i] <= rem) best = max(best, a[i] + f(i + 1, rem - a[i]));  // lo
+    int best = f(i + 1, rem, a, memo);                                       // chhodo
+    if (a[i] <= rem) best = max(best, a[i] + f(i + 1, rem - a[i], a, memo)); // lo
     return memo[i][rem] = best;
 }
 
-int solveMemo() {
-    memo.assign(n, vector<int>(k + 1, -1));
-    return f(0, k);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const vector<int> &a, int k) {
+    vector<vector<int>> memo(a.size(), vector<int>(k + 1, -1));
+    return f(0, k, a, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
+// ── solveTab: can[] bharo, phir k se neeche dhoondo ─────────────────────────
+//   1) can[0] = true
+//   2) Har x: s = k se x tak ulta, can[s] |= can[s-x]
+//   3) k se neeche pehla true
+int solveTab(const vector<int> &a, int k) {
     vector<char> can(k + 1, 0);
     can[0] = 1;
     for (int x : a)
@@ -113,9 +122,11 @@ int solveTab() {
 }
 
 int main() {
+    int n, k;
     cin >> n;
-    a.resize(n);
+    vector<int> a(n);
     for (int &x : a) cin >> x;
     cin >> k;
-    cout << solveTab() << "\n";
+    cout << solveTab(a, k) << "\n";
+    return 0;
 }
