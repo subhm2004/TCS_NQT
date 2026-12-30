@@ -46,23 +46,33 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-vector<long long> a, tmp;
+// ════════════════════════════════════════════════════════════════════════════
+// COUNT INVERSIONS — merge sort
+// ────────────────────────────────────────────────────────────────────────────
+// Merge karte waqt jab RIGHT half ka a[j] pehle jaata hai, to LEFT half ke
+// bache saare (m - i) a[j] se bade hain — sab inversions, ek saath jodo.
+// Total = left ke andar + right ke andar + merge ke waqt.
+// COMPLEX: Time O(N log N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
-long long sortCount(int l, int r) {  // [l, r)
+// ── sortCount: [l, r) sort karo aur inversions lautao ───────────────────────
+//   1) r - l < 2 -> 0
+//   2) Dono aadhe recursive
+//   3) Merge: right wala pehle gaya to inv += m - i
+//   4) tmp se wapas copy
+long long sortCount(vector<long long> &a, vector<long long> &tmp, int l, int r) {
     if (r - l < 2) return 0;
     int m = (l + r) / 2;
-    long long inv = sortCount(l, m) + sortCount(m, r);
+    long long inv = sortCount(a, tmp, l, m) + sortCount(a, tmp, m, r);
     int i = l, j = m, k = l;
     while (i < m || j < r) {
         if (j == r || (i < m && a[i] <= a[j]))
             tmp[k++] = a[i++];
         else {
-            inv += m - i;  // left ke bache hue sab a[j] se bade hain
+            inv += m - i;                              // left ke bache sab a[j] se bade
             tmp[k++] = a[j++];
         }
     }
@@ -73,8 +83,8 @@ long long sortCount(int l, int r) {  // [l, r)
 int main() {
     int n;
     cin >> n;
-    a.resize(n);
-    tmp.resize(n);
+    vector<long long> a(n), tmp(n);
     for (auto &x : a) cin >> x;
-    cout << sortCount(0, n) << "\n";
+    cout << sortCount(a, tmp, 0, n) << "\n";
+    return 0;
 }
