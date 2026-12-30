@@ -57,45 +57,51 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <climits>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
+// ════════════════════════════════════════════════════════════════════════════
+// VERSIONED RANGE MINIMUM — persistent segment tree
+// ────────────────────────────────────────────────────────────────────────────
+// Update par poora tree copy nahi — sirf root se leaf tak ke ~log N naye nodes.
+// Baaki nodes purane version se share. root[v] = version v ka root.
+// Nodes ek vector me, bachche index se (l, r).
+// COMPLEX: Time O(log N) per op  |  Space O(N + Q log N)
+// ════════════════════════════════════════════════════════════════════════════
+
 struct Node {
-    int l, r;
+    int l, r;                                          // bachchon ke index
     long long mn;
 };
-
 vector<Node> t;
-vector<long long> a;
 
-int build(int l, int r) {
+// ── build: version 0, naye node ka index ────────────────────────────────────
+int build(int l, int r, const vector<long long> &a) {
     if (l == r) {
         t.push_back({0, 0, a[l]});
         return t.size() - 1;
     }
-    int m = (l + r) / 2, x = build(l, m), y = build(m + 1, r);
+    int m = (l + r) / 2, x = build(l, m, a), y = build(m + 1, r, a);
     t.push_back({x, y, min(t[x].mn, t[y].mn)});
     return t.size() - 1;
 }
 
+// ── update: purane k se naya version, position i = v ────────────────────────
+//   1) Leaf -> naya node
+//   2) Jis taraf i hai wahi bachcha naya, doosra purana share
 int update(int k, int l, int r, int i, long long v) {
     if (l == r) {
         t.push_back({0, 0, v});
         return t.size() - 1;
     }
     int m = (l + r) / 2, x = t[k].l, y = t[k].r;
-    if (i <= m)
-        x = update(x, l, m, i, v);
-    else
-        y = update(y, m + 1, r, i, v);
+    if (i <= m) x = update(x, l, m, i, v);
+    else y = update(y, m + 1, r, i, v);
     t.push_back({x, y, min(t[x].mn, t[y].mn)});
     return t.size() - 1;
 }
 
+// ── ask: version root k me [p, q] ka min ────────────────────────────────────
 long long ask(int k, int l, int r, int p, int q) {
     if (q < l || r < p) return LLONG_MAX;
     if (p <= l && r <= q) return t[k].mn;
@@ -106,9 +112,9 @@ long long ask(int k, int l, int r, int p, int q) {
 int main() {
     int n, q;
     cin >> n >> q;
-    a.resize(n);
+    vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    vector<int> root = {build(0, n - 1)};
+    vector<int> root = {build(0, n - 1, a)};
     while (q--) {
         string op;
         cin >> op;
@@ -116,11 +122,12 @@ int main() {
             int i;
             long long x;
             cin >> i >> x;
-            root.push_back(update(root.back(), 0, n - 1, i - 1, x));
+            root.push_back(update(root.back(), 0, n - 1, i - 1, x));   // latest se naya
         } else {
             int v, l, r;
             cin >> v >> l >> r;
             cout << ask(root[v], 0, n - 1, l - 1, r - 1) << "\n";
         }
     }
+    return 0;
 }
