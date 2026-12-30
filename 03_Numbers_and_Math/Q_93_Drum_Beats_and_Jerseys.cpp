@@ -46,26 +46,41 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// DRUM BEATS AND JERSEYS — permutation cycles ka LCM
+// ────────────────────────────────────────────────────────────────────────────
+// Board ek permutation — students cycles me ghoomte hain.
+// Length L ki cycle har L beats me wapas. Sab saath = saari lengths ka LCM.
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── beatsToReset: cycle lengths ka LCM ──────────────────────────────────────
+//   1) Har unvisited i se cycle par chalo, length gino
+//   2) ans = ans / gcd(ans, len) * len — pehle divide, overflow nahi
+long long beatsToReset(const vector<int> &a) {
+    int n = a.size();
+    vector<bool> vis(n, false);
+    long long ans = 1;
+    for (int i = 0; i < n; i++) {
+        if (vis[i]) continue;
+        long long len = 0;
+        for (int j = i; !vis[j]; j = a[j] - 1) {       // board 1-based hai
+            vis[j] = true;
+            len++;
+        }
+        ans = ans / gcd(ans, len) * len;
+    }
+    return ans;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-    vector<char> vis(n, 0);
-    long long ans = 1;
-    for (int i = 0; i < n; i++)
-        if (!vis[i]) {
-            long long len = 0;
-            for (int j = i; !vis[j]; j = a[j] - 1) {
-                vis[j] = 1;
-                len++;
-            }
-            ans = ans / gcd(ans, len) * len;
-        }
-    cout << ans << "\n";
+    cout << beatsToReset(a) << "\n";
+    return 0;
 }
