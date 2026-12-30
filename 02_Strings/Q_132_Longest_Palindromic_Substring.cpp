@@ -40,16 +40,26 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    string s;
-    cin >> s;
+// ════════════════════════════════════════════════════════════════════════════
+// LONGEST PALINDROMIC SUBSTRING — expand around center
+// ────────────────────────────────────────────────────────────────────────────
+// Har palindrome ka ek center: odd "aba" (ek char), even "abba" (do ke beech).
+// Har center se dono taraf failao jab tak match ho.
+// N centers x O(N) = O(N^2), space O(1).
+// COMPLEX: Time O(N^2)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── longestPalindrome: sabse lamba palindromic substring ────────────────────
+//   1) Har c ke liye do center: (c, c) aur (c, c+1)
+//   2) l--, r++ jab tak s[l] == s[r]
+//   3) Asli range [l+1, r-1], length r - l - 1 — best update
+string longestPalindrome(const string &s) {
     int n = s.size(), st = 0, len = 0;
     for (int c = 0; c < n; c++)
-        for (int e = 0; e < 2; e++) {
+        for (int e = 0; e < 2; e++) {                  // e = 0 odd, e = 1 even
             int l = c, r = c + e;
             while (l >= 0 && r < n && s[l] == s[r]) {
                 l--;
@@ -60,5 +70,12 @@ int main() {
                 st = l + 1;
             }
         }
-    cout << s.substr(st, len) << "\n";
+    return s.substr(st, len);
+}
+
+int main() {
+    string s;
+    cin >> s;
+    cout << longestPalindrome(s) << "\n";
+    return 0;
 }
