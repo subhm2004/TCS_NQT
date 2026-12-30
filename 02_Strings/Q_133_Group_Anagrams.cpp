@@ -46,21 +46,25 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <string>
-#include <unordered_map>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n;
-    cin >> n;
-    unordered_map<string, int> id;
+// ════════════════════════════════════════════════════════════════════════════
+// GROUP ANAGRAMS — sorted word = group key
+// ────────────────────────────────────────────────────────────────────────────
+// Anagrams ke letters sort karo to same string banti hai — wahi key.
+// Groups usi order me chahiye jisme pehla word aaya — key -> group index map.
+// COMPLEX: Time O(N * L log L)  |  Space O(N * L)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── groupAnagrams: anagram words ke groups, pehli baar ke order me ──────────
+//   1) key = sorted word
+//   2) Nayi key -> naya group
+//   3) Word us group me push
+vector<vector<string>> groupAnagrams(const vector<string> &words) {
+    unordered_map<string, int> id;                     // key -> groups me index
     vector<vector<string>> groups;
-    while (n--) {
-        string w;
-        cin >> w;
+    for (auto &w : words) {
         string key = w;
         sort(key.begin(), key.end());
         if (!id.count(key)) {
@@ -69,8 +73,17 @@ int main() {
         }
         groups[id[key]].push_back(w);
     }
-    for (auto &g : groups) {
+    return groups;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<string> words(n);
+    for (auto &w : words) cin >> w;
+    for (auto &g : groupAnagrams(words)) {
         for (auto &w : g) cout << w << " ";
         cout << "\n";
     }
+    return 0;
 }
