@@ -55,11 +55,17 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// CHAIN MARKETING COMMISSION
+// ────────────────────────────────────────────────────────────────────────────
+// Joining 5000. Har child: 5% = 250. Parent: har child ka 10% = 500 per child.
+// Parent ke child nahi: 250.
+// Children ek line me comma se alag.
+// COMPLEX: Time O(members)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     string parent, yes, line, name;
@@ -68,9 +74,10 @@ int main() {
     vector<string> kids;
     if (yes[0] == 'Y' && getline(cin, line)) {
         stringstream ss(line);
-        while (getline(ss, name, ',')) kids.push_back(name);
+        while (getline(ss, name, ',')) kids.push_back(name);   // comma par todo
     }
     cout << "TOTAL MEMBERS:" << kids.size() + 1 << "\nCOMISSION DETAILS\n"
          << parent << ": " << (kids.empty() ? 250 : 500 * kids.size()) << " INR\n";
     for (auto &k : kids) cout << k << ": 250 INR\n";
+    return 0;
 }
