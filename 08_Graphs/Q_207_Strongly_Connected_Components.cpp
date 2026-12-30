@@ -54,26 +54,38 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int timer_ = 0;
-vector<vector<int>> g, comps;
-vector<int> num, low, st;
-vector<char> on;
+// ════════════════════════════════════════════════════════════════════════════
+// STRONGLY CONNECTED COMPONENTS — Tarjan
+// ────────────────────────────────────────────────────────────────────────────
+// num[u] = DFS me kab pahunche, low[u] = subtree se (stack par wale me) sabse purana num.
+// Node aate hi stack par. low[u] == num[u] -> u SCC ka root: stack se u tak pop = ek SCC.
+// Output: har group sorted, groups sabse chhote node ke order me.
+// COMPLEX: Time O(V + E)  |  Space O(V)
+// ════════════════════════════════════════════════════════════════════════════
 
-void dfs(int u) {
+int timer_ = 0;
+vector<vector<int>> comps;
+vector<int> num, low, st;
+vector<bool> onStack;
+
+// ── dfs: Tarjan ka DFS ──────────────────────────────────────────────────────
+//   1) num = low = ++timer, stack par daalo
+//   2) Naya v: dfs, low[u] = min(low[u], low[v])
+//   3) Stack par wala v: low[u] = min(low[u], num[v])
+//   4) low == num: stack se u tak pop — ek SCC
+void dfs(int u, unordered_map<int, list<int>> &adj_List) {
     num[u] = low[u] = ++timer_;
     st.push_back(u);
-    on[u] = 1;
-    for (int v : g[u]) {
+    onStack[u] = true;
+    for (int v : adj_List[u]) {
         if (!num[v]) {
-            dfs(v);
+            dfs(v, adj_List);
             low[u] = min(low[u], low[v]);
-        } else if (on[v])
-            low[u] = min(low[u], num[v]);
+        } else if (onStack[v])
+            low[u] = min(low[u], num[v]);              // back edge, isi SCC me
     }
     if (low[u] == num[u]) {
         vector<int> c;
@@ -81,7 +93,7 @@ void dfs(int u) {
         do {
             v = st.back();
             st.pop_back();
-            on[v] = 0;
+            onStack[v] = false;
             c.push_back(v);
         } while (v != u);
         sort(c.begin(), c.end());
@@ -90,21 +102,23 @@ void dfs(int u) {
 }
 
 int main() {
-    int n, e, u, v;
+    int n, e;
     cin >> n >> e;
-    g.resize(n + 1);
+    unordered_map<int, list<int>> adj_List;
     num.assign(n + 1, 0);
     low.assign(n + 1, 0);
-    on.assign(n + 1, 0);
-    while (e--) {
+    onStack.assign(n + 1, false);
+    for (int i = 0; i < e; i++) {
+        int u, v;
         cin >> u >> v;
-        g[u].push_back(v);
+        adj_List[u].push_back(v);
     }
     for (int i = 1; i <= n; i++)
-        if (!num[i]) dfs(i);
+        if (!num[i]) dfs(i, adj_List);
     sort(comps.begin(), comps.end());
     for (auto &c : comps) {
         for (int x : c) cout << x << " ";
         cout << "\n";
     }
+    return 0;
 }
