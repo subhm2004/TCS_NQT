@@ -55,8 +55,17 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SUDOKU VALIDATOR — row, col, box seen tables
+// ────────────────────────────────────────────────────────────────────────────
+// row[r][x], col[c][x], box[b][x] = x pehle aa chuka?
+// Box number b = (r / 3) * 3 + c / 3. Repeat ya 1-9 ke bahar -> invalid.
+// Invalid mile tab bhi poora board padhna hai.
+// COMPLEX: Time O(81)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     bool row[9][10] = {}, col[9][10] = {}, box[9][10] = {};
@@ -65,13 +74,14 @@ int main() {
         for (int c = 0; c < 9; c++) {
             int x;
             cin >> x;
-            int b = r / 3 * 3 + c / 3;
+            int b = r / 3 * 3 + c / 3;                 // 0 se 8
             if (x < 1 || x > 9) {
                 ok = false;
                 continue;
             }
-            if (row[r][x] || col[c][x] || box[b][x]) ok = false;
+            if (row[r][x] || col[c][x] || box[b][x]) ok = false;   // dobara aaya
             row[r][x] = col[c][x] = box[b][x] = true;
         }
     cout << (ok ? "Valid Sudoku" : "Invalid Sudoku") << "\n";
+    return 0;
 }
