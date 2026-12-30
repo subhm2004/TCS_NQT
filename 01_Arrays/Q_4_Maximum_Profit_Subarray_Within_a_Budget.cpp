@@ -48,13 +48,20 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
+// ════════════════════════════════════════════════════════════════════════════
+// MAX PROFIT SUBARRAY WITHIN BUDGET — sliding window (cost positive)
+// ────────────────────────────────────────────────────────────────────────────
+// r badhao, cost aur profit jodo. cost > W ho jaye to l se hatao.
+// Har valid window ka profit check karo.
+// Input lines me ginti nahi di — har line getline + stringstream se.
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── readLine: ek line ke saare numbers ──────────────────────────────────────
+//   1) getline, stringstream, ss >> x jab tak mile
 vector<long long> readLine() {
     string s;
     getline(cin, s);
@@ -64,18 +71,27 @@ vector<long long> readLine() {
     return v;
 }
 
-int main() {
-    long long W = readLine()[0];
-    auto cost = readLine(), profit = readLine();
+// ── maxProfit: budget W ke andar lagatar projects ka max profit ─────────────
+//   1) Window [l, r], c = cost sum, p = profit sum
+//   2) c > W tak l se hatao
+//   3) best = max(best, p)
+long long maxProfit(const vector<long long> &cost, const vector<long long> &profit, long long W) {
     long long c = 0, p = 0, best = 0;
     for (int l = 0, r = 0; r < (int)cost.size(); r++) {
         c += cost[r];
         p += profit[r];
-        while (c > W) {  // budget se bahar, left se hatao
+        while (c > W) {                                // budget se bahar, left se hatao
             c -= cost[l];
             p -= profit[l++];
         }
         best = max(best, p);
     }
-    cout << best << "\n";
+    return best;
+}
+
+int main() {
+    long long W = readLine()[0];
+    vector<long long> cost = readLine(), profit = readLine();
+    cout << maxProfit(cost, profit, W) << "\n";
+    return 0;
 }
