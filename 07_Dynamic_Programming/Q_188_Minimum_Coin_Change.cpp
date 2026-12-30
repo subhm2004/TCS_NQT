@@ -61,9 +61,9 @@
     - Greedy: coins 1 3 4, amount 6 par 4+1+1 = 3 coins deta hai, sahi 3+3 = 2.
     - INF ko INT_MAX rakh ke +1 karoge to overflow. 1e9 rakho.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·A), Space O(A)
 
@@ -71,34 +71,43 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, A;
-vector<int> a, memo;
+// ════════════════════════════════════════════════════════════════════════════
+// MINIMUM COIN CHANGE — har coin kitni bhi baar
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(x) = amount x ke min coins = min(f(x - c) + 1)
+// solveTab : dp[x] = min over c (dp[x - c] + 1)
+// Na ban sake -> -1. INF = "namumkin".
+// COMPLEX: Time O(A * N)  |  Space O(A)
+// ════════════════════════════════════════════════════════════════════════════
+
 const int INF = 1e9;
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(x): amount x ke liye minimum coins
-int f(int x) {
+// ── f: amount x ke liye minimum coins ───────────────────────────────────────
+//   1) x == 0 -> 0
+//   2) Har coin c <= x: f(x - c) + 1 ka min
+int f(int x, const vector<int> &a, vector<int> &memo) {
     if (x == 0) return 0;
     if (memo[x] != -1) return memo[x];
     int best = INF;
     for (int c : a)
-        if (c <= x) best = min(best, f(x - c) + 1);
+        if (c <= x) best = min(best, f(x - c, a, memo) + 1);
     return memo[x] = min(best, INF);
 }
 
-int solveMemo() {
-    memo.assign(A + 1, -1);
-    int r = f(A);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const vector<int> &a, int A) {
+    vector<int> memo(A + 1, -1);
+    int r = f(A, a, memo);
     return r >= INF ? -1 : r;
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
+// ── solveTab: dp[0] = 0, baaki INF ──────────────────────────────────────────
+//   1) x = 1..A, har coin: dp[x] = min(dp[x], dp[x-c] + 1)
+int solveTab(const vector<int> &a, int A) {
     vector<int> dp(A + 1, INF);
     dp[0] = 0;
     for (int x = 1; x <= A; x++)
@@ -108,9 +117,11 @@ int solveTab() {
 }
 
 int main() {
+    int n, A;
     cin >> n;
-    a.resize(n);
+    vector<int> a(n);
     for (int &x : a) cin >> x;
     cin >> A;
-    cout << solveTab() << "\n";
+    cout << solveTab(a, A) << "\n";
+    return 0;
 }
