@@ -40,15 +40,23 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    long long n, k;
-    char comma;
-    cin >> n >> comma >> k;
+// ════════════════════════════════════════════════════════════════════════════
+// KTH LARGEST FACTOR
+// ────────────────────────────────────────────────────────────────────────────
+// Factors jodi me: d aur N/d — sqrt(N) tak chalo, dono daalo.
+// Bade se chhote sort. k factors se zyada -> 1.
+// Input "N,K" format — beech ka comma char me padho.
+// COMPLEX: Time O(sqrt N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── kthLargestFactor: N ka k-th sabse bada factor ───────────────────────────
+//   1) d = 1 se sqrt: d aur n/d push (barabar ho to ek)
+//   2) Ulta sort
+//   3) k <= size -> f[k-1], warna 1
+long long kthLargestFactor(long long n, long long k) {
     vector<long long> f;
     for (long long d = 1; d * d <= n; d++)
         if (n % d == 0) {
@@ -56,5 +64,13 @@ int main() {
             if (d != n / d) f.push_back(n / d);
         }
     sort(f.rbegin(), f.rend());
-    cout << (k <= (long long)f.size() ? f[k - 1] : 1) << "\n";
+    return k <= (long long)f.size() ? f[k - 1] : 1;
+}
+
+int main() {
+    long long n, k;
+    char comma;
+    cin >> n >> comma >> k;
+    cout << kthLargestFactor(n, k) << "\n";
+    return 0;
 }
