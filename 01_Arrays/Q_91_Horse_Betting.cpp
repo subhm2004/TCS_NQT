@@ -46,10 +46,31 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// HORSE BETTING — sabse lambi window jiska sum < k (sab positive)
+// ────────────────────────────────────────────────────────────────────────────
+// r badhao, sum jodo. sum >= k to l se nikaalo jab tak k se kam na ho.
+// Har kadam window length check.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── longestBelowK: sum < k wali sabse lambi lagatar window ──────────────────
+//   1) Window [l, r], s = sum
+//   2) s >= k tak l++
+//   3) best = max(best, r - l + 1)
+int longestBelowK(const vector<long long> &a, long long k) {
+    long long s = 0;
+    int best = 0;
+    for (int l = 0, r = 0; r < (int)a.size(); r++) {
+        s += a[r];
+        while (l <= r && s >= k) s -= a[l++];          // limit cross — chhota karo
+        best = max(best, r - l + 1);
+    }
+    return best;
+}
 
 int main() {
     int n;
@@ -57,12 +78,6 @@ int main() {
     cin >> n >> k;
     vector<long long> a(n);
     for (auto &x : a) cin >> x;
-    long long s = 0;
-    int best = 0;
-    for (int l = 0, r = 0; r < n; r++) {
-        s += a[r];
-        while (l <= r && s >= k) s -= a[l++];
-        best = max(best, r - l + 1);
-    }
-    cout << best << "\n";
+    cout << longestBelowK(a, k) << "\n";
+    return 0;
 }
