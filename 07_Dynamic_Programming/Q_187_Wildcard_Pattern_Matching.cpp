@@ -65,9 +65,9 @@
     - dp[0][j] bharna bhoologe to '*b' jaise patterns galat honge.
     - '*' ke liye dp[i-1][j] hai, dp[i-1][j-1] nahi. '*' abhi aur letters kha sakta hai.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·M), Space O(N·M)
 
@@ -75,47 +75,58 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-string t, p;
-vector<vector<int>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// WILDCARD MATCHING — '?' ek char, '*' koi bhi sequence (khaali bhi)
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, j) = t[i..] aur p[j..] match?
+// solveTab : dp[i][j] = t ke pehle i aur p ke pehle j match?
+// '*': khaali maano (j aage) ya ek char khao (i aage, * wahin).
+// COMPLEX: Time O(N * M)  |  Space O(N * M)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, j): text i se aage aur pattern j se aage match karte hain?
-int f(int i, int j) {
+// ── f: t[i..] aur p[j..] match karte hain? ──────────────────────────────────
+//   1) Pattern khatam -> text bhi khatam?
+//   2) '*' -> f(i, j+1) || f(i+1, j)
+//   3) Warna char match (ya '?') && f(i+1, j+1)
+int f(int i, int j, const string &t, const string &p, vector<vector<int>> &memo) {
     if (j == (int)p.size()) return i == (int)t.size();
     int &r = memo[i][j];
     if (r != -1) return r;
     if (p[j] == '*')
-        return r = f(i, j + 1) || (i < (int)t.size() && f(i + 1, j));  // khali, ya ek letter khao
-    return r = i < (int)t.size() && (p[j] == '?' || p[j] == t[i]) && f(i + 1, j + 1);
+        return r = f(i, j + 1, t, p, memo) || (i < (int)t.size() && f(i + 1, j, t, p, memo));   // khali, ya ek letter khao
+    return r = i < (int)t.size() && (p[j] == '?' || p[j] == t[i]) && f(i + 1, j + 1, t, p, memo);
 }
 
-bool solveMemo() {
-    memo.assign(t.size() + 1, vector<int>(p.size() + 1, -1));
-    return f(0, 0);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+bool solveME(const string &t, const string &p) {
+    vector<vector<int>> memo(t.size() + 1, vector<int>(p.size() + 1, -1));
+    return f(0, 0, t, p, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-bool solveTab() {
+// ── solveTab: dp table bharo ────────────────────────────────────────────────
+//   1) dp[0][0] = 1, khaali text sirf '*' se match
+//   2) '*': dp[i][j-1] (khaali) || dp[i-1][j] (ek char khaya)
+//   3) Warna dp[i-1][j-1] && char match
+bool solveTab(const string &t, const string &p) {
     int n = t.size(), m = p.size();
     vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0));
     dp[0][0] = 1;
-    for (int j = 1; j <= m; j++) dp[0][j] = dp[0][j - 1] && p[j - 1] == '*';  // khali text
+    for (int j = 1; j <= m; j++) dp[0][j] = dp[0][j - 1] && p[j - 1] == '*';   // khali text
     for (int i = 1; i <= n; i++)
         for (int j = 1; j <= m; j++) {
-            if (p[j - 1] == '*')
-                dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
-            else
-                dp[i][j] = dp[i - 1][j - 1] && (p[j - 1] == '?' || p[j - 1] == t[i - 1]);
+            if (p[j - 1] == '*') dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
+            else dp[i][j] = dp[i - 1][j - 1] && (p[j - 1] == '?' || p[j - 1] == t[i - 1]);
         }
     return dp[n][m];
 }
 
 int main() {
+    string t, p;
     cin >> t >> p;
-    cout << (solveTab() ? "Match" : "No Match") << "\n";
+    cout << (solveTab(t, p) ? "Match" : "No Match") << "\n";
+    return 0;
 }
