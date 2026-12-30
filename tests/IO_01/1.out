@@ -1,0 +1,5 @@
+int: 25
+long long: 9876543210
+double: 3.75
+char: A
+string: hello
