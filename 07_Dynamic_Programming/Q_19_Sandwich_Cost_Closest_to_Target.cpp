@@ -63,9 +63,9 @@
     - Set par loop chalate hue usi set me insert mat karo, naya set banao.
     - Tie rule: farq same ho to chhota cost. Paper ke sample se check kar lena.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(T × alag sums × log) + O(B × alag sums)
 
@@ -73,47 +73,53 @@
 ============================================================================
 */
 
-#include <cmath>
-#include <cstdlib>
-#include <iostream>
-#include <set>
-#include <sstream>
-#include <string>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-vector<int> bread, topping;
-int target;
-int ans;
+// ════════════════════════════════════════════════════════════════════════════
+// SANDWICH COST CLOSEST TO TARGET
+// ────────────────────────────────────────────────────────────────────────────
+// Ek bread zaroor, har topping 0, 1 ya 2 baar.
+// Target ke sabse paas; tie me chhota cost.
+// solveME  : go(i, cost) — har topping ke 3 option, (i, cost) dobara aaye to skip
+// solveTab : toppings se banne wale saare extra costs ka set, phir har bread ke saath
+// COMPLEX: Time O(B * possible costs)
+// ════════════════════════════════════════════════════════════════════════════
 
-// c agar ans se behtar hai to use rakho. Tie me chhota cost
-void consider(int c) {
+// ── consider: c behtar hai to ans = c ───────────────────────────────────────
+//   1) Doori kam -> le lo
+//   2) Barabar doori -> chhota cost
+void consider(int c, int target, int &ans) {
     int d = abs(c - target), b = abs(ans - target);
     if (d < b || (d == b && c < ans)) ans = c;
 }
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// go(i, cost): topping i ke 3 options try karo. (cost, i) dobara aaye to skip
-set<pair<int, int>> seen;
-
-void go(int i, int cost) {
-    if (!seen.insert({i, cost}).second) return;  // ye state ho chuki
+// ── go: topping i se aage, abhi ka cost ─────────────────────────────────────
+//   1) (i, cost) ho chuka -> return
+//   2) Toppings khatam -> consider
+//   3) k = 0, 1, 2 baar topping i
+void go(int i, int cost, const vector<int> &topping, int target, int &ans, set<pair<int, int>> &seen) {
+    if (!seen.insert({i, cost}).second) return;        // ye state ho chuki
     if (i == (int)topping.size()) {
-        consider(cost);
+        consider(cost, target, ans);
         return;
     }
-    for (int k = 0; k <= 2; k++) go(i + 1, cost + k * topping[i]);
+    for (int k = 0; k <= 2; k++) go(i + 1, cost + k * topping[i], topping, target, ans, seen);
 }
 
-int solveMemo() {
-    ans = bread[0];
-    for (int b : bread) go(0, b);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+int solveME(const vector<int> &bread, const vector<int> &topping, int target) {
+    int ans = bread[0];
+    set<pair<int, int>> seen;
+    for (int b : bread) go(0, b, topping, target, ans, seen);
     return ans;
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-int solveTab() {
+// ── solveTab: extra = {0}, har topping se badhao ────────────────────────────
+//   1) Har topping t: nw = {c + k*t}
+//   2) Har bread + har extra ko consider
+int solveTab(const vector<int> &bread, const vector<int> &topping, int target) {
     set<int> extra = {0};
     for (int t : topping) {
         set<int> nw;
@@ -121,12 +127,13 @@ int solveTab() {
             for (int k = 0; k <= 2; k++) nw.insert(c + k * t);
         extra = nw;
     }
-    ans = bread[0];
+    int ans = bread[0];
     for (int b : bread)
-        for (int c : extra) consider(b + c);
+        for (int c : extra) consider(b + c, target, ans);
     return ans;
 }
 
+// ── readLine: ek line ke saare numbers ──────────────────────────────────────
 vector<int> readLine() {
     string s;
     getline(cin, s);
@@ -137,8 +144,10 @@ vector<int> readLine() {
 }
 
 int main() {
-    bread = readLine();
-    topping = readLine();
+    vector<int> bread = readLine();
+    vector<int> topping = readLine();
+    int target;
     cin >> target;
-    cout << solveTab() << "\n";
+    cout << solveTab(bread, topping, target) << "\n";
+    return 0;
 }
