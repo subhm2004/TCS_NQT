@@ -51,18 +51,33 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
-void move_(int n, char from, char to, char via) {
+// ════════════════════════════════════════════════════════════════════════════
+// TOWER OF HANOI — recursion
+// ────────────────────────────────────────────────────────────────────────────
+// n disks from -> to:
+//   1) upar ke n-1 from -> via
+//   2) badi disk from -> to
+//   3) n-1 via -> to
+// Total moves = 2^N - 1.
+// COMPLEX: Time O(2^N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── hanoi: n disks from se to, via ki madad se ──────────────────────────────
+//   1) n == 0 -> return
+//   2) hanoi(n-1, from, via), print, hanoi(n-1, via, to)
+void hanoi(int n, char from, char to, char via) {
     if (n == 0) return;
-    move_(n - 1, from, via, to);
+    hanoi(n - 1, from, via, to);
     cout << from << "->" << to << "\n";
-    move_(n - 1, via, to, from);
+    hanoi(n - 1, via, to, from);
 }
 
 int main() {
     int n;
     cin >> n;
-    move_(n, 'A', 'C', 'B');
+    hanoi(n, 'A', 'C', 'B');
+    return 0;
 }
