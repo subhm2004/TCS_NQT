@@ -49,23 +49,38 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// MAXIMUM PRODUCT SUBARRAY — max aur min dono track karo
+// ────────────────────────────────────────────────────────────────────────────
+// hi = i par khatam hone wala sabse bada product
+// lo = i par khatam hone wala sabse chhota (negative) product
+// Negative x negative = positive — aaj ka lo kal ka hi ban sakta hai.
+// COMPLEX: Time O(N)  |  Space O(1)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── maxProduct: sabse bada lagatar product ──────────────────────────────────
+//   1) hi = lo = ans = a[0]
+//   2) Har x: teen option — x akela, hi*x, lo*x
+//   3) hi = max, lo = min, ans = max(ans, hi)
+long long maxProduct(const vector<int> &a) {
+    long long hi = a[0], lo = a[0], ans = a[0];
+    for (size_t i = 1; i < a.size(); i++) {
+        long long x = a[i], p = hi * x, q = lo * x;
+        hi = max({x, p, q});
+        lo = min({x, p, q});                           // negative aage jaakar max ban sakta hai
+        ans = max(ans, hi);
+    }
+    return ans;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-
-    long long hi = a[0], lo = a[0], ans = a[0];
-    for (int i = 1; i < n; i++) {
-        long long x = a[i], p = hi * x, q = lo * x;
-        hi = max({x, p, q});
-        lo = min({x, p, q});  // negative aage jaakar max ban sakta hai
-        ans = max(ans, hi);
-    }
-    cout << ans << "\n";
+    cout << maxProduct(a) << "\n";
+    return 0;
 }
