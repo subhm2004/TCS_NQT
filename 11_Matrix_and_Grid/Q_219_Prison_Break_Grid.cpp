@@ -49,25 +49,28 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<vector<char>> g(n, vector<char>(m));
-    for (auto &r : g)
-        for (char &c : r) cin >> c;
-    int sr, sc, er, ec;
-    cin >> sr >> sc >> er >> ec;
+// ════════════════════════════════════════════════════════════════════════════
+// PRISON BREAK GRID — BFS shortest path
+// ────────────────────────────────────────────────────────────────────────────
+// Har step ka kharcha 1 — BFS hi shortest deta hai.
+// dist[r][c] = start se steps (-1 = nahi pahunche). '#' deewar.
+// COMPLEX: Time O(N * M)  |  Space O(N * M)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── minSteps: (sr, sc) se (er, ec) tak ──────────────────────────────────────
+//   1) dist = -1, start = 0, queue
+//   2) Pop, 4 padosi: andar, deewar nahi, unvisited -> dist + 1, push
+//   3) dist[er][ec]
+int minSteps(const vector<vector<char>> &g, int sr, int sc, int er, int ec) {
+    int n = g.size(), m = g[0].size();
     vector<vector<int>> dist(n, vector<int>(m, -1));
     queue<pair<int, int>> q;
     q.push({sr, sc});
     dist[sr][sc] = 0;
-    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
+    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};    // neeche, upar, right, left
     while (!q.empty()) {
         auto [r, c] = q.front();
         q.pop();
@@ -78,5 +81,17 @@ int main() {
             q.push({x, y});
         }
     }
-    cout << dist[er][ec] << "\n";
+    return dist[er][ec];
+}
+
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<vector<char>> g(n, vector<char>(m));
+    for (auto &r : g)
+        for (char &c : r) cin >> c;
+    int sr, sc, er, ec;
+    cin >> sr >> sc >> er >> ec;
+    cout << minSteps(g, sr, sc, er, ec) << "\n";
+    return 0;
 }
