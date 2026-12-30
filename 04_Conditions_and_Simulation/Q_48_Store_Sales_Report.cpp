@@ -54,20 +54,24 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <cstdio>
-#include <iostream>
-#include <map>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// STORE SALES REPORT
+// ────────────────────────────────────────────────────────────────────────────
+// total = sum(price x qty), average = total / lines.
+// Top item = jiski TOTAL qty sabse zyada (same item kai lines me ho sakta hai).
+// Tie me jo pehle aaya — isliye pehli baar ka order alag vector me.
+// COMPLEX: Time O(N log N)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n;
     cin >> n;
     double total = 0;
-    map<string, long long> qty;
-    vector<string> order;
+    map<string, long long> qty;                        // item -> total quantity
+    vector<string> order;                              // pehli baar aane ka order
     for (int i = 0; i < n; i++) {
         string name;
         double price;
@@ -79,6 +83,7 @@ int main() {
     }
     string best = order[0];
     for (auto &x : order)
-        if (qty[x] > qty[best]) best = x;
+        if (qty[x] > qty[best]) best = x;              // strictly bada — tie par pehla
     printf("%.2f\n%.2f\n%s\n", total, total / n, best.c_str());
+    return 0;
 }
