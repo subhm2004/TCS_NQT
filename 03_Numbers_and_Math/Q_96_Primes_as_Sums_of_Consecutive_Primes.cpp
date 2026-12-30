@@ -42,9 +42,20 @@
 ============================================================================
 */
 
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
+// ════════════════════════════════════════════════════════════════════════════
+// PRIMES AS SUMS OF CONSECUTIVE PRIMES
+// ────────────────────────────────────────────────────────────────────────────
+// 2 + 3 + 5 + ... jodte jao jab tak sum N se upar na jaye.
+// Har sum (kam se kam do primes ka) prime hai to gino.
+// COMPLEX: Time ~ O(sqrt N) primes, har sum par trial division
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── isPrime: sqrt tak trial division ────────────────────────────────────────
+//   1) n < 2 -> false
+//   2) d*d <= n tak divide check
 bool isPrime(long long n) {
     if (n < 2) return false;
     for (long long d = 2; d * d <= n; d++)
@@ -59,7 +70,8 @@ int main() {
     for (long long p = 2; sum + p <= n; p++) {
         if (!isPrime(p)) continue;
         sum += p;
-        if (p > 2 && isPrime(sum)) count++;
+        if (p > 2 && isPrime(sum)) count++;            // p > 2: akela "2" nahi ginna
     }
     cout << count << "\n";
+    return 0;
 }
