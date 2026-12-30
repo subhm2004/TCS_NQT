@@ -45,34 +45,30 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <sstream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SERIALIZE AND DESERIALIZE A TREE
+// ────────────────────────────────────────────────────────────────────────────
+// "1,2,null,3" — comma par todo. Pehla token root.
+// Queue se parent nikaalo, agle do tokens uske left aur right ("null" = khaali).
+// Phir in-order: left, node, right.
+// COMPLEX: Time O(N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
 struct Node {
     int val;
-    Node *l = nullptr, *r = nullptr;
+    Node *left = nullptr, *right = nullptr;
+    Node(int v) : val(v) {}
 };
 
-void inorder(Node *u) {
-    if (!u) return;
-    inorder(u->l);
-    cout << u->val << " ";
-    inorder(u->r);
-}
-
-int main() {
-    string s, x;
-    getline(cin, s);
-    cout << s << "\n";
-    vector<string> t;
-    stringstream ss(s);
-    while (getline(ss, x, ',')) t.push_back(x);
-    if (t.empty() || t[0] == "null") return 0;
-    Node *root = new Node{stoi(t[0])};
+// ── deserialize: tokens se tree (khaali ho to nullptr) ──────────────────────
+//   1) t[0] "null" ya khaali -> nullptr
+//   2) Level order: har parent ko do tokens
+Node *deserialize(const vector<string> &t) {
+    if (t.empty() || t[0] == "null") return nullptr;
+    Node *root = new Node(stoi(t[0]));
     queue<Node *> q;
     q.push(root);
     size_t i = 1;
@@ -80,18 +76,39 @@ int main() {
         Node *u = q.front();
         q.pop();
         if (t[i] != "null") {
-            u->l = new Node{stoi(t[i])};
-            q.push(u->l);
+            u->left = new Node(stoi(t[i]));
+            q.push(u->left);
         }
         i++;
         if (i < t.size()) {
             if (t[i] != "null") {
-                u->r = new Node{stoi(t[i])};
-                q.push(u->r);
+                u->right = new Node(stoi(t[i]));
+                q.push(u->right);
             }
             i++;
         }
     }
+    return root;
+}
+
+// ── inorder: left, node, right ──────────────────────────────────────────────
+void inorder(Node *u) {
+    if (!u) return;
+    inorder(u->left);
+    cout << u->val << " ";
+    inorder(u->right);
+}
+
+int main() {
+    string s, x;
+    getline(cin, s);
+    cout << s << "\n";                                 // pehle wahi string
+    vector<string> t;
+    stringstream ss(s);
+    while (getline(ss, x, ',')) t.push_back(x);
+    Node *root = deserialize(t);
+    if (!root) return 0;                               // khaali tree
     inorder(root);
     cout << "\n";
+    return 0;
 }
