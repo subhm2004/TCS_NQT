@@ -47,9 +47,17 @@
 ============================================================================
 */
 
-#include <cstdio>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// HAPPY AND SAD PEOPLE — 4 rounds simulation
+// ────────────────────────────────────────────────────────────────────────────
+// Har round: 70% happy -> sad (30% happy rehte), 50% sad -> happy.
+// Dono badlav round ki SHURU wali values se — naye values temp me, phir update.
+// N < 0 -> Error!
+// COMPLEX: Time O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     long long n;
@@ -61,8 +69,9 @@ int main() {
     double happy = n, sad = 0;
     for (int i = 0; i < 4; i++) {
         double h = happy * 0.3 + sad * 0.5;
-        double s = happy * 0.7 + sad * 0.5;  // dono purani values se
+        double s = happy * 0.7 + sad * 0.5;            // dono purani values se
         happy = h, sad = s;
     }
     printf("%.1f %.1f\n", happy, sad);
+    return 0;
 }
