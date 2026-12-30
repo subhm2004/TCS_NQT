@@ -48,10 +48,31 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// SELECTION SORT, P PASSES TAK
+// ────────────────────────────────────────────────────────────────────────────
+// Pass i: i se end tak sabse chhota dhoondo, i par swap.
+// Barabar minimum ho to sabse LEFT wala (strict <).
+// n-1 passes ke baad sorted — usse zyada bekaar.
+// COMPLEX: Time O(N * P)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── selectionSortPasses: sirf p passes chalao ───────────────────────────────
+//   1) i = 0 se min(p, n-1)
+//   2) mn = i ke aage ka sabse chhota index
+//   3) swap(a[i], a[mn])
+void selectionSortPasses(vector<int> &a, int p) {
+    int n = a.size();
+    for (int i = 0; i < min(p, n - 1); i++) {
+        int mn = i;
+        for (int j = i + 1; j < n; j++)
+            if (a[j] < a[mn]) mn = j;                  // strict <, leftmost minimum
+        swap(a[i], a[mn]);
+    }
+}
 
 int main() {
     int n;
@@ -60,11 +81,7 @@ int main() {
     for (int &x : a) cin >> x;
     int p;
     cin >> p;
-    for (int i = 0; i < min(p, n - 1); i++) {
-        int mn = i;
-        for (int j = i + 1; j < n; j++)
-            if (a[j] < a[mn]) mn = j;  // strict <, taaki leftmost minimum mile
-        swap(a[i], a[mn]);
-    }
+    selectionSortPasses(a, p);
     for (int x : a) cout << x << " ";
+    return 0;
 }
