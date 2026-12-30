@@ -62,9 +62,9 @@
       O(N·R²) se O(N·R) ho jata hai.
     - N = 1 par answer tabhi 1 jab END = 1.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(N·R), Space O(R) (memo me O(N·R) states aur O(N·R²) time)
 
@@ -72,42 +72,54 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int n, r, en;
-vector<vector<long long>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// ARRANGE THE KING'S ARMY — paas-paas same type nahi
+// ────────────────────────────────────────────────────────────────────────────
+// n positions, types 1..r. Pehla type 1, aakhri type en.
+// solveME  : f(i, last) = i positions bhar gayi, aakhri 'last' — end par en ke tareeke
+// solveTab : dp[x] = abhi wali position par type x ke tareeke
+//            naya dp[x] = (pichle saare) - (pichla bhi x)
+// COMPLEX: Time O(N * R)  |  Space O(R)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, last): i positions bhar chuke, aakhri soldier 'last'. Kitne tareeke se END par khatam hoga?
-long long f(int i, int last) {
+// ── f: i bhar chuke, aakhri last — END par en aane ke tareeke ───────────────
+//   1) i == n -> last == en ? 1 : 0
+//   2) Har x != last: f(i+1, x) jodo
+long long f(int i, int last, int n, int r, int en, vector<vector<long long>> &memo) {
     if (i == n) return last == en;
     if (memo[i][last] != -1) return memo[i][last];
     long long ways = 0;
     for (int x = 1; x <= r; x++)
-        if (x != last) ways += f(i + 1, x);
+        if (x != last) ways += f(i + 1, x, n, r, en, memo);
     return memo[i][last] = ways;
 }
 
-long long solveMemo() {
-    memo.assign(n + 1, vector<long long>(r + 1, -1));
-    return f(1, 1);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+long long solveME(int n, int r, int en) {
+    vector<vector<long long>> memo(n + 1, vector<long long>(r + 1, -1));
+    return f(1, 1, n, r, en, memo);                    // position 1 par type 1
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
+// ── solveTab: dp[x] update har position ─────────────────────────────────────
+//   1) dp[1] = 1 — pehli position
+//   2) total = sum(dp), dp[x] = total - dp[x]
+long long solveTab(int n, int r, int en) {
     vector<long long> dp(r + 1, 0);
     dp[1] = 1;
     for (int i = 2; i <= n; i++) {
         long long total = accumulate(dp.begin(), dp.end(), 0LL);
-        for (int x = 1; x <= r; x++) dp[x] = total - dp[x];  // pichla x nahi hona chahiye
+        for (int x = 1; x <= r; x++) dp[x] = total - dp[x];   // pichla x nahi hona chahiye
     }
     return dp[en];
 }
 
 int main() {
+    int n, r, en;
     cin >> n >> r >> en;
-    cout << solveTab() << "\n";
+    cout << solveTab(n, r, en) << "\n";
+    return 0;
 }
