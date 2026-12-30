@@ -49,12 +49,18 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <cctype>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// RING ROUTE BUS FARE
+// ────────────────────────────────────────────────────────────────────────────
+// 8 stops gol raste par, bus ek hi disha me. d[i] = pichle stop se stop i tak.
+// Source se aage chalte hue destination tak doori jodo — (i + 1) % 8.
+// Fare = ceil(dist / 200) = (dist + 199) / 200.
+// Stop na mile -> INVALID INPUT, source == destination -> INVALID OUTPUT.
+// COMPLEX: Time O(stops)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     vector<string> stop = {"TH", "GA", "IC", "HA", "TE", "LU", "NI", "CA"};
@@ -63,8 +69,8 @@ int main() {
     int id[2];
     for (int k = 0; k < 2; k++) {
         cin >> s[k];
-        for (char &c : s[k]) c = toupper(c);
-        id[k] = find(stop.begin(), stop.end(), s[k]) - stop.begin();
+        for (char &c : s[k]) c = toupper(c);           // case-insensitive
+        id[k] = find(stop.begin(), stop.end(), s[k]) - stop.begin();   // na mile to 8
     }
     if (id[0] == 8 || id[1] == 8) {
         cout << "INVALID INPUT\n";
@@ -76,8 +82,9 @@ int main() {
     }
     int dist = 0;
     for (int i = id[0]; i != id[1];) {
-        i = (i + 1) % 8;
+        i = (i + 1) % 8;                               // gol raasta
         dist += d[i];
     }
     cout << (dist + 199) / 200 << ".0 INR\n";
+    return 0;
 }
