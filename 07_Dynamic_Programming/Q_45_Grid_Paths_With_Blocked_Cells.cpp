@@ -64,9 +64,9 @@
     - Bade khaali grid me ginti long long se bahar ja sakti hai. Paper me modulo diya ho to
       har add par % lagao.
 
-  Code       : Neeche dono tareeke hain. Pehle solveMemo() samjho (recursion se socha hua),
+  Code       : Neeche dono tareeke hain. Pehle solveME() samjho (recursion se socha hua),
                phir solveTab() (wahi cheez loops me). main() solveTab() chalata hai,
-               solveMemo() dekhna ho to main() me naam badal do.
+               solveME() dekhna ho to main() me naam badal do.
 
   Complexity : Time O(M·N), Space O(M·N)
 
@@ -74,50 +74,58 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int m, n;
-vector<vector<char>> bad;
-vector<vector<long long>> memo;
+// ════════════════════════════════════════════════════════════════════════════
+// GRID PATHS WITH BLOCKED CELLS — sirf neeche ya right
+// ────────────────────────────────────────────────────────────────────────────
+// solveME  : f(i, j) = (i, j) se (m, n) tak raaste = f(neeche) + f(right)
+// solveTab : dp[i][j] = (1,1) se (i,j) tak = upar + left, blocked = 0
+// COMPLEX: Time O(M * N)  |  Space O(M * N)
+// ════════════════════════════════════════════════════════════════════════════
 
-// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
-// f(i, j): (i, j) se (m, n) tak kitne raaste
-long long f(int i, int j) {
+// ── f: (i, j) se (m, n) tak raaste ──────────────────────────────────────────
+//   1) Bahar ya blocked -> 0
+//   2) Pahunch gaye -> 1
+//   3) f(i+1, j) + f(i, j+1)
+long long f(int i, int j, int m, int n, const vector<vector<char>> &bad, vector<vector<long long>> &memo) {
     if (i > m || j > n || bad[i][j]) return 0;
     if (i == m && j == n) return 1;
     if (memo[i][j] != -1) return memo[i][j];
-    return memo[i][j] = f(i + 1, j) + f(i, j + 1);
+    return memo[i][j] = f(i + 1, j, m, n, bad, memo) + f(i, j + 1, m, n, bad, memo);
 }
 
-long long solveMemo() {
-    memo.assign(m + 1, vector<long long>(n + 1, -1));
-    return f(1, 1);
+// ---------- Tareeka 1: Recursion + Memo (top-down) ----------
+long long solveME(int m, int n, const vector<vector<char>> &bad) {
+    vector<vector<long long>> memo(m + 1, vector<long long>(n + 1, -1));
+    return f(1, 1, m, n, bad, memo);
 }
 
 // ---------- Tareeka 2: Tabulation (bottom-up), submit yahi karo ----------
-long long solveTab() {
+// ── solveTab: row/col 0 = bahar, 0 raaste ───────────────────────────────────
+//   1) blocked -> skip (0)
+//   2) (1,1) = 1, baaki upar + left
+long long solveTab(int m, int n, const vector<vector<char>> &bad) {
     vector<vector<long long>> dp(m + 1, vector<long long>(n + 1, 0));
     for (int i = 1; i <= m; i++)
         for (int j = 1; j <= n; j++) {
-            if (bad[i][j]) continue;  // 0 hi rahega
-            if (i == 1 && j == 1)
-                dp[i][j] = 1;
-            else
-                dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+            if (bad[i][j]) continue;                   // 0 hi rahega
+            if (i == 1 && j == 1) dp[i][j] = 1;
+            else dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
         }
     return dp[m][n];
 }
 
 int main() {
-    int k;
+    int m, n, k;
     cin >> m >> n >> k;
-    bad.assign(m + 1, vector<char>(n + 1, 0));
+    vector<vector<char>> bad(m + 1, vector<char>(n + 1, 0));
     while (k--) {
         int r, c;
         cin >> r >> c;
         bad[r][c] = 1;
     }
-    cout << solveTab() << "\n";
+    cout << solveTab(m, n, bad) << "\n";
+    return 0;
 }
