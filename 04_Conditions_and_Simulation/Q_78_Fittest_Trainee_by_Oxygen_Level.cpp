@@ -46,10 +46,18 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <cmath>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// FITTEST TRAINEE BY OXYGEN LEVEL
+// ────────────────────────────────────────────────────────────────────────────
+// 9 readings round-by-round — reading i trainee (i % 3) ki.
+// Har trainee ka average round karo. Best < 70 -> sab unfit.
+// Warna best average wale saare trainees print.
+// Reading number nahi ya 1-100 ke bahar -> INVALID INPUT.
+// COMPLEX: Time O(1)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int sum[3] = {0, 0, 0}, x;
@@ -58,7 +66,7 @@ int main() {
             cout << "INVALID INPUT\n";
             return 0;
         }
-        sum[i % 3] += x;
+        sum[i % 3] += x;                               // round-by-round, trainee = i % 3
     }
     int avg[3], best = 0;
     for (int i = 0; i < 3; i++) {
@@ -71,4 +79,5 @@ int main() {
     }
     for (int i = 0; i < 3; i++)
         if (avg[i] == best) cout << "Trainee Number : " << i + 1 << "\n";
+    return 0;
 }
