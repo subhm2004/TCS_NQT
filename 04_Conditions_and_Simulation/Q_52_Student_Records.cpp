@@ -51,10 +51,17 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// STUDENT RECORDS
+// ────────────────────────────────────────────────────────────────────────────
+// 1) Age > 20 wale naam, Python list jaisa: ['A', 'B']
+// 2) Female students ke grade letters ki ASCII ka integer average (koi nahi to 0)
+// char ko int me jodo to ASCII value judti hai.
+// COMPLEX: Time O(N)
+// ════════════════════════════════════════════════════════════════════════════
 
 int main() {
     int n;
@@ -68,11 +75,12 @@ int main() {
         cin >> name >> age >> grade >> gender;
         if (age > 20) names.push_back(name);
         if (gender == "Female") {
-            sum += grade;
+            sum += grade;                              // ASCII value
             f++;
         }
     }
     cout << "[";
     for (size_t i = 0; i < names.size(); i++) cout << (i ? ", " : "") << "'" << names[i] << "'";
     cout << "]\n" << (f ? sum / f : 0) << "\n";
+    return 0;
 }
