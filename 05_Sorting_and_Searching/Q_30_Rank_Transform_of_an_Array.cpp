@@ -44,19 +44,34 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// RANK TRANSFORM — coordinate compression
+// ────────────────────────────────────────────────────────────────────────────
+// Copy sort karo, duplicates hatao -> distinct values chhote se bade.
+// x ka rank = sorted list me x ki position + 1 (lower_bound).
+// COMPLEX: Time O(N log N)  |  Space O(N)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── rankTransform: har value ki jagah uska rank ─────────────────────────────
+//   1) v = sorted unique copy
+//   2) Har x: lower_bound se index + 1
+vector<int> rankTransform(const vector<int> &a) {
+    vector<int> v = a;
+    sort(v.begin(), v.end());
+    v.erase(unique(v.begin(), v.end()), v.end());
+    vector<int> res;
+    for (int x : a) res.push_back(lower_bound(v.begin(), v.end(), x) - v.begin() + 1);
+    return res;
+}
 
 int main() {
     int n;
     cin >> n;
     vector<int> a(n);
     for (int &x : a) cin >> x;
-
-    vector<int> v = a;  // coordinate compression
-    sort(v.begin(), v.end());
-    v.erase(unique(v.begin(), v.end()), v.end());
-    for (int x : a) cout << lower_bound(v.begin(), v.end(), x) - v.begin() + 1 << " ";
+    for (int x : rankTransform(a)) cout << x << " ";
+    return 0;
 }
