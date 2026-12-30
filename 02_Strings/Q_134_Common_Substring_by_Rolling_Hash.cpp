@@ -46,16 +46,27 @@
 ============================================================================
 */
 
-#include <algorithm>
-#include <iostream>
-#include <string>
-#include <unordered_map>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
+// ════════════════════════════════════════════════════════════════════════════
+// COMMON SUBSTRING — rolling hash (Rabin-Karp)
+// ────────────────────────────────────────────────────────────────────────────
+// Hash = s[i]*B^(L-1) + ... + s[i+L-1]  (mod MOD)
+// Window aage: purane char ka hissa (s[i-L] * B^(L-1)) ghatao, B se guna, naya jodo.
+// B ki har window ka pehla index map me. A ki window ka hash mile to asli
+// characters bhi compare karo (collision se bachne ke liye).
+// COMPLEX: Time O(|A| + |B|) average  |  Space O(|B|)
+// ════════════════════════════════════════════════════════════════════════════
 
 const long long MOD = 1000000007, BASE = 131;
 
-vector<long long> rollHash(const string &s, int L) {  // har L-length window ka hash
+// ── rollHash: s ki har L-length window ka hash ──────────────────────────────
+//   1) top = BASE^(L-1)
+//   2) i >= L: purana char nikaalo
+//   3) cur = cur * BASE + s[i]
+//   4) Poori window bani (i >= L-1) to push
+vector<long long> rollHash(const string &s, int L) {
     vector<long long> h;
     long long cur = 0, top = 1;
     for (int i = 1; i < L; i++) top = top * BASE % MOD;
@@ -71,9 +82,10 @@ int main() {
     string a, b;
     int L;
     cin >> a >> b >> L;
-    auto ha = rollHash(a, L), hb = rollHash(b, L);
-    unordered_map<long long, int> first;
-    for (int j = 0; j < (int)hb.size(); j++) first.insert({hb[j], j});
+    vector<long long> ha = rollHash(a, L), hb = rollHash(b, L);
+
+    unordered_map<long long, int> first;               // hash -> B me pehla index
+    for (int j = 0; j < (int)hb.size(); j++) first.insert({hb[j], j});   // insert pehla hi rakhta
     for (int i = 0; i < (int)ha.size(); i++) {
         auto it = first.find(ha[i]);
         if (it != first.end() && a.compare(i, L, b, it->second, L) == 0) {
@@ -82,4 +94,5 @@ int main() {
         }
     }
     cout << "No Match\n";
+    return 0;
 }
