@@ -48,36 +48,52 @@
 ============================================================================
 */
 
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int n, e, u, v;
-    cin >> n >> e;
-    vector<vector<int>> g(n + 1);
-    while (e--) {
-        cin >> u >> v;
-        g[u].push_back(v);
-        g[v].push_back(u);
-    }
-    vector<int> dist(n + 1, -1);
+// ════════════════════════════════════════════════════════════════════════════
+// NETWORK INFECTION TIME — BFS levels
+// ────────────────────────────────────────────────────────────────────────────
+// Har second virus sab neighbours tak — ye seedha BFS hai.
+// dist[v] = kitne second me infect (-1 = kabhi nahi).
+// BFS me aakhri pop hone wale ka dist = total time.
+// COMPLEX: Time O(V + E)  |  Space O(V + E)
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── spread: src se BFS, dist bharo, total time lautao ───────────────────────
+//   1) dist[src] = 0, queue me
+//   2) Pop: last = dist[u]
+//   3) Uninfected neighbour: dist = dist[u] + 1, push
+int spread(int src, unordered_map<int, list<int>> &adj_List, vector<int> &dist) {
     queue<int> q;
-    q.push(1);
-    dist[1] = 0;
+    q.push(src);
+    dist[src] = 0;
     int last = 0;
     while (!q.empty()) {
-        u = q.front();
+        int u = q.front();
         q.pop();
-        last = dist[u];
-        for (int w : g[u])
-            if (dist[w] < 0) {
-                dist[w] = dist[u] + 1;
-                q.push(w);
+        last = dist[u];                                // BFS me dist badhta hi hai
+        for (int v : adj_List[u])
+            if (dist[v] < 0) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
             }
     }
-    cout << "Infection Time: " << last << " seconds\n";
+    return last;
+}
+
+int main() {
+    int n, e;
+    cin >> n >> e;
+    unordered_map<int, list<int>> adj_List;
+    for (int i = 0; i < e; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj_List[u].push_back(v);
+        adj_List[v].push_back(u);
+    }
+    vector<int> dist(n + 1, -1);
+    cout << "Infection Time: " << spread(1, adj_List, dist) << " seconds\n";
     bool all = true;
     for (int i = 1; i <= n; i++)
         if (dist[i] < 0) {
@@ -87,4 +103,5 @@ int main() {
         }
     if (all) cout << "All Infected";
     cout << "\n";
+    return 0;
 }
