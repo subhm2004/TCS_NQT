@@ -37,11 +37,16 @@
 using namespace std;
 
 vector<long long> extractNumbers(string line) {
-    for (char &c : line)
-        if (!isdigit(static_cast<unsigned char>(c)) && c != '-') c = ' ';
+    for (char &c : line) {
+        if (!isdigit(static_cast<unsigned char>(c)) && c != '-') {
+            c = ' ';
+        }
+    }
     stringstream ss(line);
     vector<long long> nums;
-    for (long long x; ss >> x;) nums.push_back(x);
+    for (long long x; ss >> x;) {
+        nums.push_back(x);
+    }
     return nums;
 }
 
@@ -54,12 +59,15 @@ int main() {
     vector<long long> flat = extractNumbers(line2);
 
     cout << "Array:";
-    for (long long x : arr) cout << " " << x;
+    for (long long x : arr) {
+        cout << " " << x;
+    }
     cout << "\n";
 
     cout << "Pairs:";
-    for (size_t i = 0; i + 1 < flat.size(); i += 2)
+    for (size_t i = 0; i + 1 < flat.size(); i += 2) {
         cout << " (" << flat[i] << "," << flat[i + 1] << ")";
+    }
     cout << "\n";
     return 0;
 }
