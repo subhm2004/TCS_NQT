@@ -58,7 +58,9 @@ int main() {
     cin >> n;
     while (n--) {
         cin >> x;
-        if (x != -1) cout << x << " ";                 // -1 = node nahi
+        if (x != -1) {
+            cout << x << " ";                 // -1 = node nahi
+        }
     }
     return 0;
 }
