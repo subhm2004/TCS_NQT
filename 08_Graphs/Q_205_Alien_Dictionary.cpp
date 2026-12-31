@@ -70,22 +70,29 @@ int main() {
     int n;
     cin >> n;
     vector<string> w(n);
-    for (auto &s : w) cin >> s;
+    for (auto &s : w) {
+        cin >> s;
+    }
 
     unordered_map<char, list<char>> adj_List;
     map<char, int> indeg;                              // har letter node hai
     set<pair<char, char>> edgeSeen;                    // duplicate edge na jude
-    for (auto &s : w)
-        for (char c : s) indeg[c];
+    for (auto &s : w) {
+        for (char c : s) {
+            indeg[c];
+        }
+    }
 
     bool bad = false;
     for (int i = 0; i + 1 < n; i++) {
         string &a = w[i], &b = w[i + 1];
         size_t k = 0;
-        while (k < a.size() && k < b.size() && a[k] == b[k]) k++;
-        if (k == b.size() && a.size() > b.size())
+        while (k < a.size() && k < b.size() && a[k] == b[k]) {
+            k++;
+        }
+        if (k == b.size() && a.size() > b.size()) {
             bad = true;                                // lamba word prefix se pehle
-        else if (k < a.size() && k < b.size() && edgeSeen.insert({a[k], b[k]}).second) {
+        } else if (k < a.size() && k < b.size() && edgeSeen.insert({a[k], b[k]}).second) {
             adj_List[a[k]].push_back(b[k]);
             indeg[b[k]]++;
         }
@@ -93,14 +100,20 @@ int main() {
 
     set<char> ready;
     string order;
-    for (auto &[c, d] : indeg)
-        if (!d) ready.insert(c);
+    for (auto &[c, d] : indeg) {
+        if (!d) {
+            ready.insert(c);
+        }
+    }
     while (!ready.empty()) {
         char c = *ready.begin();
         ready.erase(ready.begin());
         order += c;
-        for (char x : adj_List[c])
-            if (--indeg[x] == 0) ready.insert(x);
+        for (char x : adj_List[c]) {
+            if (--indeg[x] == 0) {
+                ready.insert(x);
+            }
+        }
     }
     cout << (bad || order.size() < indeg.size() ? "Invalid Dictionary" : order) << "\n";
     return 0;
