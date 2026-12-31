@@ -44,6 +44,8 @@ using namespace std;
 int main() {
     long long n, m, s = 0;
     cin >> n >> m;
-    for (long long i = n; i <= m; i++) s += i * i * i;
+    for (long long i = n; i <= m; i++) {
+        s += i * i * i;
+    }
     cout << s << "\n";
 }
