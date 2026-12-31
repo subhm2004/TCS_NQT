@@ -63,9 +63,13 @@ using namespace std;
 string encrypt(string s, int k) {
     for (char &ch : s) {
         unsigned char c = ch;
-        if (islower(c)) ch = (c - 'a' + k) % 26 + 'a';
-        else if (isupper(c)) ch = (c - 'A' + k) % 26 + 'A';
-        else if (isdigit(c)) ch = (c - '0' + k) % 10 + '0';
+        if (islower(c)) {
+            ch = (c - 'a' + k) % 26 + 'a';
+        } else if (isupper(c)) {
+            ch = (c - 'A' + k) % 26 + 'A';
+        } else if (isdigit(c)) {
+            ch = (c - '0' + k) % 10 + '0';
+        }
     }
     return s;
 }
