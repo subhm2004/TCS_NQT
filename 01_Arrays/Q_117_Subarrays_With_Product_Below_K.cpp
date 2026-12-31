@@ -61,11 +61,15 @@ using namespace std;
 //   3) product >= k tak l++ (divide)
 //   4) count += r - l + 1
 long long countProductBelowK(const vector<long long> &a, long long k) {
-    if (k <= 1) return 0;
+    if (k <= 1) {
+        return 0;
+    }
     long long p = 1, count = 0;
     for (int l = 0, r = 0; r < (int)a.size(); r++) {
         p *= a[r];                                     // window me naya
-        while (p >= k) p /= a[l++];                    // limit cross — chhota karo
+        while (p >= k) {
+            p /= a[l++];                    // limit cross — chhota karo
+        }
         count += r - l + 1;
     }
     return count;
@@ -76,7 +80,9 @@ int main() {
     long long k;
     cin >> n >> k;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << countProductBelowK(a, k) << "\n";
     return 0;
 }
