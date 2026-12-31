@@ -73,7 +73,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << maxSubArray(a) << "\n";
     return 0;
 }
