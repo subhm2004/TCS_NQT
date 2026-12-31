@@ -82,7 +82,9 @@ unordered_map<int, list<pair<int, int>>::iterator> pos;
 //   2) Front par splice, value return
 int get(int key) {
     auto it = pos.find(key);
-    if (it == pos.end()) return -1;
+    if (it == pos.end()) {
+        return -1;
+    }
     items.splice(items.begin(), items, it->second);
     return it->second->second;
 }
@@ -112,8 +114,9 @@ int main() {
         string op;
         int k;
         cin >> op >> k;
-        if (op == "GET") cout << get(k) << "\n";
-        else {
+        if (op == "GET") {
+            cout << get(k) << "\n";
+        } else {
             int v;
             cin >> v;
             put(k, v);
