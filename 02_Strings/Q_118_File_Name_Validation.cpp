@@ -55,6 +55,8 @@ int main() {
     set<string> allowed = {"exe", "pdf", "txt", "py", "java"};
     bool ok = !s.empty() && isalnum((unsigned char)s[0]) && count(s.begin(), s.end(), '.') == 1 &&
               s.find(' ') == string::npos;
-    if (ok) ok = allowed.count(s.substr(s.find('.') + 1));
+    if (ok) {
+        ok = allowed.count(s.substr(s.find('.') + 1));
+    }
     cout << (ok ? "Valid" : "Invalid") << "\n";
 }
