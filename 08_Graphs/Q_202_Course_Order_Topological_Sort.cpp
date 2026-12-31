@@ -70,16 +70,24 @@ using namespace std;
 vector<int> topoSort(int n, unordered_map<int, list<int>> &adj_List, vector<int> &indeg) {
     priority_queue<int, vector<int>, greater<int>> pq;
     vector<int> order;
-    for (int i = 1; i <= n; i++)
-        if (!indeg[i]) pq.push(i);
+    for (int i = 1; i <= n; i++) {
+        if (!indeg[i]) {
+            pq.push(i);
+        }
+    }
     while (!pq.empty()) {
         int u = pq.top();
         pq.pop();
         order.push_back(u);
-        for (int v : adj_List[u])
-            if (--indeg[v] == 0) pq.push(v);
+        for (int v : adj_List[u]) {
+            if (--indeg[v] == 0) {
+                pq.push(v);
+            }
+        }
     }
-    if ((int)order.size() < n) return {};
+    if ((int)order.size() < n) {
+        return {};
+    }
     return order;
 }
 
@@ -95,9 +103,13 @@ int main() {
         indeg[b]++;
     }
     vector<int> order = topoSort(n, adj_List, indeg);
-    if (order.empty()) cout << "Impossible";
-    else
-        for (int x : order) cout << x << " ";
+    if (order.empty()) {
+        cout << "Impossible";
+    } else {
+        for (int x : order) {
+            cout << x << " ";
+        }
+    }
     cout << "\n";
     return 0;
 }
