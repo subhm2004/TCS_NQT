@@ -90,10 +90,18 @@ using namespace std;
 //   2) Same char -> f(i+1, j+1)
 //   3) Warna 1 + min(delete, insert, replace)
 int f(int i, int j, const string &a, const string &b, vector<vector<int>> &memo) {
-    if (i == (int)a.size()) return b.size() - j;       // bache letters insert
-    if (j == (int)b.size()) return a.size() - i;       // bache letters delete
-    if (memo[i][j] != -1) return memo[i][j];
-    if (a[i] == b[j]) return memo[i][j] = f(i + 1, j + 1, a, b, memo);
+    if (i == (int)a.size()) {
+        return b.size() - j;       // bache letters insert
+    }
+    if (j == (int)b.size()) {
+        return a.size() - i;       // bache letters delete
+    }
+    if (memo[i][j] != -1) {
+        return memo[i][j];
+    }
+    if (a[i] == b[j]) {
+        return memo[i][j] = f(i + 1, j + 1, a, b, memo);
+    }
     return memo[i][j] = 1 + min({f(i + 1, j, a, b, memo), f(i, j + 1, a, b, memo), f(i + 1, j + 1, a, b, memo)});
 }
 
@@ -110,13 +118,21 @@ int solveME(const string &a, const string &b) {
 int solveTab(const string &a, const string &b) {
     int n = a.size(), m = b.size();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1));
-    for (int i = 0; i <= n; i++) dp[i][0] = i;
-    for (int j = 0; j <= m; j++) dp[0][j] = j;
-    for (int i = 1; i <= n; i++)
+    for (int i = 0; i <= n; i++) {
+        dp[i][0] = i;
+    }
+    for (int j = 0; j <= m; j++) {
+        dp[0][j] = j;
+    }
+    for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
-            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1];
-            else dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
+            }
         }
+    }
     return dp[n][m];
 }
 
