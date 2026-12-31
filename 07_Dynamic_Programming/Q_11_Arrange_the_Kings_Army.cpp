@@ -89,11 +89,18 @@ using namespace std;
 //   1) i == n -> last == en ? 1 : 0
 //   2) Har x != last: f(i+1, x) jodo
 long long f(int i, int last, int n, int r, int en, vector<vector<long long>> &memo) {
-    if (i == n) return last == en;
-    if (memo[i][last] != -1) return memo[i][last];
+    if (i == n) {
+        return last == en;
+    }
+    if (memo[i][last] != -1) {
+        return memo[i][last];
+    }
     long long ways = 0;
-    for (int x = 1; x <= r; x++)
-        if (x != last) ways += f(i + 1, x, n, r, en, memo);
+    for (int x = 1; x <= r; x++) {
+        if (x != last) {
+            ways += f(i + 1, x, n, r, en, memo);
+        }
+    }
     return memo[i][last] = ways;
 }
 
@@ -112,7 +119,9 @@ long long solveTab(int n, int r, int en) {
     dp[1] = 1;
     for (int i = 2; i <= n; i++) {
         long long total = accumulate(dp.begin(), dp.end(), 0LL);
-        for (int x = 1; x <= r; x++) dp[x] = total - dp[x];   // pichla x nahi hona chahiye
+        for (int x = 1; x <= r; x++) {
+            dp[x] = total - dp[x];   // pichla x nahi hona chahiye
+        }
     }
     return dp[en];
 }
