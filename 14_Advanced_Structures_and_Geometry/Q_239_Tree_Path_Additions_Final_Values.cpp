@@ -76,15 +76,23 @@ vector<int> dep;
 //   2) Same -> wahi
 //   3) Dono saath upar jab tak ancestors alag, phir parent
 int lca(int u, int v) {
-    if (dep[u] < dep[v]) swap(u, v);
-    for (int k = LOG - 1; k >= 0; k--)
-        if (dep[u] - dep[v] >= (1 << k)) u = up[k][u];
-    if (u == v) return u;
-    for (int k = LOG - 1; k >= 0; k--)
+    if (dep[u] < dep[v]) {
+        swap(u, v);
+    }
+    for (int k = LOG - 1; k >= 0; k--) {
+        if (dep[u] - dep[v] >= (1 << k)) {
+            u = up[k][u];
+        }
+    }
+    if (u == v) {
+        return u;
+    }
+    for (int k = LOG - 1; k >= 0; k--) {
         if (up[k][u] != up[k][v]) {
             u = up[k][u];
             v = up[k][v];
         }
+    }
     return up[0][u];
 }
 
@@ -101,21 +109,27 @@ int main() {
         adj_List[v].push_back(u);
     }
     LOG = 1;
-    while ((1 << LOG) <= n) LOG++;
+    while ((1 << LOG) <= n) {
+        LOG++;
+    }
     up.assign(LOG, vector<int>(n + 1, 0));
     dep.assign(n + 1, 0);
     vector<int> order = {1};                           // BFS order
     for (int i = 0; i < (int)order.size(); i++) {
         int u = order[i];
-        for (int v : adj_List[u])
+        for (int v : adj_List[u]) {
             if (v != up[0][u]) {
                 up[0][v] = u;
                 dep[v] = dep[u] + 1;
                 order.push_back(v);
             }
+        }
     }
-    for (int k = 1; k < LOG; k++)
-        for (int v = 1; v <= n; v++) up[k][v] = up[k - 1][up[k - 1][v]];
+    for (int k = 1; k < LOG; k++) {
+        for (int v = 1; v <= n; v++) {
+            up[k][v] = up[k - 1][up[k - 1][v]];
+        }
+    }
 
     vector<long long> diff(n + 1, 0);
     while (q--) {
@@ -128,7 +142,11 @@ int main() {
         diff[l] -= x;
         diff[up[0][l]] -= x;                           // root ka parent 0 — bekaar index
     }
-    for (int i = n - 1; i > 0; i--) diff[up[0][order[i]]] += diff[order[i]];   // bachche se parent
-    for (int i = 1; i <= n; i++) cout << diff[i] << " ";
+    for (int i = n - 1; i > 0; i--) {
+        diff[up[0][order[i]]] += diff[order[i]];   // bachche se parent
+    }
+    for (int i = 1; i <= n; i++) {
+        cout << diff[i] << " ";
+    }
     return 0;
 }
