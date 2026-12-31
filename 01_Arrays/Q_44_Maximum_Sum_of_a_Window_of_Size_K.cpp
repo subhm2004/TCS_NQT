@@ -71,7 +71,9 @@ int main() {
     int n, k;
     cin >> n >> k;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << maxWindowSum(a, k) << "\n";
     return 0;
 }
