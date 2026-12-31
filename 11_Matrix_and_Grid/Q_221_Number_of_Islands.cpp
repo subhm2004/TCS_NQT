@@ -64,7 +64,9 @@ using namespace std;
 // ── findParent: leader dhoondo (path halving) ───────────────────────────────
 //   1) Har kadam parent ko dada se jodo
 int findParent(int x, vector<int> &parent) {
-    while (parent[x] != x) x = parent[x] = parent[parent[x]];
+    while (parent[x] != x) {
+        x = parent[x] = parent[parent[x]];
+    }
     return x;
 }
 
@@ -72,7 +74,9 @@ int findParent(int x, vector<int> &parent) {
 bool unionSet(int a, int b, vector<int> &parent) {
     a = findParent(a, parent);
     b = findParent(b, parent);
-    if (a == b) return false;
+    if (a == b) {
+        return false;
+    }
     parent[b] = a;
     return true;
 }
@@ -82,19 +86,26 @@ int main() {
     cin >> n >> m;
     vector<vector<int>> g(n, vector<int>(m));
     int count = 0;
-    for (auto &r : g)
+    for (auto &r : g) {
         for (int &x : r) {
             cin >> x;
             count += x;                                // har 1 ek island
         }
+    }
     vector<int> parent(n * m);
     iota(parent.begin(), parent.end(), 0);
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < m; j++)
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
             if (g[i][j]) {
-                if (i + 1 < n && g[i + 1][j] && unionSet(i * m + j, (i + 1) * m + j, parent)) count--;
-                if (j + 1 < m && g[i][j + 1] && unionSet(i * m + j, i * m + j + 1, parent)) count--;
+                if (i + 1 < n && g[i + 1][j] && unionSet(i * m + j, (i + 1) * m + j, parent)) {
+                    count--;
+                }
+                if (j + 1 < m && g[i][j + 1] && unionSet(i * m + j, i * m + j + 1, parent)) {
+                    count--;
+                }
             }
+        }
+    }
     cout << count << "\n";
     return 0;
 }
