@@ -83,7 +83,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << largestRectangle(a) << "\n";
     return 0;
 }
