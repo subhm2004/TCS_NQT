@@ -49,7 +49,10 @@ using namespace std;
 int main() {
     string s, t;
     getline(cin, s);
-    for (unsigned char c : s)
-        if (isalnum(c)) t += tolower(c);
+    for (unsigned char c : s) {
+        if (isalnum(c)) {
+            t += tolower(c);
+        }
+    }
     cout << (equal(t.begin(), t.end(), t.rbegin()) ? "YES" : "NO") << "\n";
 }
