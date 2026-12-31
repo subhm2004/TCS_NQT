@@ -52,10 +52,11 @@ int main() {
     long long first = LLONG_MIN, second = LLONG_MIN, x;
     while (n--) {
         cin >> x;
-        if (x > first)
+        if (x > first) {
             second = first, first = x;
-        else if (x < first && x > second)
+        } else if (x < first && x > second) {
             second = x;
+        }
     }
     cout << (second == LLONG_MIN ? -1 : second) << "\n";
 }
