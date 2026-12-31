@@ -69,11 +69,17 @@ const long long MOD = 1000000007, BASE = 131;
 vector<long long> rollHash(const string &s, int L) {
     vector<long long> h;
     long long cur = 0, top = 1;
-    for (int i = 1; i < L; i++) top = top * BASE % MOD;
+    for (int i = 1; i < L; i++) {
+        top = top * BASE % MOD;
+    }
     for (int i = 0; i < (int)s.size(); i++) {
-        if (i >= L) cur = (cur - s[i - L] * top % MOD + MOD) % MOD;
+        if (i >= L) {
+            cur = (cur - s[i - L] * top % MOD + MOD) % MOD;
+        }
         cur = (cur * BASE + s[i]) % MOD;
-        if (i >= L - 1) h.push_back(cur);
+        if (i >= L - 1) {
+            h.push_back(cur);
+        }
     }
     return h;
 }
@@ -85,7 +91,9 @@ int main() {
     vector<long long> ha = rollHash(a, L), hb = rollHash(b, L);
 
     unordered_map<long long, int> first;               // hash -> B me pehla index
-    for (int j = 0; j < (int)hb.size(); j++) first.insert({hb[j], j});   // insert pehla hi rakhta
+    for (int j = 0; j < (int)hb.size(); j++) {
+        first.insert({hb[j], j});   // insert pehla hi rakhta
+    }
     for (int i = 0; i < (int)ha.size(); i++) {
         auto it = first.find(ha[i]);
         if (it != first.end() && a.compare(i, L, b, it->second, L) == 0) {
