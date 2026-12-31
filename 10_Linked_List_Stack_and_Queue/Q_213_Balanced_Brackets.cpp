@@ -62,11 +62,13 @@ using namespace std;
 bool isBalanced(const string &s) {
     string st;
     for (char c : s) {
-        if (c == '(' || c == '{' || c == '[')
+        if (c == '(' || c == '{' || c == '[') {
             st.push_back(c);
-        else if (c == ')' || c == '}' || c == ']') {
+        } else if (c == ')' || c == '}' || c == ']') {
             char open = c == ')' ? '(' : c == '}' ? '{' : '[';
-            if (st.empty() || st.back() != open) return false;
+            if (st.empty() || st.back() != open) {
+                return false;
+            }
             st.pop_back();
         }
     }
