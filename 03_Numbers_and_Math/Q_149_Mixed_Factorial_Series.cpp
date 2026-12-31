@@ -54,6 +54,8 @@ int main() {
     cin >> n;
     int k = n % 2 ? (n + 1) / 2 + 1 : n / 2;
     long long f = 1;
-    for (int i = 2; i <= k; i++) f *= i;
+    for (int i = 2; i <= k; i++) {
+        f *= i;
+    }
     cout << f << "\n";
 }
