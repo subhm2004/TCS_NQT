@@ -54,9 +54,16 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int pos = 0;  // agla non-zero yahan aayega
-    for (int i = 0; i < n; i++)
-        if (a[i] != 0) swap(a[i], a[pos++]);
-    for (int x : a) cout << x << " ";
+    for (int i = 0; i < n; i++) {
+        if (a[i] != 0) {
+            swap(a[i], a[pos++]);
+        }
+    }
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
