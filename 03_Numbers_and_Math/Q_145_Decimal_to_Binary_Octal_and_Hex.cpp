@@ -43,9 +43,13 @@
 using namespace std;
 
 string conv(long long n, int b) {
-    if (n == 0) return "0";
+    if (n == 0) {
+        return "0";
+    }
     string s;
-    for (; n; n /= b) s += "0123456789abcdef"[n % b];
+    for (; n; n /= b) {
+        s += "0123456789abcdef"[n % b];
+    }
     reverse(s.begin(), s.end());
     return s;
 }
