@@ -54,11 +54,16 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int date, fine;
     cin >> date >> fine;
     long long count = 0;
-    for (int x : a)
-        if (x % 2 != date % 2) count++;
+    for (int x : a) {
+        if (x % 2 != date % 2) {
+            count++;
+        }
+    }
     cout << count * fine << "\n";
 }
