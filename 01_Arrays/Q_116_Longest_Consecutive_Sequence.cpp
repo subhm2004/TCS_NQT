@@ -62,9 +62,13 @@ int longestConsecutive(const vector<int> &a) {
     unordered_set<int> s(a.begin(), a.end());
     int best = 0;
     for (int x : s) {
-        if (s.count(x - 1)) continue;                  // x shuruaat nahi
+        if (s.count(x - 1)) {
+            continue;                  // x shuruaat nahi
+        }
         int len = 1;
-        while (s.count(x + len)) len++;
+        while (s.count(x + len)) {
+            len++;
+        }
         best = max(best, len);
     }
     return best;
@@ -74,7 +78,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << longestConsecutive(a) << "\n";
     return 0;
 }
