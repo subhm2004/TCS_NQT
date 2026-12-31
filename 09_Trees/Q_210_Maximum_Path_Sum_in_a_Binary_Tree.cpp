@@ -102,7 +102,9 @@ Node *buildTree(const vector<long long> &t) {
 //   3) best = max(best, val + l + r) — u par mudta path
 //   4) return val + max(l, r)
 long long gain(Node *u, long long &best) {
-    if (!u) return 0;
+    if (!u) {
+        return 0;
+    }
     long long l = max(0LL, gain(u->left, best)), r = max(0LL, gain(u->right, best));
     best = max(best, u->val + l + r);
     return u->val + max(l, r);
@@ -112,7 +114,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> t(n);
-    for (auto &x : t) cin >> x;
+    for (auto &x : t) {
+        cin >> x;
+    }
     Node *root = buildTree(t);
     long long best = LLONG_MIN;
     gain(root, best);
