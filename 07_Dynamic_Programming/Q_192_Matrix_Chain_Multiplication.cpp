@@ -88,10 +88,16 @@ using namespace std;
 //   1) i == j -> 0
 //   2) Har k: f(i,k) + f(k+1,j) + p[i-1]*p[k]*p[j] ka min
 long long f(int i, int j, const vector<long long> &p, vector<vector<long long>> &memo) {
-    if (i == j) return 0;
-    if (memo[i][j] != -1) return memo[i][j];
+    if (i == j) {
+        return 0;
+    }
+    if (memo[i][j] != -1) {
+        return memo[i][j];
+    }
     long long best = LLONG_MAX;
-    for (int k = i; k < j; k++) best = min(best, f(i, k, p, memo) + f(k + 1, j, p, memo) + p[i - 1] * p[k] * p[j]);
+    for (int k = i; k < j; k++) {
+        best = min(best, f(i, k, p, memo) + f(k + 1, j, p, memo) + p[i - 1] * p[k] * p[j]);
+    }
     return memo[i][j] = best;
 }
 
@@ -107,13 +113,15 @@ long long solveME(int n, const vector<long long> &p) {
 //   2) dp[i][j] = min over k
 long long solveTab(int n, const vector<long long> &p) {
     vector<vector<long long>> dp(n + 1, vector<long long>(n + 1, 0));
-    for (int len = 2; len <= n; len++)
+    for (int len = 2; len <= n; len++) {
         for (int i = 1; i + len - 1 <= n; i++) {
             int j = i + len - 1;
             dp[i][j] = LLONG_MAX;
-            for (int k = i; k < j; k++)
+            for (int k = i; k < j; k++) {
                 dp[i][j] = min(dp[i][j], dp[i][k] + dp[k + 1][j] + p[i - 1] * p[k] * p[j]);
+            }
         }
+    }
     return dp[1][n];
 }
 
@@ -121,7 +129,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> p(n + 1);
-    for (auto &x : p) cin >> x;
+    for (auto &x : p) {
+        cin >> x;
+    }
     cout << solveTab(n, p) << "\n";
     return 0;
 }
