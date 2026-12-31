@@ -90,7 +90,9 @@ void build(int k, int l, int r) {
 //   1) Poori range andar -> mx += x, lz += x
 //   2) Warna dono bachche, mx = max(children) + lz
 void add(int k, int l, int r, int a, int b, long long x) {
-    if (b < l || r < a) return;
+    if (b < l || r < a) {
+        return;
+    }
     if (a <= l && r <= b) {
         mx[k] += x;
         lz[k] += x;
@@ -104,8 +106,12 @@ void add(int k, int l, int r, int a, int b, long long x) {
 
 // ── ask: [a, b] ka max (raaste ke lz jodte hue) ─────────────────────────────
 long long ask(int k, int l, int r, int a, int b) {
-    if (b < l || r < a) return LLONG_MIN / 2;
-    if (a <= l && r <= b) return mx[k];
+    if (b < l || r < a) {
+        return LLONG_MIN / 2;
+    }
+    if (a <= l && r <= b) {
+        return mx[k];
+    }
     int m = (l + r) / 2;
     return max(ask(2 * k, l, m, a, b), ask(2 * k + 1, m + 1, r, a, b)) + lz[k];
 }
@@ -116,14 +122,24 @@ long long ask(int k, int l, int r, int a, int b) {
 long long pathOp(int u, int v, bool isUpdate, long long x) {
     long long best = LLONG_MIN;
     while (head_[u] != head_[v]) {
-        if (dep[head_[u]] < dep[head_[v]]) swap(u, v);
-        if (isUpdate) add(1, 0, n - 1, pos_[head_[u]], pos_[u], x);
-        else best = max(best, ask(1, 0, n - 1, pos_[head_[u]], pos_[u]));
+        if (dep[head_[u]] < dep[head_[v]]) {
+            swap(u, v);
+        }
+        if (isUpdate) {
+            add(1, 0, n - 1, pos_[head_[u]], pos_[u], x);
+        } else {
+            best = max(best, ask(1, 0, n - 1, pos_[head_[u]], pos_[u]));
+        }
         u = par[head_[u]];
     }
-    if (dep[u] > dep[v]) swap(u, v);
-    if (isUpdate) add(1, 0, n - 1, pos_[u], pos_[v], x);
-    else best = max(best, ask(1, 0, n - 1, pos_[u], pos_[v]));
+    if (dep[u] > dep[v]) {
+        swap(u, v);
+    }
+    if (isUpdate) {
+        add(1, 0, n - 1, pos_[u], pos_[v], x);
+    } else {
+        best = max(best, ask(1, 0, n - 1, pos_[u], pos_[v]));
+    }
     return best;
 }
 
@@ -133,7 +149,9 @@ int main() {
     int q;
     cin >> n >> q;
     vector<long long> val(n + 1);
-    for (int i = 1; i <= n; i++) cin >> val[i];
+    for (int i = 1; i <= n; i++) {
+        cin >> val[i];
+    }
     unordered_map<int, list<int>> adj_List;
     for (int i = 1; i < n; i++) {
         int u, v;
@@ -147,30 +165,37 @@ int main() {
     vector<int> order = {1};                           // BFS order, recursion se bachne ke liye
     for (int i = 0; i < (int)order.size(); i++) {
         int u = order[i];
-        for (int v : adj_List[u])
+        for (int v : adj_List[u]) {
             if (v != par[u]) {
                 par[v] = u;
                 dep[v] = dep[u] + 1;
                 order.push_back(v);
             }
+        }
     }
     for (int i = n - 1; i >= 0; i--) {                 // ulta BFS = bachche pehle
         int u = order[i];
         sz[u]++;
         int p = par[u];
         sz[p] += sz[u];
-        if (!heavy[p] || sz[u] > sz[heavy[p]]) heavy[p] = u;
+        if (!heavy[p] || sz[u] > sz[heavy[p]]) {
+            heavy[p] = u;
+        }
     }
     int cur = 0;
-    for (int u : order)
-        if (u == 1 || heavy[par[u]] != u)              // nayi chain ka head
+    for (int u : order) {
+        if (u == 1 || heavy[par[u]] != u) {              // nayi chain ka head
             for (int v = u; v; v = heavy[v]) {
                 head_[v] = u;
                 pos_[v] = cur++;
             }
+        }
+    }
 
     base_.resize(n);
-    for (int i = 1; i <= n; i++) base_[pos_[i]] = val[i];
+    for (int i = 1; i <= n; i++) {
+        base_[pos_[i]] = val[i];
+    }
     mx.assign(4 * n, 0);
     lz.assign(4 * n, 0);
     build(1, 0, n - 1);
@@ -183,8 +208,9 @@ int main() {
             long long x;
             cin >> x;
             pathOp(u, v, true, x);
-        } else
+        } else {
             cout << pathOp(u, v, false, 0) << "\n";
+        }
     }
     return 0;
 }
