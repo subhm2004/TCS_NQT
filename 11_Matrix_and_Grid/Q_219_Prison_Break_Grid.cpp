@@ -76,7 +76,9 @@ int minSteps(const vector<vector<char>> &g, int sr, int sc, int er, int ec) {
         q.pop();
         for (int k = 0; k < 4; k++) {
             int x = r + dr[k], y = c + dc[k];
-            if (x < 0 || y < 0 || x >= n || y >= m || g[x][y] == '#' || dist[x][y] >= 0) continue;
+            if (x < 0 || y < 0 || x >= n || y >= m || g[x][y] == '#' || dist[x][y] >= 0) {
+                continue;
+            }
             dist[x][y] = dist[r][c] + 1;
             q.push({x, y});
         }
@@ -88,8 +90,11 @@ int main() {
     int n, m;
     cin >> n >> m;
     vector<vector<char>> g(n, vector<char>(m));
-    for (auto &r : g)
-        for (char &c : r) cin >> c;
+    for (auto &r : g) {
+        for (char &c : r) {
+            cin >> c;
+        }
+    }
     int sr, sc, er, ec;
     cin >> sr >> sc >> er >> ec;
     cout << minSteps(g, sr, sc, er, ec) << "\n";
