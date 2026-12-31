@@ -58,11 +58,14 @@ using namespace std;
 //   3) k <= size -> f[k-1], warna 1
 long long kthLargestFactor(long long n, long long k) {
     vector<long long> f;
-    for (long long d = 1; d * d <= n; d++)
+    for (long long d = 1; d * d <= n; d++) {
         if (n % d == 0) {
             f.push_back(d);
-            if (d != n / d) f.push_back(n / d);
+            if (d != n / d) {
+                f.push_back(n / d);
+            }
         }
+    }
     sort(f.rbegin(), f.rend());
     return k <= (long long)f.size() ? f[k - 1] : 1;
 }
