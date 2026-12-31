@@ -85,7 +85,9 @@ vector<Node *> before(int x) {
     vector<Node *> p(LV);
     Node *u = head;
     for (int l = LV - 1; l >= 0; l--) {
-        while (u->next[l] && u->next[l]->val < x) u = u->next[l];
+        while (u->next[l] && u->next[l]->val < x) {
+            u = u->next[l];
+        }
         p[l] = u;
     }
     return p;
@@ -100,7 +102,9 @@ int main() {
         int x;
         cin >> op;
         if (op == "PRINT") {
-            for (Node *u = head->next[0]; u; u = u->next[0]) cout << u->val << " ";
+            for (Node *u = head->next[0]; u; u = u->next[0]) {
+                cout << u->val << " ";
+            }
             cout << "\n";
             continue;
         }
@@ -108,19 +112,24 @@ int main() {
         vector<Node *> p = before(x);
         Node *t = p[0]->next[0];
         bool found = t && t->val == x;
-        if (op == "SEARCH")
+        if (op == "SEARCH") {
             cout << (found ? "Found" : "Not Found") << "\n";
-        else if (op == "INSERT") {
+        } else if (op == "INSERT") {
             int h = 1;
-            while (h < LV && rng() % 2) h++;           // coin flip se height
+            while (h < LV && rng() % 2) {
+                h++;           // coin flip se height
+            }
             Node *u = new Node(x, h);
             for (int l = 0; l < h; l++) {
                 u->next[l] = p[l]->next[l];
                 p[l]->next[l] = u;
             }
         } else if (found) {                            // DELETE
-            for (size_t l = 0; l < t->next.size(); l++)
-                if (p[l]->next[l] == t) p[l]->next[l] = t->next[l];
+            for (size_t l = 0; l < t->next.size(); l++) {
+                if (p[l]->next[l] == t) {
+                    p[l]->next[l] = t->next[l];
+                }
+            }
             delete t;
         }
     }
