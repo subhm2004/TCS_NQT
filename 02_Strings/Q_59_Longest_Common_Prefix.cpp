@@ -53,7 +53,9 @@ int main() {
     while (--n) {
         cin >> s;
         size_t k = 0;
-        while (k < p.size() && k < s.size() && p[k] == s[k]) k++;
+        while (k < p.size() && k < s.size() && p[k] == s[k]) {
+            k++;
+        }
         p.resize(k);
     }
     cout << (p.empty() ? "-1" : p) << "\n";
