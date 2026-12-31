@@ -63,7 +63,9 @@ void place(int r, int n, long long &ans, vector<char> &col, vector<char> &d1, ve
         return;
     }
     for (int c = 0; c < n; c++) {
-        if (col[c] || d1[r + c] || d2[r - c + n]) continue;
+        if (col[c] || d1[r + c] || d2[r - c + n]) {
+            continue;
+        }
         col[c] = d1[r + c] = d2[r - c + n] = 1;
         place(r + 1, n, ans, col, d1, d2);
         col[c] = d1[r + c] = d2[r - c + n] = 0;        // backtrack
