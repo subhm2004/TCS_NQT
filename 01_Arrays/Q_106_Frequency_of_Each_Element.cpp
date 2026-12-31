@@ -51,7 +51,11 @@ int main() {
     vector<int> order;
     while (n--) {
         cin >> x;
-        if (f[x]++ == 0) order.push_back(x);
+        if (f[x]++ == 0) {
+            order.push_back(x);
+        }
     }
-    for (int v : order) cout << v << ":" << f[v] << " ";
+    for (int v : order) {
+        cout << v << ":" << f[v] << " ";
+    }
 }
