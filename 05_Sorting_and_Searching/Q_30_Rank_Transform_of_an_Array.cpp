@@ -63,7 +63,9 @@ vector<int> rankTransform(const vector<int> &a) {
     sort(v.begin(), v.end());
     v.erase(unique(v.begin(), v.end()), v.end());
     vector<int> res;
-    for (int x : a) res.push_back(lower_bound(v.begin(), v.end(), x) - v.begin() + 1);
+    for (int x : a) {
+        res.push_back(lower_bound(v.begin(), v.end(), x) - v.begin() + 1);
+    }
     return res;
 }
 
@@ -71,7 +73,11 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
-    for (int x : rankTransform(a)) cout << x << " ";
+    for (int &x : a) {
+        cin >> x;
+    }
+    for (int x : rankTransform(a)) {
+        cout << x << " ";
+    }
     return 0;
 }
