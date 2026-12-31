@@ -49,12 +49,19 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     for (int i = 0; i < n - 1; i++) {
         int mn = i;
-        for (int j = i + 1; j < n; j++)
-            if (a[j] < a[mn]) mn = j;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[mn]) {
+                mn = j;
+            }
+        }
         swap(a[i], a[mn]);
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
