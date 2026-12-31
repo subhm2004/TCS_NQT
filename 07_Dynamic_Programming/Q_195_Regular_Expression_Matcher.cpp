@@ -89,12 +89,17 @@ using namespace std;
 //   3) Agla '*' -> f(i, j+2) || (first && f(i+1, j))
 //   4) Warna first && f(i+1, j+1)
 int f(int i, int j, const string &s, const string &p, vector<vector<int>> &memo) {
-    if (j == (int)p.size()) return i == (int)s.size();
+    if (j == (int)p.size()) {
+        return i == (int)s.size();
+    }
     int &r = memo[i][j];
-    if (r != -1) return r;
+    if (r != -1) {
+        return r;
+    }
     bool first = i < (int)s.size() && (p[j] == '.' || p[j] == s[i]);   // current letter match?
-    if (j + 1 < (int)p.size() && p[j + 1] == '*')
+    if (j + 1 < (int)p.size() && p[j + 1] == '*') {
         return r = f(i, j + 2, s, p, memo) || (first && f(i + 1, j, s, p, memo));   // zero baar, ya ek baar aur
+    }
     return r = first && f(i + 1, j + 1, s, p, memo);
 }
 
@@ -112,15 +117,21 @@ bool solveTab(const string &s, const string &p) {
     int n = s.size(), m = p.size();
     vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0));
     dp[0][0] = 1;
-    for (int i = 0; i <= n; i++)
+    for (int i = 0; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
             if (p[j - 1] == '*') {
-                if (j < 2) continue;                   // '*' se pattern shuru nahi hota
+                if (j < 2) {
+                    continue;                   // '*' se pattern shuru nahi hota
+                }
                 dp[i][j] = dp[i][j - 2];               // zero baar
-                if (i > 0 && (p[j - 2] == '.' || p[j - 2] == s[i - 1]) && dp[i - 1][j]) dp[i][j] = 1;
-            } else if (i > 0 && (p[j - 1] == '.' || p[j - 1] == s[i - 1]))
+                if (i > 0 && (p[j - 2] == '.' || p[j - 2] == s[i - 1]) && dp[i - 1][j]) {
+                    dp[i][j] = 1;
+                }
+            } else if (i > 0 && (p[j - 1] == '.' || p[j - 1] == s[i - 1])) {
                 dp[i][j] = dp[i - 1][j - 1];
+            }
         }
+    }
     return dp[n][m];
 }
 
