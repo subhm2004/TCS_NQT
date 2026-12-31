@@ -68,7 +68,9 @@ using namespace std;
 //   3) D push, go, pop; R push, go, pop
 void go(int r, int c, const vector<vector<int>> &g, string &path, bool &found) {
     int n = g.size();
-    if (r >= n || c >= n || !g[r][c]) return;
+    if (r >= n || c >= n || !g[r][c]) {
+        return;
+    }
     if (r == n - 1 && c == n - 1) {
         cout << path << "\n";
         found = true;
@@ -86,11 +88,16 @@ int main() {
     int n;
     cin >> n;
     vector<vector<int>> g(n, vector<int>(n));
-    for (auto &r : g)
-        for (int &x : r) cin >> x;
+    for (auto &r : g) {
+        for (int &x : r) {
+            cin >> x;
+        }
+    }
     string path;
     bool found = false;
     go(0, 0, g, path, found);
-    if (!found) cout << "No Path\n";
+    if (!found) {
+        cout << "No Path\n";
+    }
     return 0;
 }
