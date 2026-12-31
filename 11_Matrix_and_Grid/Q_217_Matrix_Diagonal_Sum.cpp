@@ -58,11 +58,14 @@ int main() {
     int n;
     cin >> n;
     long long x, sum = 0;
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             cin >> x;
-            if (i == j || i + j == n - 1) sum += x;    // koi bhi diagonal
+            if (i == j || i + j == n - 1) {
+                sum += x;    // koi bhi diagonal
+            }
         }
+    }
     cout << sum << "\n";
     return 0;
 }
