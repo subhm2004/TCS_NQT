@@ -52,5 +52,7 @@ int main() {
     int age, bpm;
     cin >> age >> bpm;
     cout << (bpm < 60 ? "Bradycardia" : bpm <= 100 ? "Normal" : "Tachycardia") << "\n";
-    if (age > 60 && (bpm < 60 || bpm > 100)) cout << "High Risk\n";
+    if (age > 60 && (bpm < 60 || bpm > 100)) {
+        cout << "High Risk\n";
+    }
 }
