@@ -71,7 +71,9 @@ using namespace std;
 void update(vector<int> &t, int n, int p, int val) {
     p += n;
     t[p] = val;
-    for (p /= 2; p; p /= 2) t[p] = max(t[2 * p], t[2 * p + 1]);
+    for (p /= 2; p; p /= 2) {
+        t[p] = max(t[2 * p], t[2 * p + 1]);
+    }
 }
 
 // ── query: [l, r) ka max ────────────────────────────────────────────────────
@@ -81,8 +83,12 @@ void update(vector<int> &t, int n, int p, int val) {
 int query(const vector<int> &t, int n, int l, int r) {
     int res = INT_MIN;
     for (l += n, r += n; l < r; l /= 2, r /= 2) {
-        if (l & 1) res = max(res, t[l++]);
-        if (r & 1) res = max(res, t[--r]);
+        if (l & 1) {
+            res = max(res, t[l++]);
+        }
+        if (r & 1) {
+            res = max(res, t[--r]);
+        }
     }
     return res;
 }
@@ -93,14 +99,21 @@ int main() {
     int n, q;
     cin >> n >> q;
     vector<int> t(2 * n);
-    for (int i = 0; i < n; i++) cin >> t[n + i];                       // leaves
-    for (int i = n - 1; i > 0; i--) t[i] = max(t[2 * i], t[2 * i + 1]); // parents
+    for (int i = 0; i < n; i++) {
+        cin >> t[n + i];                       // leaves
+    }
+    for (int i = n - 1; i > 0; i--) {
+        t[i] = max(t[2 * i], t[2 * i + 1]); // parents
+    }
     while (q--) {
         string op;
         int a, b;
         cin >> op >> a >> b;
-        if (op == "UPDATE") update(t, n, a - 1, b);
-        else cout << query(t, n, a - 1, b) << "\n";   // 1-indexed [a, b] = 0-indexed [a-1, b)
+        if (op == "UPDATE") {
+            update(t, n, a - 1, b);
+        } else {
+            cout << query(t, n, a - 1, b) << "\n";   // 1-indexed [a, b] = 0-indexed [a-1, b)
+        }
     }
     return 0;
 }
