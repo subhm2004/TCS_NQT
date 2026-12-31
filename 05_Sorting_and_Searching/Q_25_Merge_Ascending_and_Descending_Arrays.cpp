@@ -57,16 +57,21 @@ int main() {
     int n, m;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> m;
     vector<int> b(m);
-    for (int &x : b) cin >> x;
+    for (int &x : b) {
+        cin >> x;
+    }
 
     int i = 0, j = m - 1;  // b ko peeche se padho
     while (i < n || j >= 0) {
-        if (j < 0 || (i < n && a[i] <= b[j]))
+        if (j < 0 || (i < n && a[i] <= b[j])) {
             cout << a[i++] << " ";
-        else
+        } else {
             cout << b[j--] << " ";
+        }
     }
 }
