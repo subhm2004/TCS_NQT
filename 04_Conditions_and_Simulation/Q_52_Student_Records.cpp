@@ -73,14 +73,18 @@ int main() {
         int age;
         char grade;
         cin >> name >> age >> grade >> gender;
-        if (age > 20) names.push_back(name);
+        if (age > 20) {
+            names.push_back(name);
+        }
         if (gender == "Female") {
             sum += grade;                              // ASCII value
             f++;
         }
     }
     cout << "[";
-    for (size_t i = 0; i < names.size(); i++) cout << (i ? ", " : "") << "'" << names[i] << "'";
+    for (size_t i = 0; i < names.size(); i++) {
+        cout << (i ? ", " : "") << "'" << names[i] << "'";
+    }
     cout << "]\n" << (f ? sum / f : 0) << "\n";
     return 0;
 }
