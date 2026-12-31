@@ -83,11 +83,16 @@ long long primMST(int n, unordered_map<int, list<pair<int, int>>> &adj_List) {
     while (!pq.empty()) {
         auto [w, u] = pq.top();
         pq.pop();
-        if (inMST[u]) continue;                        // pehle se juda
+        if (inMST[u]) {
+            continue;                        // pehle se juda
+        }
         inMST[u] = true;
         cost += w;
-        for (auto [v, wt] : adj_List[u])
-            if (!inMST[v]) pq.push({wt, v});
+        for (auto [v, wt] : adj_List[u]) {
+            if (!inMST[v]) {
+                pq.push({wt, v});
+            }
+        }
     }
     return cost;
 }
