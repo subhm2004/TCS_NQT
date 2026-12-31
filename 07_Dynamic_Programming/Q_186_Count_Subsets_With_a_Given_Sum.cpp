@@ -89,10 +89,16 @@ using namespace std;
 //   1) i == n -> s == 0 ? 1 : 0
 //   2) chhodo + (fit ho to) lo
 long long f(int i, int s, const vector<int> &a, vector<vector<long long>> &memo) {
-    if (i == (int)a.size()) return s == 0;
-    if (memo[i][s] != -1) return memo[i][s];
+    if (i == (int)a.size()) {
+        return s == 0;
+    }
+    if (memo[i][s] != -1) {
+        return memo[i][s];
+    }
     long long ways = f(i + 1, s, a, memo);                       // chhodo
-    if (a[i] <= s) ways += f(i + 1, s - a[i], a, memo);          // lo
+    if (a[i] <= s) {
+        ways += f(i + 1, s - a[i], a, memo);          // lo
+    }
     return memo[i][s] = ways;
 }
 
@@ -108,8 +114,11 @@ long long solveME(const vector<int> &a, int S) {
 long long solveTab(const vector<int> &a, int S) {
     vector<long long> dp(S + 1, 0);
     dp[0] = 1;
-    for (int x : a)
-        for (int s = S; s >= x; s--) dp[s] += dp[s - x];
+    for (int x : a) {
+        for (int s = S; s >= x; s--) {
+            dp[s] += dp[s - x];
+        }
+    }
     return dp[S];
 }
 
@@ -117,7 +126,9 @@ int main() {
     int n, S;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> S;
     cout << solveTab(a, S) << "\n";
     return 0;
