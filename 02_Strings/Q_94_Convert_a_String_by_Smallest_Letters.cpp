@@ -66,11 +66,18 @@ using namespace std;
 int minMoves(const string &a, const string &b) {
     set<char> have(a.begin(), a.end()), need;
     for (size_t i = 0; i < a.size(); i++) {
-        if (a[i] < b[i]) return -1;                    // bada nahi kar sakte
-        if (a[i] != b[i]) need.insert(b[i]);
+        if (a[i] < b[i]) {
+            return -1;                    // bada nahi kar sakte
+        }
+        if (a[i] != b[i]) {
+            need.insert(b[i]);
+        }
     }
-    for (char c : need)
-        if (!have.count(c)) return -1;
+    for (char c : need) {
+        if (!have.count(c)) {
+            return -1;
+        }
+    }
     return need.size();
 }
 
