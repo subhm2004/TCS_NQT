@@ -47,8 +47,12 @@ int main() {
     long long n;
     cin >> n;
     string s;
-    if (n == 0) s = "0";
-    for (; n; n /= 16) s += "0123456789ABCDEF"[n % 16];
+    if (n == 0) {
+        s = "0";
+    }
+    for (; n; n /= 16) {
+        s += "0123456789ABCDEF"[n % 16];
+    }
     reverse(s.begin(), s.end());
     cout << s << "\n";
 }
