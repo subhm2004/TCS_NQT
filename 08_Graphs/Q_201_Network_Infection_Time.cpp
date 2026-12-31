@@ -73,11 +73,12 @@ int spread(int src, unordered_map<int, list<int>> &adj_List, vector<int> &dist) 
         int u = q.front();
         q.pop();
         last = dist[u];                                // BFS me dist badhta hi hai
-        for (int v : adj_List[u])
+        for (int v : adj_List[u]) {
             if (dist[v] < 0) {
                 dist[v] = dist[u] + 1;
                 q.push(v);
             }
+        }
     }
     return last;
 }
@@ -95,13 +96,18 @@ int main() {
     vector<int> dist(n + 1, -1);
     cout << "Infection Time: " << spread(1, adj_List, dist) << " seconds\n";
     bool all = true;
-    for (int i = 1; i <= n; i++)
+    for (int i = 1; i <= n; i++) {
         if (dist[i] < 0) {
-            if (all) cout << "Unreachable:";
+            if (all) {
+                cout << "Unreachable:";
+            }
             all = false;
             cout << " " << i;
         }
-    if (all) cout << "All Infected";
+    }
+    if (all) {
+        cout << "All Infected";
+    }
     cout << "\n";
     return 0;
 }
