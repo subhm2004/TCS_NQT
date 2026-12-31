@@ -92,11 +92,16 @@ using namespace std;
 //   2) '*' -> f(i, j+1) || f(i+1, j)
 //   3) Warna char match (ya '?') && f(i+1, j+1)
 int f(int i, int j, const string &t, const string &p, vector<vector<int>> &memo) {
-    if (j == (int)p.size()) return i == (int)t.size();
+    if (j == (int)p.size()) {
+        return i == (int)t.size();
+    }
     int &r = memo[i][j];
-    if (r != -1) return r;
-    if (p[j] == '*')
+    if (r != -1) {
+        return r;
+    }
+    if (p[j] == '*') {
         return r = f(i, j + 1, t, p, memo) || (i < (int)t.size() && f(i + 1, j, t, p, memo));   // khali, ya ek letter khao
+    }
     return r = i < (int)t.size() && (p[j] == '?' || p[j] == t[i]) && f(i + 1, j + 1, t, p, memo);
 }
 
@@ -115,12 +120,18 @@ bool solveTab(const string &t, const string &p) {
     int n = t.size(), m = p.size();
     vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0));
     dp[0][0] = 1;
-    for (int j = 1; j <= m; j++) dp[0][j] = dp[0][j - 1] && p[j - 1] == '*';   // khali text
-    for (int i = 1; i <= n; i++)
+    for (int j = 1; j <= m; j++) {
+        dp[0][j] = dp[0][j - 1] && p[j - 1] == '*';   // khali text
+    }
+    for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
-            if (p[j - 1] == '*') dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
-            else dp[i][j] = dp[i - 1][j - 1] && (p[j - 1] == '?' || p[j - 1] == t[i - 1]);
+            if (p[j - 1] == '*') {
+                dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
+            } else {
+                dp[i][j] = dp[i - 1][j - 1] && (p[j - 1] == '?' || p[j - 1] == t[i - 1]);
+            }
         }
+    }
     return dp[n][m];
 }
 
