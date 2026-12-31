@@ -65,7 +65,9 @@ int distinctORs(const vector<int> &a) {
     set<int> all, cur;
     for (int x : a) {
         set<int> nxt = {x};                            // sirf [x] wala subarray
-        for (int y : cur) nxt.insert(y | x);
+        for (int y : cur) {
+            nxt.insert(y | x);
+        }
         cur = nxt;
         all.insert(cur.begin(), cur.end());
     }
@@ -76,7 +78,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << distinctORs(a) << "\n";
     return 0;
 }
