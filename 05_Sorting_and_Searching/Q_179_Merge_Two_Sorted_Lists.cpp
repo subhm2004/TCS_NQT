@@ -61,8 +61,11 @@ vector<int> mergeSorted(const vector<int> &a, const vector<int> &b) {
     vector<int> res;
     size_t i = 0, j = 0;
     while (i < a.size() || j < b.size()) {
-        if (j == b.size() || (i < a.size() && a[i] <= b[j])) res.push_back(a[i++]);
-        else res.push_back(b[j++]);
+        if (j == b.size() || (i < a.size() && a[i] <= b[j])) {
+            res.push_back(a[i++]);
+        } else {
+            res.push_back(b[j++]);
+        }
     }
     return res;
 }
@@ -71,10 +74,16 @@ int main() {
     int n, m;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> m;
     vector<int> b(m);
-    for (int &x : b) cin >> x;
-    for (int x : mergeSorted(a, b)) cout << x << " ";
+    for (int &x : b) {
+        cin >> x;
+    }
+    for (int x : mergeSorted(a, b)) {
+        cout << x << " ";
+    }
     return 0;
 }
