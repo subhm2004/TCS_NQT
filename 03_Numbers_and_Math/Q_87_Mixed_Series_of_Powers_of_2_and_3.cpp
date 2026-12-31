@@ -47,6 +47,8 @@ int main() {
     int n;
     cin >> n;
     long long v = 1, b = n % 2 ? 2 : 3;
-    for (int e = n % 2 ? n / 2 : n / 2 - 1; e > 0; e--) v *= b;
+    for (int e = n % 2 ? n / 2 : n / 2 - 1; e > 0; e--) {
+        v *= b;
+    }
     cout << v << "\n";
 }
