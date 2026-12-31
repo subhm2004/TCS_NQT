@@ -56,15 +56,20 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int low = 0, mid = 0, high = n - 1;
     while (mid <= high) {
-        if (a[mid] == 0)
+        if (a[mid] == 0) {
             swap(a[low++], a[mid++]);
-        else if (a[mid] == 2)
+        } else if (a[mid] == 2) {
             swap(a[mid], a[high--]);
-        else
+        } else {
             mid++;
+        }
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
