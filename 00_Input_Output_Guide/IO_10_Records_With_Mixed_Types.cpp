@@ -56,7 +56,9 @@ int main() {
     for (int i = 0; i < n; i++) {
         string line, name, ageStr, marksStr;
         getline(cin, line);
-        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
 
         stringstream ss(line);
         getline(ss, name, ',');
@@ -69,7 +71,9 @@ int main() {
     double total = 0;
     for (int i = 0; i < n; i++) {
         total += v[i].marks;
-        if (v[i].marks > v[best].marks) best = i;
+        if (v[i].marks > v[best].marks) {
+            best = i;
+        }
     }
 
     cout << "Topper: " << v[best].name << " (" << v[best].marks << ")\n";
