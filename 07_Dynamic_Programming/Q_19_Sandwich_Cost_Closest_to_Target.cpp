@@ -91,7 +91,9 @@ using namespace std;
 //   2) Barabar doori -> chhota cost
 void consider(int c, int target, int &ans) {
     int d = abs(c - target), b = abs(ans - target);
-    if (d < b || (d == b && c < ans)) ans = c;
+    if (d < b || (d == b && c < ans)) {
+        ans = c;
+    }
 }
 
 // ── go: topping i se aage, abhi ka cost ─────────────────────────────────────
@@ -99,19 +101,25 @@ void consider(int c, int target, int &ans) {
 //   2) Toppings khatam -> consider
 //   3) k = 0, 1, 2 baar topping i
 void go(int i, int cost, const vector<int> &topping, int target, int &ans, set<pair<int, int>> &seen) {
-    if (!seen.insert({i, cost}).second) return;        // ye state ho chuki
+    if (!seen.insert({i, cost}).second) {
+        return;        // ye state ho chuki
+    }
     if (i == (int)topping.size()) {
         consider(cost, target, ans);
         return;
     }
-    for (int k = 0; k <= 2; k++) go(i + 1, cost + k * topping[i], topping, target, ans, seen);
+    for (int k = 0; k <= 2; k++) {
+        go(i + 1, cost + k * topping[i], topping, target, ans, seen);
+    }
 }
 
 // ---------- Tareeka 1: Recursion + Memo (top-down) ----------
 int solveME(const vector<int> &bread, const vector<int> &topping, int target) {
     int ans = bread[0];
     set<pair<int, int>> seen;
-    for (int b : bread) go(0, b, topping, target, ans, seen);
+    for (int b : bread) {
+        go(0, b, topping, target, ans, seen);
+    }
     return ans;
 }
 
@@ -123,13 +131,19 @@ int solveTab(const vector<int> &bread, const vector<int> &topping, int target) {
     set<int> extra = {0};
     for (int t : topping) {
         set<int> nw;
-        for (int c : extra)
-            for (int k = 0; k <= 2; k++) nw.insert(c + k * t);
+        for (int c : extra) {
+            for (int k = 0; k <= 2; k++) {
+                nw.insert(c + k * t);
+            }
+        }
         extra = nw;
     }
     int ans = bread[0];
-    for (int b : bread)
-        for (int c : extra) consider(b + c, target, ans);
+    for (int b : bread) {
+        for (int c : extra) {
+            consider(b + c, target, ans);
+        }
+    }
     return ans;
 }
 
@@ -139,7 +153,9 @@ vector<int> readLine() {
     getline(cin, s);
     stringstream ss(s);
     vector<int> v;
-    for (int x; ss >> x;) v.push_back(x);
+    for (int x; ss >> x;) {
+        v.push_back(x);
+    }
     return v;
 }
 
