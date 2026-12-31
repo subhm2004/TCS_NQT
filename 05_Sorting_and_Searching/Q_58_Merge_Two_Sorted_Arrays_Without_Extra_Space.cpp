@@ -68,20 +68,31 @@ int main() {
     int n, m;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> m;
     vector<int> b(m);
-    for (int &x : b) cin >> x;
+    for (int &x : b) {
+        cin >> x;
+    }
 
     auto at = [&](int i) -> int & { return i < n ? a[i] : b[i - n]; };   // virtual index -> element
     for (int gap = n + m; gap > 1;) {
         gap = (gap + 1) / 2;                           // ceil(gap / 2)
-        for (int i = 0; i + gap < n + m; i++)
-            if (at(i) > at(i + gap)) swap(at(i), at(i + gap));
+        for (int i = 0; i + gap < n + m; i++) {
+            if (at(i) > at(i + gap)) {
+                swap(at(i), at(i + gap));
+            }
+        }
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
     cout << "\n";
-    for (int x : b) cout << x << " ";
+    for (int x : b) {
+        cout << x << " ";
+    }
     cout << "\n";
     return 0;
 }
