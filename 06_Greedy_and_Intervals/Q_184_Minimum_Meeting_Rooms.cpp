@@ -68,7 +68,9 @@ int minRooms(vector<int> s, vector<int> e) {
     sort(e.begin(), e.end());
     int j = 0, best = 0;
     for (int i = 0; i < (int)s.size(); i++) {
-        while (e[j] <= s[i]) j++;                      // end time par room free
+        while (e[j] <= s[i]) {
+            j++;                      // end time par room free
+        }
         best = max(best, i - j + 1);
     }
     return best;
@@ -78,7 +80,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> s(n), e(n);
-    for (int i = 0; i < n; i++) cin >> s[i] >> e[i];
+    for (int i = 0; i < n; i++) {
+        cin >> s[i] >> e[i];
+    }
     cout << minRooms(s, e) << "\n";
     return 0;
 }
