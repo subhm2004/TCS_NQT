@@ -97,11 +97,18 @@ const int INF = 1e9;
 //   2) Har unvisited j: d[i][j] + f(mask | j, j) ka min
 int f(int mask, int i, const vector<vector<int>> &d, vector<vector<int>> &memo) {
     int n = d.size();
-    if (mask == (1 << n) - 1) return d[i][0];
-    if (memo[mask][i] != -1) return memo[mask][i];
+    if (mask == (1 << n) - 1) {
+        return d[i][0];
+    }
+    if (memo[mask][i] != -1) {
+        return memo[mask][i];
+    }
     int best = INF;
-    for (int j = 0; j < n; j++)
-        if (!(mask >> j & 1)) best = min(best, d[i][j] + f(mask | 1 << j, j, d, memo));
+    for (int j = 0; j < n; j++) {
+        if (!(mask >> j & 1)) {
+            best = min(best, d[i][j] + f(mask | 1 << j, j, d, memo));
+        }
+    }
     return memo[mask][i] = best;
 }
 
@@ -120,18 +127,26 @@ int solveTab(const vector<vector<int>> &d) {
     int n = d.size();
     vector<vector<int>> dp(1 << n, vector<int>(n, INF));
     dp[1][0] = 0;
-    for (int mask = 1; mask < (1 << n); mask++)
+    for (int mask = 1; mask < (1 << n); mask++) {
         for (int i = 0; i < n; i++) {
-            if (dp[mask][i] >= INF) continue;          // yahan pahunche hi nahi
+            if (dp[mask][i] >= INF) {
+                continue;          // yahan pahunche hi nahi
+            }
             for (int j = 0; j < n; j++) {
-                if (mask >> j & 1) continue;           // j ho chuki
+                if (mask >> j & 1) {
+                    continue;           // j ho chuki
+                }
                 int nm = mask | 1 << j;
                 dp[nm][j] = min(dp[nm][j], dp[mask][i] + d[i][j]);
             }
         }
+    }
     int best = INF;
-    for (int i = 0; i < n; i++)
-        if (dp[(1 << n) - 1][i] < INF) best = min(best, dp[(1 << n) - 1][i] + d[i][0]);
+    for (int i = 0; i < n; i++) {
+        if (dp[(1 << n) - 1][i] < INF) {
+            best = min(best, dp[(1 << n) - 1][i] + d[i][0]);
+        }
+    }
     return best;
 }
 
@@ -139,8 +154,11 @@ int main() {
     int n;
     cin >> n;
     vector<vector<int>> d(n, vector<int>(n));
-    for (auto &r : d)
-        for (int &x : r) cin >> x;
+    for (auto &r : d) {
+        for (int &x : r) {
+            cin >> x;
+        }
+    }
     cout << solveTab(d) << "\n";
     return 0;
 }
