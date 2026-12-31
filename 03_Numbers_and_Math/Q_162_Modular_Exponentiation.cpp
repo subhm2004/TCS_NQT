@@ -67,7 +67,9 @@ long long modPow(long long a, long long b, long long m) {
     long long r = 1 % m;
     a %= m;
     for (; b; b >>= 1) {
-        if (b & 1) r = r * a % m;
+        if (b & 1) {
+            r = r * a % m;
+        }
         a = a * a % m;
     }
     return r;
