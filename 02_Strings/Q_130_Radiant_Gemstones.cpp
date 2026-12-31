@@ -57,11 +57,17 @@ using namespace std;
 //   3) cnt[c] == n wale gino
 int countGems(const vector<string> &words) {
     map<char, int> cnt;
-    for (auto &s : words)
-        for (char c : set<char>(s.begin(), s.end())) cnt[c]++;
+    for (auto &s : words) {
+        for (char c : set<char>(s.begin(), s.end())) {
+            cnt[c]++;
+        }
+    }
     int ans = 0;
-    for (auto &[c, k] : cnt)
-        if (k == (int)words.size()) ans++;
+    for (auto &[c, k] : cnt) {
+        if (k == (int)words.size()) {
+            ans++;
+        }
+    }
     return ans;
 }
 
@@ -69,7 +75,9 @@ int main() {
     int n;
     cin >> n;
     vector<string> words(n);
-    for (auto &s : words) cin >> s;
+    for (auto &s : words) {
+        cin >> s;
+    }
     cout << countGems(words) << "\n";
     return 0;
 }
