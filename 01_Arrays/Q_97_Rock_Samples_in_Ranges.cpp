@@ -77,7 +77,9 @@ int main() {
         cin >> x;
         pre[min(x, M)]++;                              // pehle count
     }
-    for (int i = 1; i <= M; i++) pre[i] += pre[i - 1]; // phir prefix sum
+    for (int i = 1; i <= M; i++) {
+        pre[i] += pre[i - 1]; // phir prefix sum
+    }
     while (r--) {
         int lo, hi;
         cin >> lo >> hi;
