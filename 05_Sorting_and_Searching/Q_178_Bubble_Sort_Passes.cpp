@@ -58,12 +58,15 @@ int countPasses(vector<int> a) {
     int n = a.size(), passes = 0;
     while (true) {
         bool swapped = false;
-        for (int j = 0; j + 1 < n; j++)
+        for (int j = 0; j + 1 < n; j++) {
             if (a[j] > a[j + 1]) {
                 swap(a[j], a[j + 1]);
                 swapped = true;
             }
-        if (!swapped) break;
+        }
+        if (!swapped) {
+            break;
+        }
         passes++;
     }
     return passes;
@@ -73,7 +76,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << countPasses(a) << "\n";
     return 0;
 }
