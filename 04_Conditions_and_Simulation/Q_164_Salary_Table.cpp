@@ -52,5 +52,7 @@ int main() {
     int n;
     long long b;
     cin >> n >> b;
-    for (int i = 1; i <= n; i++) cout << "Employee " << i << ": " << i * b << "\n";
+    for (int i = 1; i <= n; i++) {
+        cout << "Employee " << i << ": " << i * b << "\n";
+    }
 }
