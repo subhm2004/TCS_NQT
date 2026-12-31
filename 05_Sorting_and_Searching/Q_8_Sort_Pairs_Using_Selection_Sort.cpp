@@ -73,13 +73,20 @@ int main() {
     int n;
     cin >> n;
     vector<pair<int, int>> p(n);
-    for (auto &[a, b] : p) cin >> a >> b;
+    for (auto &[a, b] : p) {
+        cin >> a >> b;
+    }
 
     for (int i = 0; i < n - 1; i++) {
         int mn = i;
-        for (int j = i + 1; j < n; j++)
-            if (p[j] < p[mn]) mn = j;  // pair pehle first, phir second compare karta hai
+        for (int j = i + 1; j < n; j++) {
+            if (p[j] < p[mn]) {
+                mn = j;  // pair pehle first, phir second compare karta hai
+            }
+        }
         swap(p[i], p[mn]);
     }
-    for (auto &[a, b] : p) cout << a << " " << b << "\n";
+    for (auto &[a, b] : p) {
+        cout << a << " " << b << "\n";
+    }
 }
