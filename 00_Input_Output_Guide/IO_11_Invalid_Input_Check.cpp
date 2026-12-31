@@ -50,9 +50,14 @@
 using namespace std;
 
 bool isPositiveInteger(const string &s, long long &value) {
-    if (s.empty() || s.size() > 18) return false;
-    for (char c : s)
-        if (!isdigit(static_cast<unsigned char>(c))) return false;
+    if (s.empty() || s.size() > 18) {
+        return false;
+    }
+    for (char c : s) {
+        if (!isdigit(static_cast<unsigned char>(c))) {
+            return false;
+        }
+    }
     value = stoll(s);
     return value > 0;
 }
@@ -61,10 +66,11 @@ int main() {
     string token;
     while (cin >> token) {
         long long value;
-        if (isPositiveInteger(token, value))
+        if (isPositiveInteger(token, value)) {
             cout << "Valid " << value << "\n";
-        else
+        } else {
             cout << "Invalid Input\n";
+        }
     }
     return 0;
 }
