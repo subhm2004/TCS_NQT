@@ -51,15 +51,22 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     for (int i = 0; i < n - 1; i++) {
         bool swapped = false;
-        for (int j = 0; j + 1 < n - i; j++)
+        for (int j = 0; j + 1 < n - i; j++) {
             if (a[j] > a[j + 1]) {
                 swap(a[j], a[j + 1]);
                 swapped = true;
             }
-        if (!swapped) break;
+        }
+        if (!swapped) {
+            break;
+        }
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
