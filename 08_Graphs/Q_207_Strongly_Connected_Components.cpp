@@ -84,8 +84,9 @@ void dfs(int u, unordered_map<int, list<int>> &adj_List) {
         if (!num[v]) {
             dfs(v, adj_List);
             low[u] = min(low[u], low[v]);
-        } else if (onStack[v])
+        } else if (onStack[v]) {
             low[u] = min(low[u], num[v]);              // back edge, isi SCC me
+        }
     }
     if (low[u] == num[u]) {
         vector<int> c;
@@ -113,11 +114,16 @@ int main() {
         cin >> u >> v;
         adj_List[u].push_back(v);
     }
-    for (int i = 1; i <= n; i++)
-        if (!num[i]) dfs(i, adj_List);
+    for (int i = 1; i <= n; i++) {
+        if (!num[i]) {
+            dfs(i, adj_List);
+        }
+    }
     sort(comps.begin(), comps.end());
     for (auto &c : comps) {
-        for (int x : c) cout << x << " ";
+        for (int x : c) {
+            cout << x << " ";
+        }
         cout << "\n";
     }
     return 0;
