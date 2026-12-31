@@ -49,14 +49,15 @@ int main() {
     cin >> s;
     int x = 0, y = 0;
     for (char c : s) {
-        if (c == 'N')
+        if (c == 'N') {
             y++;
-        else if (c == 'S')
+        } else if (c == 'S') {
             y--;
-        else if (c == 'E')
+        } else if (c == 'E') {
             x++;
-        else if (c == 'W')
+        } else if (c == 'W') {
             x--;
+        }
     }
     cout << "Position: (" << x << ", " << y << ")\n"
          << (x == 0 && y == 0 ? "At Origin" : "Not At Origin") << "\n";
