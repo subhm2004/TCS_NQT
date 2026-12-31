@@ -68,7 +68,9 @@ using namespace std;
 pair<int, int> findRange(const vector<long long> &a, long long k) {
     int n = a.size();
     vector<long long> p(n + 1, 0);
-    for (int i = 1; i <= n; i++) p[i] = p[i - 1] + a[i - 1];
+    for (int i = 1; i <= n; i++) {
+        p[i] = p[i - 1] + a[i - 1];
+    }
 
     unordered_map<long long, int> at;                  // prefix value -> sabse chhota R
     int bl = -1, br = -1;
@@ -88,10 +90,15 @@ int main() {
     long long k;
     cin >> n >> k;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
 
     pair<int, int> ans = findRange(a, k);
-    if (ans.first < 0) cout << -1 << "\n";
-    else cout << ans.first << " " << ans.second << "\n";
+    if (ans.first < 0) {
+        cout << -1 << "\n";
+    } else {
+        cout << ans.first << " " << ans.second << "\n";
+    }
     return 0;
 }
