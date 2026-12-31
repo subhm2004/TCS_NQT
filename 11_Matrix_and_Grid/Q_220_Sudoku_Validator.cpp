@@ -70,7 +70,7 @@ using namespace std;
 int main() {
     bool row[9][10] = {}, col[9][10] = {}, box[9][10] = {};
     bool ok = true;
-    for (int r = 0; r < 9; r++)
+    for (int r = 0; r < 9; r++) {
         for (int c = 0; c < 9; c++) {
             int x;
             cin >> x;
@@ -79,9 +79,12 @@ int main() {
                 ok = false;
                 continue;
             }
-            if (row[r][x] || col[c][x] || box[b][x]) ok = false;   // dobara aaya
+            if (row[r][x] || col[c][x] || box[b][x]) {
+                ok = false;   // dobara aaya
+            }
             row[r][x] = col[c][x] = box[b][x] = true;
         }
+    }
     cout << (ok ? "Valid Sudoku" : "Invalid Sudoku") << "\n";
     return 0;
 }
