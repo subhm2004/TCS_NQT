@@ -60,12 +60,17 @@ using namespace std;
 //   3) (1 << d) - 1
 long long countSquareFree(long long n) {
     int d = 0;
-    for (long long p = 2; p * p <= n; p++)
+    for (long long p = 2; p * p <= n; p++) {
         if (n % p == 0) {
             d++;
-            while (n % p == 0) n /= p;
+            while (n % p == 0) {
+                n /= p;
+            }
         }
-    if (n > 1) d++;
+    }
+    if (n > 1) {
+        d++;
+    }
     return (1LL << d) - 1;
 }
 
