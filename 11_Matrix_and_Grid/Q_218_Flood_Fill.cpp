@@ -71,7 +71,9 @@ using namespace std;
 //   3) Neeche, upar, right, left
 void fill(int r, int c, int oldC, int newC, vector<vector<int>> &g) {
     int n = g.size(), m = g[0].size();
-    if (r < 0 || c < 0 || r >= n || c >= m || g[r][c] != oldC) return;
+    if (r < 0 || c < 0 || r >= n || c >= m || g[r][c] != oldC) {
+        return;
+    }
     g[r][c] = newC;
     fill(r + 1, c, oldC, newC, g);
     fill(r - 1, c, oldC, newC, g);
@@ -83,14 +85,21 @@ int main() {
     int n, m;
     cin >> n >> m;
     vector<vector<int>> g(n, vector<int>(m));
-    for (auto &r : g)
-        for (int &x : r) cin >> x;
+    for (auto &r : g) {
+        for (int &x : r) {
+            cin >> x;
+        }
+    }
     int sr, sc, newC;
     cin >> sr >> sc >> newC;
     int oldC = g[sr][sc];
-    if (oldC != newC) fill(sr, sc, oldC, newC, g);
+    if (oldC != newC) {
+        fill(sr, sc, oldC, newC, g);
+    }
     for (auto &r : g) {
-        for (int x : r) cout << x << " ";
+        for (int x : r) {
+            cout << x << " ";
+        }
         cout << "\n";
     }
     return 0;
