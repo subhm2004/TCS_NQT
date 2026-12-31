@@ -70,8 +70,12 @@ long long minSwaps(vector<int> s, const vector<int> &x) {
     long long swaps = 0;
     for (int i = 0; i < n; i++) {
         int j = i;
-        while (j < n && s[j] != x[i]) j++;             // sabse paas wala match
-        if (j == n) return -1;
+        while (j < n && s[j] != x[i]) {
+            j++;             // sabse paas wala match
+        }
+        if (j == n) {
+            return -1;
+        }
         for (; j > i; j--) {
             swap(s[j], s[j - 1]);
             swaps++;
@@ -84,8 +88,12 @@ int main() {
     int n;
     cin >> n;
     vector<int> s(n), x(n);
-    for (int &v : s) cin >> v;
-    for (int &v : x) cin >> v;
+    for (int &v : s) {
+        cin >> v;
+    }
+    for (int &v : x) {
+        cin >> v;
+    }
     cout << minSwaps(s, x) << "\n";
     return 0;
 }
