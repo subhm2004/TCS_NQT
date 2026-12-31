@@ -90,11 +90,12 @@ bool bfsPath(int n, unordered_map<int, list<int>> &adj_List, vector<vector<long 
     while (!q.empty() && !par[n]) {
         int u = q.front();
         q.pop();
-        for (int v : adj_List[u])
+        for (int v : adj_List[u]) {
             if (!par[v] && cap[u][v] > 0) {
                 par[v] = u;
                 q.push(v);
             }
+        }
     }
     return par[n] != 0;
 }
@@ -107,7 +108,9 @@ long long maxFlow(int n, unordered_map<int, list<int>> &adj_List, vector<vector<
     vector<int> par;
     while (bfsPath(n, adj_List, cap, par)) {
         long long f = LLONG_MAX;
-        for (int v = n; v != 1; v = par[v]) f = min(f, cap[par[v]][v]);
+        for (int v = n; v != 1; v = par[v]) {
+            f = min(f, cap[par[v]][v]);
+        }
         for (int v = n; v != 1; v = par[v]) {
             cap[par[v]][v] -= f;                       // aage ki capacity kam
             cap[v][par[v]] += f;                       // ulti (residual) zyada
