@@ -45,6 +45,8 @@ int main() {
     string s;
     cin >> s;
     int d = 0;
-    for (char c : s) d += c == '*' ? 1 : -1;
+    for (char c : s) {
+        d += c == '*' ? 1 : -1;
+    }
     cout << d << "\n";
 }
