@@ -74,12 +74,15 @@ vector<long long> dijkstra(int n, unordered_map<int, list<pair<int, int>>> &adj_
     while (!pq.empty()) {
         auto [d, u] = pq.top();
         pq.pop();
-        if (d > dist[u]) continue;                     // purani entry
-        for (auto [v, w] : adj_List[u])
+        if (d > dist[u]) {
+            continue;                     // purani entry
+        }
+        for (auto [v, w] : adj_List[u]) {
             if (d + w < dist[v]) {
                 dist[v] = d + w;
                 pq.push({dist[v], v});
             }
+        }
     }
     return dist;
 }
