@@ -52,10 +52,11 @@ int main() {
     int k;
     getline(cin, s);
     cin >> k;
-    for (char &c : s)
+    for (char &c : s) {
         if (isalpha((unsigned char)c)) {
             char base = isupper((unsigned char)c) ? 'A' : 'a';
             c = (c - base + k) % 26 + base;
         }
+    }
     cout << s << "\n";
 }
