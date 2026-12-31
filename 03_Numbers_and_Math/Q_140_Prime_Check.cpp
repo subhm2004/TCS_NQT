@@ -42,7 +42,10 @@ int main() {
     long long n;
     cin >> n;
     bool ok = n > 1;
-    for (long long d = 2; d * d <= n && ok; d++)
-        if (n % d == 0) ok = false;
+    for (long long d = 2; d * d <= n && ok; d++) {
+        if (n % d == 0) {
+            ok = false;
+        }
+    }
     cout << (ok ? "Prime" : "Not Prime") << "\n";
 }
