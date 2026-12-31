@@ -53,8 +53,12 @@ int main() {
     getline(cin, s);
     long long up = 0, tot = 0;
     for (unsigned char c : s) {
-        if (isalpha(c)) tot++;
-        if (isupper(c)) up++;
+        if (isalpha(c)) {
+            tot++;
+        }
+        if (isupper(c)) {
+            up++;
+        }
     }
     cout << "Uppercase: " << up << ", Total Alphabets: " << tot << "\n"
          << (up * 100 > tot * 40 ? "Format Warning" : "Format OK") << "\n";
