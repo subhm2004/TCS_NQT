@@ -62,7 +62,9 @@ int findKthLargest(const vector<int> &a, int k) {
     priority_queue<int, vector<int>, greater<int>> pq;
     for (int x : a) {
         pq.push(x);
-        if ((int)pq.size() > k) pq.pop();              // sabse chhota bahar
+        if ((int)pq.size() > k) {
+            pq.pop();              // sabse chhota bahar
+        }
     }
     return pq.top();
 }
@@ -71,7 +73,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int k;
     cin >> k;
     cout << findKthLargest(a, k) << "\n";
