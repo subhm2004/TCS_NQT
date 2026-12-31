@@ -51,10 +51,11 @@ int main() {
         cin >> c;
         f[(unsigned char)c]++;
     }
-    for (char c : b)
+    for (char c : b) {
         if (f[(unsigned char)c] % 2) {
             cout << c << "\n";
             return 0;
         }
+    }
     cout << "All are even\n";
 }
