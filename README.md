@@ -200,7 +200,9 @@ cin >> a >> b >> c >> d >> word;   // word sirf space tak padhta hai
 int n;
 cin >> n;
 vector<int> a(n);
-for (int &x : a) cin >> x;          // & zaroori hai
+for (int &x : a) {                  // & zaroori hai
+    cin >> x;
+}
 ```
 
 **3. Ek line me numbers, ginti nahi, aage aur input hai** ([IO_03](<00_Input_Output_Guide/IO_03_Numbers_On_One_Line_No_Count.cpp>))
@@ -210,7 +212,9 @@ string line;
 getline(cin, line);
 stringstream ss(line);              // #include <sstream>
 vector<int> a;
-for (int x; ss >> x;) a.push_back(x);
+for (int x; ss >> x;) {
+    a.push_back(x);
+}
 int k; cin >> k;                    // agli line normal tarike se
 ```
 
@@ -219,7 +223,9 @@ int k; cin >> k;                    // agli line normal tarike se
 ```cpp
 vector<int> a;
 for (int x; cin >> x;) {
-    if (x == -1) break;             // sirf tab jab question sentinel bole
+    if (x == -1) {                  // sirf tab jab question sentinel bole
+        break;
+    }
     a.push_back(x);
 }
 // line by line: while (getline(cin, line)) { ... }
@@ -235,7 +241,9 @@ cin >> n;
 cin.ignore(numeric_limits<streamsize>::max(), '\n');   // #include <limits>
 string name;
 getline(cin, name);
-if (!name.empty() && name.back() == '\r') name.pop_back();   // Windows wala \r
+if (!name.empty() && name.back() == '\r') {   // Windows wala \r
+    name.pop_back();
+}
 // chhota tarika: getline(cin >> ws, name);
 ```
 
@@ -248,10 +256,14 @@ string line;
 getline(cin, line);
 replace(line.begin(), line.end(), ',', ' ');   // #include <algorithm>
 stringstream ss(line);
-for (int x; ss >> x;) a.push_back(x);
+for (int x; ss >> x;) {
+    a.push_back(x);
+}
 
 // ya token se:
-// while (getline(ss, token, ',')) a.push_back(stoi(token));
+// while (getline(ss, token, ',')) {
+//     a.push_back(stoi(token));
+// }
 ```
 
 `;`, `|` ya `-` se alag ho to bhi yahi trick.
@@ -261,10 +273,15 @@ for (int x; ss >> x;) a.push_back(x);
 ```cpp
 string line;
 getline(cin, line);
-for (char &c : line)
-    if (!isdigit(c) && c != '-') c = ' ';      // [ ] , sab space ban gaye
+for (char &c : line) {
+    if (!isdigit(c) && c != '-') {             // [ ] , sab space ban gaye
+        c = ' ';
+    }
+}
 stringstream ss(line);
-for (int x; ss >> x;) a.push_back(x);
+for (int x; ss >> x;) {
+    a.push_back(x);
+}
 ```
 
 `[[1,2],[3,4]]` par bhi yahi chalega, phir numbers ko do-do me baant lo.
@@ -277,7 +294,9 @@ cin >> t;
 while (t--) {
     int n; cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     long long sum = 0;              // har case ke andar naya, bahar nahi
     ...
     cout << answer << "\n";
@@ -290,10 +309,16 @@ while (t--) {
 int r, c;
 cin >> r >> c;
 vector<vector<int>> g(r, vector<int>(c));
-for (auto &row : g) for (int &x : row) cin >> x;
+for (auto &row : g) {
+    for (int &x : row) {
+        cin >> x;
+    }
+}
 
 vector<string> grid(r);             // #..# jaisi lines, bina space
-for (auto &s : grid) cin >> s;      // grid[i][j] se cell
+for (auto &s : grid) {              // grid[i][j] se cell
+    cin >> s;
+}
 ```
 
 **10. Records: `Naam,Umar,Marks`** ([IO_10](<00_Input_Output_Guide/IO_10_Records_With_Mixed_Types.cpp>))
@@ -316,8 +341,15 @@ int ag = stoi(age);  double mk = stod(marks);
 string s;
 cin >> s;
 bool ok = !s.empty() && s.size() <= 18;
-for (char c : s) if (!isdigit(c)) ok = false;   // '-' ya '.' aaya to galat
-if (!ok || stoll(s) <= 0) { cout << "Invalid Input"; return 0; }
+for (char c : s) {
+    if (!isdigit(c)) {                          // '-' ya '.' aaya to galat
+        ok = false;
+    }
+}
+if (!ok || stoll(s) <= 0) {
+    cout << "Invalid Input";
+    return 0;
+}
 long long n = stoll(s);
 ```
 
@@ -344,7 +376,9 @@ for (int i = 0; i < m; i++) {
 string s;
 cin >> s;
 int r = 0;
-for (char c : s) r = (r * 10 + (c - '0')) % k;   // remainder bina overflow
+for (char c : s) {
+    r = (r * 10 + (c - '0')) % k;                // remainder bina overflow
+}
 ```
 
 **14. Bada input (10^5+), fast I/O**
@@ -363,7 +397,7 @@ cin.tie(nullptr);
 |---|---|
 | 2 decimal | `printf("%.2f\n", x);` ya `cout << fixed << setprecision(2) << x;` |
 | Average | `(double)sum / n` — dono int rahe to `18.33` ki jagah `18` |
-| Space se alag, last me space nahi | `for (i) { if (i) cout << " "; cout << a[i]; }` |
+| Space se alag, last me space nahi | `for (i) { if (i) { cout << " "; } cout << a[i]; }` |
 | Comma se alag | Upar wala, `" "` ki jagah `","` |
 | Har answer nayi line | `cout << x << "\n";` |
 | Yes/No | `cout << (ok ? "Yes" : "No");` — case sample jaisa |
@@ -381,11 +415,11 @@ cin.tie(nullptr);
 | `cin >> s` se naam padhna | Sirf pehla word aata hai | `getline(cin, s)` |
 | `cin >> x` se `1,2,3` padhna | Pehle comma par atak jata hai | [IO_06](<00_Input_Output_Guide/IO_06_Comma_Separated_Values.cpp>) |
 | Ginti nahi di, `while (cin >> x)` aur aage K bhi hai | K bhi array me chala jata hai | Pehle line `getline` se ([IO_03](<00_Input_Output_Guide/IO_03_Numbers_On_One_Line_No_Count.cpp>)) |
-| `for (int x : a) cin >> x;` | Array khali reh jata hai | `int &x` |
+| `for (int x : a) { cin >> x; }` | Array khali reh jata hai | `int &x` |
 | T test case me variable bahar | Pichle case ki value aage | Loop ke andar banao |
 | "Enter number:" print kiya | Saare test fail | Koi prompt nahi |
 | `cin >> int` aur input `3.5` / `abc` | Error nahi pakda jata | String me padho ([IO_11](<00_Input_Output_Guide/IO_11_Invalid_Input_Check.cpp>)) |
-| Line ke end me `\r` | String compare / length galat | `if (s.back() == '\r') s.pop_back();` |
+| Line ke end me `\r` | String compare / length galat | `if (s.back() == '\r') { s.pop_back(); }` |
 | `int` me 10^10 | Overflow, ajeeb answer | `long long` |
 | fast I/O ke saath `printf` + `cout` | Output ka order ulta-pulta | Ek hi use karo |
 
@@ -963,7 +997,7 @@ Sirf wo questions jinke saath paper ki date ya posting month pata hai.
 4. **Order:** jis value ki zaroorat hai wo pehle bhar chuki ho.
 5. **Answer:** table ki kaun si cell?
 
-**Memo se tabulation:** pehle recursion likho, phir `if (memo[i][j] != -1) return memo[i][j];` jodo. Chal jaye to recursion ke parameters ko loops bana do.
+**Memo se tabulation:** pehle recursion likho, phir `if (memo[i][j] != -1) { return memo[i][j]; }` jodo. Chal jaye to recursion ke parameters ko loops bana do.
 
 **1D knapsack ka rule:** ek item ek hi baar lena ho to capacity upar se neeche, baar-baar le sakte ho to neeche se upar.
 
@@ -1099,25 +1133,27 @@ Andaza: C++ me lagbhag 10^8 simple steps ek second me.
 **DSU, MST ke liye yaad rakhna:**
 
 ```cpp
-class DSU {
-    vector<int> parent, size;
+// parent[i] = i se shuru (iota), sz sab 1
+int findParent(int x, vector<int> &parent) {
+    if (parent[x] == x) {
+        return x;
+    }
+    return parent[x] = findParent(parent[x], parent);   // path compression
+}
 
-public:
-    DSU(int n) : parent(n + 1), size(n + 1, 1) {
-        iota(parent.begin(), parent.end(), 0);
+bool unionSet(int a, int b, vector<int> &parent, vector<int> &sz) {
+    a = findParent(a, parent);
+    b = findParent(b, parent);
+    if (a == b) {
+        return false;                                   // pehle se jude hain, cycle banegi
     }
-    int find(int x) {
-        return parent[x] == x ? x : parent[x] = find(parent[x]);
+    if (sz[a] < sz[b]) {
+        swap(a, b);
     }
-    bool unite(int a, int b) {
-        a = find(a), b = find(b);
-        if (a == b) return false;  // pehle se jude hain, cycle banegi
-        if (size[a] < size[b]) swap(a, b);
-        parent[b] = a;
-        size[a] += size[b];
-        return true;
-    }
-};
+    parent[b] = a;
+    sz[a] += sz[b];
+    return true;
+}
 ```
 
 <a id="mistakes"></a>
