@@ -59,9 +59,10 @@ int main() {
     cin >> t;
     while (t--) {
         cin >> x;
-        if (x == 0)
+        if (x == 0) {
             cout << "Z\n";
-        else
+        } else {
             cout << (x > 0 ? "P" : "N") << (x % 2 != 0 ? "O" : "E") << "\n";
+        }
     }
 }
