@@ -49,7 +49,9 @@ vector<long long> parseByReplace(string line) {
     replace(line.begin(), line.end(), ',', ' ');
     stringstream ss(line);
     vector<long long> a;
-    for (long long x; ss >> x;) a.push_back(x);
+    for (long long x; ss >> x;) {
+        a.push_back(x);
+    }
     return a;
 }
 
@@ -59,7 +61,9 @@ vector<long long> parseByToken(const string &line) {
     string token;
     vector<long long> a;
     while (getline(ss, token, ',')) {
-        if (token.find_first_not_of(" \t\r") == string::npos) continue;   // khali token skip
+        if (token.find_first_not_of(" \t\r") == string::npos) {
+            continue;   // khali token skip
+        }
         a.push_back(stoll(token));
     }
     return a;
@@ -71,10 +75,14 @@ int main() {
 
     vector<long long> a = parseByReplace(line);
     vector<long long> b = parseByToken(line);
-    if (a != b) cout << "Dono tareeko ka answer alag aaya\n";
+    if (a != b) {
+        cout << "Dono tareeko ka answer alag aaya\n";
+    }
 
     long long sum = 0;
-    for (long long x : a) sum += x;
+    for (long long x : a) {
+        sum += x;
+    }
 
     cout << "Count: " << a.size() << "\n";
     cout << "Sum: " << sum << "\n";
