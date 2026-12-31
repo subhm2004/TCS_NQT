@@ -67,13 +67,19 @@ vector<pair<long long, long long>> pairsWithSum(vector<long long> a, long long k
     int l = 0, r = (int)a.size() - 1;
     while (l < r) {
         long long s = a[l] + a[r];
-        if (s < k) l++;                                 // bada sum chahiye
-        else if (s > k) r--;                            // chhota sum chahiye
-        else {
+        if (s < k) {
+            l++;                                 // bada sum chahiye
+        } else if (s > k) {
+            r--;                            // chhota sum chahiye
+        } else {
             ans.push_back({a[l], a[r]});
             long long x = a[l], y = a[r];
-            while (l < r && a[l] == x) l++;             // same left value skip
-            while (l < r && a[r] == y) r--;             // same right value skip
+            while (l < r && a[l] == x) {
+                l++;             // same left value skip
+            }
+            while (l < r && a[r] == y) {
+                r--;             // same right value skip
+            }
         }
     }
     return ans;
@@ -83,7 +89,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     long long k;
     cin >> k;
 
@@ -92,6 +100,8 @@ int main() {
         cout << -1;
         return 0;
     }
-    for (auto &p : ans) cout << "(" << p.first << "," << p.second << ") ";
+    for (auto &p : ans) {
+        cout << "(" << p.first << "," << p.second << ") ";
+    }
     return 0;
 }
