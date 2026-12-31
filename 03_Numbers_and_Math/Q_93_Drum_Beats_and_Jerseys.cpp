@@ -65,7 +65,9 @@ long long beatsToReset(const vector<int> &a) {
     vector<bool> vis(n, false);
     long long ans = 1;
     for (int i = 0; i < n; i++) {
-        if (vis[i]) continue;
+        if (vis[i]) {
+            continue;
+        }
         long long len = 0;
         for (int j = i; !vis[j]; j = a[j] - 1) {       // board 1-based hai
             vis[j] = true;
@@ -80,7 +82,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << beatsToReset(a) << "\n";
     return 0;
 }
