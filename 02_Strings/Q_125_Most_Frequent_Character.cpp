@@ -49,9 +49,14 @@ int main() {
     string s;
     cin >> s;
     vector<int> f(26, 0);
-    for (char c : s) f[c - 'a']++;
+    for (char c : s) {
+        f[c - 'a']++;
+    }
     int best = 0;
-    for (int i = 1; i < 26; i++)
-        if (f[i] > f[best]) best = i;
+    for (int i = 1; i < 26; i++) {
+        if (f[i] > f[best]) {
+            best = i;
+        }
+    }
     cout << char('a' + best) << "\n";
 }
