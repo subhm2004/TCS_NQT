@@ -78,12 +78,17 @@ int main() {
         long long q;
         cin >> name >> price >> q;
         total += price * q;
-        if (!qty.count(name)) order.push_back(name);
+        if (!qty.count(name)) {
+            order.push_back(name);
+        }
         qty[name] += q;
     }
     string best = order[0];
-    for (auto &x : order)
-        if (qty[x] > qty[best]) best = x;              // strictly bada — tie par pehla
+    for (auto &x : order) {
+        if (qty[x] > qty[best]) {
+            best = x;              // strictly bada — tie par pehla
+        }
+    }
     printf("%.2f\n%.2f\n%s\n", total, total / n, best.c_str());
     return 0;
 }
