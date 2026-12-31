@@ -29,7 +29,7 @@
       Min: 10
 
   HINGLISH ME SAMJHO
-  - vector<int> a(n);  phir  for (int &x : a) cin >> x;
+  - vector<int> a(n);  phir  for (int &x : a) { cin >> x; }
     & lagana mat bhoolna, warna value copy me jayegi, array me nahi.
   - cin newline ki parwah nahi karta, isliye dono example same code se chalte hain.
   - Do array ho (jaise N, phir A ke N, phir B ke N), bas do baar loop chalao.
@@ -51,10 +51,14 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (long long &x : a) cin >> x;
+    for (long long &x : a) {
+        cin >> x;
+    }
 
     long long sum = 0;
-    for (long long x : a) sum += x;
+    for (long long x : a) {
+        sum += x;
+    }
 
     cout << "Sum: " << sum << "\n";
     cout << "Max: " << *max_element(a.begin(), a.end()) << "\n";
