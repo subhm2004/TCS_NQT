@@ -67,8 +67,11 @@ using namespace std;
 void dfs(int u, unordered_map<int, list<int>> &adj_List, vector<bool> &vis, vector<int> &order) {
     vis[u] = true;
     order.push_back(u);
-    for (int v : adj_List[u])
-        if (!vis[v]) dfs(v, adj_List, vis, order);
+    for (int v : adj_List[u]) {
+        if (!vis[v]) {
+            dfs(v, adj_List, vis, order);
+        }
+    }
 }
 
 int main() {
@@ -80,23 +83,32 @@ int main() {
         cin >> u >> v;
         adj_List[u].push_back(v);                      // directed: sirf u -> v
     }
-    for (auto &it : adj_List) it.second.sort();
+    for (auto &it : adj_List) {
+        it.second.sort();
+    }
 
     vector<bool> vis(n + 1, false);
     vector<int> order;
     dfs(1, adj_List, vis, order);
     cout << "DFS: ";
-    for (int x : order) cout << x << " ";
+    for (int x : order) {
+        cout << x << " ";
+    }
     cout << "\n";
 
     bool all = true;
-    for (int i = 1; i <= n; i++)
+    for (int i = 1; i <= n; i++) {
         if (!vis[i]) {
-            if (all) cout << "Unreachable:";
+            if (all) {
+                cout << "Unreachable:";
+            }
             all = false;
             cout << " " << i;
         }
-    if (all) cout << "All Reachable";
+    }
+    if (all) {
+        cout << "All Reachable";
+    }
     cout << "\n";
     return 0;
 }
