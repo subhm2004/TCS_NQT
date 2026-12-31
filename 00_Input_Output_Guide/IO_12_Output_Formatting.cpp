@@ -47,10 +47,14 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (long long &x : a) cin >> x;
+    for (long long &x : a) {
+        cin >> x;
+    }
 
     long long sum = 0;
-    for (long long x : a) sum += x;
+    for (long long x : a) {
+        sum += x;
+    }
     double avg = (double)sum / n;
 
     printf("Average (printf): %.2f\n", avg);
@@ -59,14 +63,18 @@ int main() {
 
     cout << "Space separated: ";
     for (int i = 0; i < n; i++) {
-        if (i > 0) cout << " ";
+        if (i > 0) {
+            cout << " ";
+        }
         cout << a[i];
     }
     cout << "\n";
 
     cout << "Comma separated: ";
     for (int i = 0; i < n; i++) {
-        if (i > 0) cout << ",";
+        if (i > 0) {
+            cout << ",";
+        }
         cout << a[i];
     }
     cout << "\n";
