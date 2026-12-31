@@ -52,8 +52,12 @@ int main() {
     int t;
     cin >> t;
     vector<int> e(t), l(t);
-    for (int &x : e) cin >> x;
-    for (int &x : l) cin >> x;
+    for (int &x : e) {
+        cin >> x;
+    }
+    for (int &x : l) {
+        cin >> x;
+    }
     int cur = 0, best = 0;
     for (int i = 0; i < t; i++) {
         cur += e[i] - l[i];
