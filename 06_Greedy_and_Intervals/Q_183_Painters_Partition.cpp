@@ -80,8 +80,11 @@ long long minLargestSum(const vector<long long> &a, int k) {
     long long lo = *max_element(a.begin(), a.end()), hi = accumulate(a.begin(), a.end(), 0LL);
     while (lo < hi) {
         long long mid = (lo + hi) / 2;
-        if (paintersNeeded(a, mid) <= k) hi = mid;     // ho gaya — aur chhota try
-        else lo = mid + 1;
+        if (paintersNeeded(a, mid) <= k) {
+            hi = mid;     // ho gaya — aur chhota try
+        } else {
+            lo = mid + 1;
+        }
     }
     return lo;
 }
@@ -90,7 +93,9 @@ int main() {
     int n, k;
     cin >> n >> k;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << minLargestSum(a, k) << "\n";
     return 0;
 }
