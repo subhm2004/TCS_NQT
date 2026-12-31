@@ -69,7 +69,9 @@ int main() {
     int id[2];
     for (int k = 0; k < 2; k++) {
         cin >> s[k];
-        for (char &c : s[k]) c = toupper(c);           // case-insensitive
+        for (char &c : s[k]) {
+            c = toupper(c);           // case-insensitive
+        }
         id[k] = find(stop.begin(), stop.end(), s[k]) - stop.begin();   // na mile to 8
     }
     if (id[0] == 8 || id[1] == 8) {
