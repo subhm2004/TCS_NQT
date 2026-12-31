@@ -71,23 +71,33 @@ void fft(vector<cd> &a, bool inv) {
     int n = a.size();
     for (int i = 1, j = 0; i < n; i++) {
         int bit = n >> 1;
-        for (; j & bit; bit >>= 1) j ^= bit;
+        for (; j & bit; bit >>= 1) {
+            j ^= bit;
+        }
         j ^= bit;
-        if (i < j) swap(a[i], a[j]);
+        if (i < j) {
+            swap(a[i], a[j]);
+        }
     }
     const double PI = acos(-1.0);
     for (int len = 2; len <= n; len <<= 1) {
         vector<cd> w(len / 2);
-        for (int k = 0; k < len / 2; k++) w[k] = polar(1.0, 2 * PI * k / len * (inv ? -1 : 1));
-        for (int i = 0; i < n; i += len)
+        for (int k = 0; k < len / 2; k++) {
+            w[k] = polar(1.0, 2 * PI * k / len * (inv ? -1 : 1));
+        }
+        for (int i = 0; i < n; i += len) {
             for (int k = 0; k < len / 2; k++) {
                 cd u = a[i + k], v = a[i + k + len / 2] * w[k];
                 a[i + k] = u + v;
                 a[i + k + len / 2] = u - v;
             }
+        }
     }
-    if (inv)
-        for (cd &x : a) x /= n;
+    if (inv) {
+        for (cd &x : a) {
+            x /= n;
+        }
+    }
 }
 
 int main() {
@@ -104,13 +114,19 @@ int main() {
         b.push_back(x);
     }
     int s = 1;
-    while (s < n + m + 1) s *= 2;                      // 2 ka power
+    while (s < n + m + 1) {
+        s *= 2;                      // 2 ka power
+    }
     a.resize(s);
     b.resize(s);
     fft(a, false);
     fft(b, false);
-    for (int i = 0; i < s; i++) a[i] *= b[i];          // point-wise guna
+    for (int i = 0; i < s; i++) {
+        a[i] *= b[i];          // point-wise guna
+    }
     fft(a, true);
-    for (int i = 0; i <= n + m; i++) cout << llround(a[i].real()) << " ";
+    for (int i = 0; i <= n + m; i++) {
+        cout << llround(a[i].real()) << " ";
+    }
     return 0;
 }
