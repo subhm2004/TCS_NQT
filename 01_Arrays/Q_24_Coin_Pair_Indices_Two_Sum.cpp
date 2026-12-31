@@ -56,7 +56,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int target;
     cin >> target;
     unordered_map<int, int> pos;
