@@ -68,8 +68,11 @@ void selectionSortPasses(vector<int> &a, int p) {
     int n = a.size();
     for (int i = 0; i < min(p, n - 1); i++) {
         int mn = i;
-        for (int j = i + 1; j < n; j++)
-            if (a[j] < a[mn]) mn = j;                  // strict <, leftmost minimum
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[mn]) {
+                mn = j;                  // strict <, leftmost minimum
+            }
+        }
         swap(a[i], a[mn]);
     }
 }
@@ -78,10 +81,14 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int p;
     cin >> p;
     selectionSortPasses(a, p);
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
     return 0;
 }
