@@ -94,8 +94,12 @@ const int BAD = -1e9;
 //   1) End me d == 0 -> 0, warna BAD
 //   2) max(chhodo, bade par, min(d, r) + chhote par)
 int f(int i, int d, const vector<int> &a, vector<vector<int>> &memo) {
-    if (i == (int)a.size()) return d == 0 ? 0 : BAD;
-    if (memo[i][d] != -1) return memo[i][d];
+    if (i == (int)a.size()) {
+        return d == 0 ? 0 : BAD;
+    }
+    if (memo[i][d] != -1) {
+        return memo[i][d];
+    }
     int best = f(i + 1, d, a, memo);                                         // rod chhod di
     best = max(best, f(i + 1, d + a[i], a, memo));                           // bade support par
     best = max(best, min(d, a[i]) + f(i + 1, abs(d - a[i]), a, memo));       // chhote support par
@@ -121,8 +125,12 @@ int solveTab(const vector<int> &a) {
     for (int r : a) {
         vector<int> nw = dp;                           // rod chhodne wala case
         for (int d = 0; d <= S; d++) {
-            if (dp[d] < 0) continue;                   // ye farq ban hi nahi sakta
-            if (d + r <= S) nw[d + r] = max(nw[d + r], dp[d]);
+            if (dp[d] < 0) {
+                continue;                   // ye farq ban hi nahi sakta
+            }
+            if (d + r <= S) {
+                nw[d + r] = max(nw[d + r], dp[d]);
+            }
             int e = abs(d - r);
             nw[e] = max(nw[e], dp[d] + min(d, r));
         }
@@ -135,7 +143,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << solveTab(a) << "\n";
     return 0;
 }
