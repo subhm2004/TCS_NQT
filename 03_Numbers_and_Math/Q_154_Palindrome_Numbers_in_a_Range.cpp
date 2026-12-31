@@ -44,7 +44,9 @@ using namespace std;
 
 bool isPal(int x) {
     int r = 0, t = x;
-    for (; t; t /= 10) r = r * 10 + t % 10;
+    for (; t; t /= 10) {
+        r = r * 10 + t % 10;
+    }
     return r == x;
 }
 
@@ -52,10 +54,13 @@ int main() {
     int a, b;
     cin >> a >> b;
     bool any = false;
-    for (int x = a; x <= b; x++)
+    for (int x = a; x <= b; x++) {
         if (isPal(x)) {
             cout << x << " ";
             any = true;
         }
-    if (!any) cout << "No Palindromes";
+    }
+    if (!any) {
+        cout << "No Palindromes";
+    }
 }
