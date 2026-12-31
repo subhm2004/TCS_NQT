@@ -47,12 +47,13 @@ int main() {
     cin >> n;
     while (n--) {
         cin >> x;
-        if (x > 0)
+        if (x > 0) {
             pos++;
-        else if (x < 0)
+        } else if (x < 0) {
             neg++;
-        else
+        } else {
             zero++;
+        }
     }
     cout << pos << " " << neg << " " << zero << "\n";
 }
