@@ -92,10 +92,16 @@ using namespace std;
 //   1) chhodo: f(i+1, rem)
 //   2) a[i] <= rem to lo: a[i] + f(i+1, rem - a[i])
 int f(int i, int rem, const vector<int> &a, vector<vector<int>> &memo) {
-    if (i == (int)a.size()) return 0;
-    if (memo[i][rem] != -1) return memo[i][rem];
+    if (i == (int)a.size()) {
+        return 0;
+    }
+    if (memo[i][rem] != -1) {
+        return memo[i][rem];
+    }
     int best = f(i + 1, rem, a, memo);                                       // chhodo
-    if (a[i] <= rem) best = max(best, a[i] + f(i + 1, rem - a[i], a, memo)); // lo
+    if (a[i] <= rem) {
+        best = max(best, a[i] + f(i + 1, rem - a[i], a, memo)); // lo
+    }
     return memo[i][rem] = best;
 }
 
@@ -113,11 +119,17 @@ int solveME(const vector<int> &a, int k) {
 int solveTab(const vector<int> &a, int k) {
     vector<char> can(k + 1, 0);
     can[0] = 1;
-    for (int x : a)
-        for (int s = k; s >= x; s--)
-            if (can[s - x]) can[s] = 1;
+    for (int x : a) {
+        for (int s = k; s >= x; s--) {
+            if (can[s - x]) {
+                can[s] = 1;
+            }
+        }
+    }
     int ans = k;
-    while (!can[ans]) ans--;
+    while (!can[ans]) {
+        ans--;
+    }
     return ans;
 }
 
@@ -125,7 +137,9 @@ int main() {
     int n, k;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> k;
     cout << solveTab(a, k) << "\n";
     return 0;
