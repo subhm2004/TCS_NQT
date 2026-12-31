@@ -67,7 +67,9 @@ struct Node {
 //   1) t[0] "null" ya khaali -> nullptr
 //   2) Level order: har parent ko do tokens
 Node *deserialize(const vector<string> &t) {
-    if (t.empty() || t[0] == "null") return nullptr;
+    if (t.empty() || t[0] == "null") {
+        return nullptr;
+    }
     Node *root = new Node(stoi(t[0]));
     queue<Node *> q;
     q.push(root);
@@ -93,7 +95,9 @@ Node *deserialize(const vector<string> &t) {
 
 // ── inorder: left, node, right ──────────────────────────────────────────────
 void inorder(Node *u) {
-    if (!u) return;
+    if (!u) {
+        return;
+    }
     inorder(u->left);
     cout << u->val << " ";
     inorder(u->right);
@@ -105,9 +109,13 @@ int main() {
     cout << s << "\n";                                 // pehle wahi string
     vector<string> t;
     stringstream ss(s);
-    while (getline(ss, x, ',')) t.push_back(x);
+    while (getline(ss, x, ',')) {
+        t.push_back(x);
+    }
     Node *root = deserialize(t);
-    if (!root) return 0;                               // khaali tree
+    if (!root) {
+        return 0;                               // khaali tree
+    }
     inorder(root);
     cout << "\n";
     return 0;
