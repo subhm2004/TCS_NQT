@@ -58,7 +58,9 @@ using namespace std;
 bool canJump(const vector<int> &a) {
     int reach = 0;
     for (int i = 0; i < (int)a.size(); i++) {
-        if (i > reach) return false;
+        if (i > reach) {
+            return false;
+        }
         reach = max(reach, i + a[i]);
     }
     return true;
@@ -68,7 +70,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << (canJump(a) ? "Can Reach" : "Cannot Reach") << "\n";
     return 0;
 }
