@@ -45,6 +45,8 @@ using namespace std;
 int main() {
     long long n, r = 0;
     cin >> n;
-    for (; n; n /= 10) r = r * 10 + n % 10;  // C++ me negative n par bhi sahi chalta hai
+    for (; n; n /= 10) {
+        r = r * 10 + n % 10;  // C++ me negative n par bhi sahi chalta hai
+    }
     cout << r << "\n";
 }
