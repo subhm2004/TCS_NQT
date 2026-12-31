@@ -80,9 +80,13 @@ int main() {
     int n;
     cin >> n;
     vector<string> words(n);
-    for (auto &w : words) cin >> w;
+    for (auto &w : words) {
+        cin >> w;
+    }
     for (auto &g : groupAnagrams(words)) {
-        for (auto &w : g) cout << w << " ";
+        for (auto &w : g) {
+            cout << w << " ";
+        }
         cout << "\n";
     }
     return 0;
