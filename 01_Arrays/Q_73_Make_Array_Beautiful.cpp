@@ -54,12 +54,18 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int c0 = 0, c1 = 0;
     for (int i = 0; i < n; i++) {
         bool pos = i % 2 == 0;  // pattern 0: even index positive
-        if (pos ? a[i] <= 0 : a[i] >= 0) c0++;
-        if (pos ? a[i] >= 0 : a[i] <= 0) c1++;
+        if (pos ? a[i] <= 0 : a[i] >= 0) {
+            c0++;
+        }
+        if (pos ? a[i] >= 0 : a[i] <= 0) {
+            c1++;
+        }
     }
     cout << min(c0, c1) << "\n";
 }
