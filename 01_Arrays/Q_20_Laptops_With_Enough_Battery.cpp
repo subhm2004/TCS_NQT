@@ -55,7 +55,9 @@ int main() {
     cin >> h >> n;
     for (int i = 0; i < n; i++) {
         cin >> x;
-        if (x >= h) count++;
+        if (x >= h) {
+            count++;
+        }
     }
     cout << count << "\n";
 }
