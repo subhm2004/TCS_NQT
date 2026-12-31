@@ -47,8 +47,12 @@
 using namespace std;
 
 void show(const vector<int> &v) {
-    if (v.empty()) cout << "None";
-    for (int x : v) cout << x << " ";
+    if (v.empty()) {
+        cout << "None";
+    }
+    for (int x : v) {
+        cout << x << " ";
+    }
     cout << "\n";
 }
 
