@@ -46,10 +46,13 @@ int main() {
     long long n;
     cin >> n;
     long long s = n > 1 ? 1 : 0;
-    for (long long d = 2; d * d <= n; d++)
+    for (long long d = 2; d * d <= n; d++) {
         if (n % d == 0) {
             s += d;
-            if (d != n / d) s += n / d;
+            if (d != n / d) {
+                s += n / d;
+            }
         }
+    }
     cout << (s == n ? "Yes" : "No") << "\n";
 }
