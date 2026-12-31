@@ -89,11 +89,18 @@ const int INF = 1e9;
 //   1) x == 0 -> 0
 //   2) Har coin c <= x: f(x - c) + 1 ka min
 int f(int x, const vector<int> &a, vector<int> &memo) {
-    if (x == 0) return 0;
-    if (memo[x] != -1) return memo[x];
+    if (x == 0) {
+        return 0;
+    }
+    if (memo[x] != -1) {
+        return memo[x];
+    }
     int best = INF;
-    for (int c : a)
-        if (c <= x) best = min(best, f(x - c, a, memo) + 1);
+    for (int c : a) {
+        if (c <= x) {
+            best = min(best, f(x - c, a, memo) + 1);
+        }
+    }
     return memo[x] = min(best, INF);
 }
 
@@ -110,9 +117,13 @@ int solveME(const vector<int> &a, int A) {
 int solveTab(const vector<int> &a, int A) {
     vector<int> dp(A + 1, INF);
     dp[0] = 0;
-    for (int x = 1; x <= A; x++)
-        for (int c : a)
-            if (c <= x) dp[x] = min(dp[x], dp[x - c] + 1);
+    for (int x = 1; x <= A; x++) {
+        for (int c : a) {
+            if (c <= x) {
+                dp[x] = min(dp[x], dp[x - c] + 1);
+            }
+        }
+    }
     return dp[A] >= INF ? -1 : dp[A];
 }
 
@@ -120,7 +131,9 @@ int main() {
     int n, A;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cin >> A;
     cout << solveTab(a, A) << "\n";
     return 0;
