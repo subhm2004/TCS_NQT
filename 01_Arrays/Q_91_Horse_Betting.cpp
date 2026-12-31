@@ -66,7 +66,9 @@ int longestBelowK(const vector<long long> &a, long long k) {
     int best = 0;
     for (int l = 0, r = 0; r < (int)a.size(); r++) {
         s += a[r];
-        while (l <= r && s >= k) s -= a[l++];          // limit cross — chhota karo
+        while (l <= r && s >= k) {
+            s -= a[l++];          // limit cross — chhota karo
+        }
         best = max(best, r - l + 1);
     }
     return best;
@@ -77,7 +79,9 @@ int main() {
     long long k;
     cin >> n >> k;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << longestBelowK(a, k) << "\n";
     return 0;
 }
