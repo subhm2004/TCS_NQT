@@ -61,13 +61,17 @@ using namespace std;
 
 // ── add: rank i ka count +1 ─────────────────────────────────────────────────
 void add(vector<int> &t, int i) {
-    for (; i < (int)t.size(); i += i & -i) t[i]++;
+    for (; i < (int)t.size(); i += i & -i) {
+        t[i]++;
+    }
 }
 
 // ── sum: rank 1..i ka total count ───────────────────────────────────────────
 int sum(const vector<int> &t, int i) {
     int s = 0;
-    for (; i > 0; i -= i & -i) s += t[i];
+    for (; i > 0; i -= i & -i) {
+        s += t[i];
+    }
     return s;
 }
 
@@ -75,7 +79,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
 
     vector<int> v = a;                                 // rank ke liye sorted unique
     sort(v.begin(), v.end());
