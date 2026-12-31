@@ -86,7 +86,9 @@ int main() {
         int n;
         cin >> n;
         vector<long long> boxes(n);
-        for (auto &x : boxes) cin >> x;
+        for (auto &x : boxes) {
+            cin >> x;
+        }
         cout << minTime(boxes) << "\n";
     }
     return 0;
