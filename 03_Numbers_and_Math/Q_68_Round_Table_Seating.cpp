@@ -67,6 +67,8 @@ int main() {
             carry /= 10;
         }
     }
-    for (int i = d.size() - 1; i >= 0; i--) cout << d[i];
+    for (int i = d.size() - 1; i >= 0; i--) {
+        cout << d[i];
+    }
     cout << "\n";
 }
