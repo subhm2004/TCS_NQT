@@ -32,7 +32,7 @@
   - Neighbours chhote se bade chahiye (BFS/DFS order): har list ko .sort() karo.
   - Tree ka input aksar N-1 edges me aata hai (M nahi diya hota).
   - Kabhi parent array aata hai: par[i] = node i ka parent, root ka -1.
-    Tab: for i: if (par[i] != -1) adj_List[par[i]].push_back(i);
+    Tab: for i: if (par[i] != -1) { adj_List[par[i]].push_back(i); }
   - MST (Kruskal) ke liye edges ko vector<vector<int>> me {w, u, v} rakho aur sort
     karo (weight pehle, isliye seedha sort ho jata hai).
 
@@ -59,7 +59,9 @@ int main() {
 
     for (int u = 1; u <= n; u++) {
         cout << u << ":";
-        for (auto [v, w] : adj_List[u]) cout << " " << v << "(" << w << ")";
+        for (auto [v, w] : adj_List[u]) {
+            cout << " " << v << "(" << w << ")";
+        }
         cout << "\n";
     }
     return 0;
