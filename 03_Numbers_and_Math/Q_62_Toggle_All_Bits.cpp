@@ -50,6 +50,8 @@ int main() {
     int n;
     cin >> n;
     int mask = 1;
-    while (mask < n) mask = mask * 2 + 1;  // 1, 11, 111, ... jab tak n cover na ho
+    while (mask < n) {
+        mask = mask * 2 + 1;  // 1, 11, 111, ... jab tak n cover na ho
+    }
     cout << (n ^ mask) << "\n";
 }
