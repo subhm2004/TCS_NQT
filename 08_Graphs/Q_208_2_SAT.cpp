@@ -82,8 +82,9 @@ void dfs(int u, unordered_map<int, list<int>> &adj_List) {
         if (!num[v]) {
             dfs(v, adj_List);
             low[u] = min(low[u], low[v]);
-        } else if (comp[v] < 0)
+        } else if (comp[v] < 0) {
             low[u] = min(low[u], num[v]);
+        }
     }
     if (low[u] == num[u]) {
         int v;
@@ -109,15 +110,20 @@ int main() {
         adj_List[id(a) ^ 1].push_back(id(b));          // NOT a -> b
         adj_List[id(b) ^ 1].push_back(id(a));          // NOT b -> a
     }
-    for (int i = 0; i < 2 * n; i++)
-        if (!num[i]) dfs(i, adj_List);
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < 2 * n; i++) {
+        if (!num[i]) {
+            dfs(i, adj_List);
+        }
+    }
+    for (int i = 0; i < n; i++) {
         if (comp[2 * i] == comp[2 * i + 1]) {
             cout << "Unsatisfiable\n";
             return 0;
         }
+    }
     cout << "Satisfiable\n";
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         cout << "x" << i + 1 << "=" << (comp[2 * i] < comp[2 * i + 1] ? "True" : "False") << " ";
+    }
     return 0;
 }
