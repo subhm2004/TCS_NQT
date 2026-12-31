@@ -71,8 +71,9 @@ long long countAtMost(const vector<vector<long long>> &a, long long x) {
         if (a[r][c] <= x) {
             count += r + 1;
             c++;
-        } else
+        } else {
             r--;
+        }
     }
     return count;
 }
@@ -81,13 +82,19 @@ int main() {
     long long n, k;
     cin >> n >> k;
     vector<vector<long long>> a(n, vector<long long>(n));
-    for (auto &r : a)
-        for (auto &x : r) cin >> x;
+    for (auto &r : a) {
+        for (auto &x : r) {
+            cin >> x;
+        }
+    }
     long long lo = a[0][0], hi = a[n - 1][n - 1];
     while (lo < hi) {
         long long mid = lo + (hi - lo) / 2;            // overflow se bacho
-        if (countAtMost(a, mid) >= k) hi = mid;
-        else lo = mid + 1;
+        if (countAtMost(a, mid) >= k) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
     }
     cout << lo << "\n";
     return 0;
