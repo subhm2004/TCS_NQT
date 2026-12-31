@@ -70,10 +70,11 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
     sort(intervals.begin(), intervals.end());
     vector<vector<int>> ans;
     for (auto &iv : intervals) {
-        if (!ans.empty() && iv[0] <= ans.back()[1])
+        if (!ans.empty() && iv[0] <= ans.back()[1]) {
             ans.back()[1] = max(ans.back()[1], iv[1]); // merge extend
-        else
+        } else {
             ans.push_back(iv);                         // naya interval
+        }
     }
     return ans;
 }
@@ -82,7 +83,11 @@ int main() {
     int n;
     cin >> n;
     vector<vector<int>> v(n, vector<int>(2));
-    for (auto &iv : v) cin >> iv[0] >> iv[1];
-    for (auto &iv : merge(v)) cout << iv[0] << " " << iv[1] << "\n";
+    for (auto &iv : v) {
+        cin >> iv[0] >> iv[1];
+    }
+    for (auto &iv : merge(v)) {
+        cout << iv[0] << " " << iv[1] << "\n";
+    }
     return 0;
 }
