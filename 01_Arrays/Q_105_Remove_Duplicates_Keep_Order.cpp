@@ -49,6 +49,8 @@ int main() {
     unordered_set<int> seen;
     while (n--) {
         cin >> x;
-        if (seen.insert(x).second) cout << x << " ";
+        if (seen.insert(x).second) {
+            cout << x << " ";
+        }
     }
 }
