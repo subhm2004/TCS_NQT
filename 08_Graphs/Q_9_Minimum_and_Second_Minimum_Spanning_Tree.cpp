@@ -85,8 +85,12 @@ int findParent(int x, vector<int> &parent) {
 bool unionSet(int a, int b, vector<int> &parent, vector<int> &sz) {
     a = findParent(a, parent);
     b = findParent(b, parent);
-    if (a == b) return false;
-    if (sz[a] < sz[b]) swap(a, b);
+    if (a == b) {
+        return false;
+    }
+    if (sz[a] < sz[b]) {
+        swap(a, b);
+    }
     parent[b] = a;
     sz[a] += sz[b];
     return true;
@@ -96,11 +100,17 @@ bool unionSet(int a, int b, vector<int> &parent, vector<int> &sz) {
 //   1) u == target -> path mila
 //   2) Har (v, c) parent ke alawa: walk(v) true to c < w par best update
 bool walk(int u, int par, int target, int w, int &best, unordered_map<int, list<pair<int, int>>> &adj_List) {
-    if (u == target) return true;
+    if (u == target) {
+        return true;
+    }
     for (auto [v, c] : adj_List[u]) {
-        if (v == par) continue;
+        if (v == par) {
+            continue;
+        }
         if (walk(v, u, target, w, best, adj_List)) {
-            if (c < w) best = max(best, c);
+            if (c < w) {
+                best = max(best, c);
+            }
             return true;
         }
     }
@@ -111,7 +121,9 @@ int main() {
     int n, m;
     cin >> n >> m;
     vector<vector<int>> e(m, vector<int>(3));          // {w, u, v}
-    for (auto &x : e) cin >> x[1] >> x[2] >> x[0];
+    for (auto &x : e) {
+        cin >> x[1] >> x[2] >> x[0];
+    }
     sort(e.begin(), e.end());                          // weight se
 
     vector<int> parent(n + 1), sz(n + 1, 1);
@@ -125,15 +137,18 @@ int main() {
             mst += w;
             adj_List[u].push_back({v, w});
             adj_List[v].push_back({u, w});
-        } else
+        } else {
             extra.push_back(x);
+        }
     }
 
     long long second = LLONG_MAX;                      // har bachi edge ko tree ki ek edge se badlo
     for (auto &x : extra) {
         int best = INT_MIN;
         walk(x[1], 0, x[2], x[0], best, adj_List);
-        if (best != INT_MIN) second = min(second, mst - best + x[0]);
+        if (best != INT_MIN) {
+            second = min(second, mst - best + x[0]);
+        }
     }
     cout << mst << " " << (second == LLONG_MAX ? -1 : second) << "\n";
     return 0;
