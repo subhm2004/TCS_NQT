@@ -56,7 +56,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> cost(n);
-    for (auto &c : cost) cin >> c;
+    for (auto &c : cost) {
+        cin >> c;
+    }
     long long best = LLONG_MAX;
     for (int i = 0; i < n; i++) {
         long long sum = cost[i], x;  // diagonal 0 hai, isliye cost seedha jod do
