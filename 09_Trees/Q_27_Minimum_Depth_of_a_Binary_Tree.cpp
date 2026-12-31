@@ -98,9 +98,15 @@ int minDepth(Node *root) {
     while (true) {
         auto [u, d] = bfs.front();
         bfs.pop();
-        if (!u->left && !u->right) return d;           // pehla leaf
-        if (u->left) bfs.push({u->left, d + 1});
-        if (u->right) bfs.push({u->right, d + 1});
+        if (!u->left && !u->right) {
+            return d;           // pehla leaf
+        }
+        if (u->left) {
+            bfs.push({u->left, d + 1});
+        }
+        if (u->right) {
+            bfs.push({u->right, d + 1});
+        }
     }
 }
 
@@ -108,7 +114,9 @@ int main() {
     int n;
     cin >> n;
     vector<string> t(n);
-    for (auto &s : t) cin >> s;
+    for (auto &s : t) {
+        cin >> s;
+    }
     if (n == 0 || t[0] == "null") {
         cout << 0 << "\n";
         return 0;
