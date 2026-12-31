@@ -77,7 +77,10 @@ int main() {
         cout << "All trainees are unfit\n";
         return 0;
     }
-    for (int i = 0; i < 3; i++)
-        if (avg[i] == best) cout << "Trainee Number : " << i + 1 << "\n";
+    for (int i = 0; i < 3; i++) {
+        if (avg[i] == best) {
+            cout << "Trainee Number : " << i + 1 << "\n";
+        }
+    }
     return 0;
 }
