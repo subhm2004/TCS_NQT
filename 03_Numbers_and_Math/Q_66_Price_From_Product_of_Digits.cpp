@@ -47,6 +47,8 @@ int main() {
     string s;
     cin >> s;
     long long p = 1;
-    for (char c : s) p *= c - '0';
+    for (char c : s) {
+        p *= c - '0';
+    }
     cout << p << "\n";
 }
