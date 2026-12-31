@@ -56,8 +56,12 @@ int main() {
     cin >> s >> L;
     int cur = 0, best = 0;
     for (int i = 0; i < (int)s.size(); i++) {
-        if (i % L == 0) cur = 0;  // naya box shuru
-        if (s[i] == 'a') cur++;
+        if (i % L == 0) {
+            cur = 0;  // naya box shuru
+        }
+        if (s[i] == 'a') {
+            cur++;
+        }
         best = max(best, cur);
     }
     cout << best << "\n";
