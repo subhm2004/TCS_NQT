@@ -95,16 +95,23 @@ int update(int k, int l, int r, int i, long long v) {
         return t.size() - 1;
     }
     int m = (l + r) / 2, x = t[k].l, y = t[k].r;
-    if (i <= m) x = update(x, l, m, i, v);
-    else y = update(y, m + 1, r, i, v);
+    if (i <= m) {
+        x = update(x, l, m, i, v);
+    } else {
+        y = update(y, m + 1, r, i, v);
+    }
     t.push_back({x, y, min(t[x].mn, t[y].mn)});
     return t.size() - 1;
 }
 
 // ── ask: version root k me [p, q] ka min ────────────────────────────────────
 long long ask(int k, int l, int r, int p, int q) {
-    if (q < l || r < p) return LLONG_MAX;
-    if (p <= l && r <= q) return t[k].mn;
+    if (q < l || r < p) {
+        return LLONG_MAX;
+    }
+    if (p <= l && r <= q) {
+        return t[k].mn;
+    }
     int m = (l + r) / 2;
     return min(ask(t[k].l, l, m, p, q), ask(t[k].r, m + 1, r, p, q));
 }
@@ -113,7 +120,9 @@ int main() {
     int n, q;
     cin >> n >> q;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     vector<int> root = {build(0, n - 1, a)};
     while (q--) {
         string op;
