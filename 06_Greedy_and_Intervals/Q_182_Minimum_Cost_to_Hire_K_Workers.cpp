@@ -79,7 +79,9 @@ double minCost(vector<pair<double, int>> w, int k) {
             sum -= pq.top();                           // sabse badi quality bahar
             pq.pop();
         }
-        if ((int)pq.size() == k) best = min(best, ratio * sum);
+        if ((int)pq.size() == k) {
+            best = min(best, ratio * sum);
+        }
     }
     return best;
 }
