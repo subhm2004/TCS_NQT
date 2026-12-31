@@ -51,9 +51,9 @@ int main() {
     string s;
     double x, y, area;
     cin >> s >> x;
-    if (s == "circle")
+    if (s == "circle") {
         area = 3.14159265 * x * x;
-    else {
+    } else {
         cin >> y;
         area = s == "rectangle" ? x * y : 0.5 * x * y;
     }
