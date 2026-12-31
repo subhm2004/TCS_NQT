@@ -54,7 +54,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
 
     for (int i = 1; i < n; i++) {
         int key = a[i], j = i - 1;
@@ -64,5 +66,7 @@ int main() {
         }
         a[j + 1] = key;
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
