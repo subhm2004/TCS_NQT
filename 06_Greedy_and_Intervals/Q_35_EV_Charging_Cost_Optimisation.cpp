@@ -71,11 +71,15 @@ int main() {
         need += x;                                     // total energy
     }
     vector<long long> cost(t);
-    for (auto &c : cost) cin >> c;
+    for (auto &c : cost) {
+        cin >> c;
+    }
     cin >> penalty;
     sort(cost.begin(), cost.end());
     for (long long c : cost) {
-        if (c >= penalty) break;                       // penalty dena sasta hai
+        if (c >= penalty) {
+            break;                       // penalty dena sasta hai
+        }
         long long use = min(need, mc);
         total += use * c;
         need -= use;
