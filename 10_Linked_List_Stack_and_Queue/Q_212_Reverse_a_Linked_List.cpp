@@ -82,12 +82,15 @@ int main() {
         int x;
         cin >> x;
         Node *t = new Node{x, nullptr};
-        if (!head) head = tail = t;
-        else {
+        if (!head) {
+            head = tail = t;
+        } else {
             tail->next = t;                            // end me jodo
             tail = t;
         }
     }
-    for (Node *p = reverseList(head); p; p = p->next) cout << p->val << " ";
+    for (Node *p = reverseList(head); p; p = p->next) {
+        cout << p->val << " ";
+    }
     return 0;
 }
