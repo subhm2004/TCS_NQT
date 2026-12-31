@@ -56,5 +56,7 @@ using namespace std;
 int main() {
     int n, k;
     cin >> n >> k;
-    for (int i = 1; i <= n; i++) cout << "Employee " << i << " → Table " << (i - 1) / k + 1 << "\n";
+    for (int i = 1; i <= n; i++) {
+        cout << "Employee " << i << " → Table " << (i - 1) / k + 1 << "\n";
+    }
 }
