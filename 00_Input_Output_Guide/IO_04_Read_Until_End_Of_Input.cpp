@@ -28,7 +28,7 @@
   - while (cin >> x) tab tak chalta hai jab tak number milte rahein. Input
     khatam (EOF) ya galat cheez aayi to loop band.
   - Sentinel: question bole "input -1 par khatam hoga", to loop ke andar
-    if (x == -1) break;
+    if (x == -1) { break; }
   - Line by line chahiye to: while (getline(cin, line)) { ... }
 
   Terminal me khud chala rahe ho to input ke baad Enter, phir Ctrl + D dabao.
@@ -48,7 +48,9 @@ int main() {
     int count = 0;
 
     while (cin >> x) {
-        if (x == -1) break;   // sentinel, question me na ho to ye line hata do
+        if (x == -1) {
+            break;   // sentinel, question me na ho to ye line hata do
+        }
         sum += x;
         count++;
     }
