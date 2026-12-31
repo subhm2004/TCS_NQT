@@ -67,7 +67,9 @@ vector<int> rearrange(const vector<int> &a) {
     vector<int> rev(a.rbegin(), a.rend()), p = a;
     sort(p.begin(), p.end());
     do {
-        if (p != a && p != rev) return p;
+        if (p != a && p != rev) {
+            return p;
+        }
     } while (next_permutation(p.begin(), p.end()));
     return {};
 }
@@ -76,13 +78,17 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
 
     vector<int> ans = rearrange(a);
     if (ans.empty()) {
         cout << -1 << "\n";
         return 0;
     }
-    for (int x : ans) cout << x << " ";
+    for (int x : ans) {
+        cout << x << " ";
+    }
     return 0;
 }
