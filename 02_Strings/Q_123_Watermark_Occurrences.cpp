@@ -59,10 +59,16 @@ int main() {
     vector<int> p(s.size(), 0);  // p[i] = i tak sabse lamba prefix jo suffix bhi hai
     for (int i = 1; i < (int)s.size(); i++) {
         int k = p[i - 1];
-        while (k && s[i] != s[k]) k = p[k - 1];
-        if (s[i] == s[k]) k++;
+        while (k && s[i] != s[k]) {
+            k = p[k - 1];
+        }
+        if (s[i] == s[k]) {
+            k++;
+        }
         p[i] = k;
-        if (k == m) count++;
+        if (k == m) {
+            count++;
+        }
     }
     cout << count << "\n";
 }
