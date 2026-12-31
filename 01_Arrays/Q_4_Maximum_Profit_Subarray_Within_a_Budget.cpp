@@ -67,7 +67,9 @@ vector<long long> readLine() {
     getline(cin, s);
     stringstream ss(s);
     vector<long long> v;
-    for (long long x; ss >> x;) v.push_back(x);
+    for (long long x; ss >> x;) {
+        v.push_back(x);
+    }
     return v;
 }
 
