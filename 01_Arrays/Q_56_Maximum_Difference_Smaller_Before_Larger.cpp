@@ -51,7 +51,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     long long lo = a[0], best = 0;
     for (long long x : a) {
         lo = min(lo, x);
