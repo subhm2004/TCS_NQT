@@ -47,6 +47,8 @@ int main() {
     string s;
     cin >> s;
     long long n = 0;
-    for (char c : s) n += c - '0';
+    for (char c : s) {
+        n += c - '0';
+    }
     cout << (n == 0 ? 0 : 1 + (n - 1) % 9) << "\n";
 }
