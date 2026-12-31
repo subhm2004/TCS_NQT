@@ -80,12 +80,16 @@ int ladderLength(const string &b, const string &t, unordered_set<string> &dict) 
     while (!q.empty()) {
         auto [w, d] = q.front();
         q.pop();
-        if (w == t) return d;
+        if (w == t) {
+            return d;
+        }
         for (size_t i = 0; i < w.size(); i++) {
             string x = w;
             for (char c = 'a'; c <= 'z'; c++) {
                 x[i] = c;
-                if (dict.erase(x)) q.push({x, d + 1}); // tha aur ab visited
+                if (dict.erase(x)) {
+                    q.push({x, d + 1}); // tha aur ab visited
+                }
             }
         }
     }
