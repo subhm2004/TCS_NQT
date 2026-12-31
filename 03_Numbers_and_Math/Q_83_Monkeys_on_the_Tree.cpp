@@ -71,7 +71,9 @@ int main() {
         return 0;
     }
     long long down = m / k + p / j;
-    if (m % k || p % j) down++;                        // leftovers wala ek monkey
+    if (m % k || p % j) {
+        down++;                        // leftovers wala ek monkey
+    }
     cout << "Number of Monkeys left on the Tree:" << max(0LL, n - down) << "\n";
     return 0;
 }
