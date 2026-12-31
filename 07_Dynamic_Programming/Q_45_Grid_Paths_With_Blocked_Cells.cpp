@@ -90,9 +90,15 @@ using namespace std;
 //   2) Pahunch gaye -> 1
 //   3) f(i+1, j) + f(i, j+1)
 long long f(int i, int j, int m, int n, const vector<vector<char>> &bad, vector<vector<long long>> &memo) {
-    if (i > m || j > n || bad[i][j]) return 0;
-    if (i == m && j == n) return 1;
-    if (memo[i][j] != -1) return memo[i][j];
+    if (i > m || j > n || bad[i][j]) {
+        return 0;
+    }
+    if (i == m && j == n) {
+        return 1;
+    }
+    if (memo[i][j] != -1) {
+        return memo[i][j];
+    }
     return memo[i][j] = f(i + 1, j, m, n, bad, memo) + f(i, j + 1, m, n, bad, memo);
 }
 
@@ -108,12 +114,18 @@ long long solveME(int m, int n, const vector<vector<char>> &bad) {
 //   2) (1,1) = 1, baaki upar + left
 long long solveTab(int m, int n, const vector<vector<char>> &bad) {
     vector<vector<long long>> dp(m + 1, vector<long long>(n + 1, 0));
-    for (int i = 1; i <= m; i++)
+    for (int i = 1; i <= m; i++) {
         for (int j = 1; j <= n; j++) {
-            if (bad[i][j]) continue;                   // 0 hi rahega
-            if (i == 1 && j == 1) dp[i][j] = 1;
-            else dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+            if (bad[i][j]) {
+                continue;                   // 0 hi rahega
+            }
+            if (i == 1 && j == 1) {
+                dp[i][j] = 1;
+            } else {
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+            }
         }
+    }
     return dp[m][n];
 }
 
