@@ -52,7 +52,11 @@ int main() {
     getline(cin, a);
     getline(cin, b);
     vector<int> f(256, 0);
-    for (unsigned char c : a) f[tolower(c)]++;
-    for (unsigned char c : b) f[tolower(c)]--;
+    for (unsigned char c : a) {
+        f[tolower(c)]++;
+    }
+    for (unsigned char c : b) {
+        f[tolower(c)]--;
+    }
     cout << (all_of(f.begin(), f.end(), [](int x) { return x == 0; }) ? "Yes" : "No") << "\n";
 }
