@@ -45,11 +45,14 @@ int main() {
     string s;
     cin >> s;
     vector<int> f(256, 0);
-    for (unsigned char c : s) f[c]++;
-    for (unsigned char c : s)
+    for (unsigned char c : s) {
+        f[c]++;
+    }
+    for (unsigned char c : s) {
         if (f[c] == 1) {
             cout << c << "\n";
             return 0;
         }
+    }
     cout << -1 << "\n";
 }
