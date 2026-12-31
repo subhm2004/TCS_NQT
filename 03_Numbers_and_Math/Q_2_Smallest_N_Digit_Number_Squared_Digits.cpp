@@ -62,7 +62,9 @@ bool isValid(long long x) {
     int sum = 0;
     for (long long t = x; t; t /= 10) {
         int d = t % 10;
-        if (d == 0) return false;
+        if (d == 0) {
+            return false;
+        }
         sum += d * d;
     }
     int r = round(sqrt(sum));
@@ -73,10 +75,11 @@ int main() {
     int n;
     cin >> n;
     long long lo = pow(10, n - 1), hi = lo * 10;       // N-digit range [lo, hi)
-    for (long long x = lo; x < hi; x++)
+    for (long long x = lo; x < hi; x++) {
         if (isValid(x)) {
             cout << x << "\n";
             return 0;
         }
+    }
     return 0;
 }
