@@ -93,8 +93,11 @@ const int INF = 1e9;
 // ── overlap: a ka end aur b ka start kitne letters match ────────────────────
 //   1) k = min length se neeche, pehla match return
 int overlap(const string &a, const string &b) {
-    for (int k = min(a.size(), b.size()); k > 0; k--)
-        if (a.compare(a.size() - k, k, b, 0, k) == 0) return k;
+    for (int k = min(a.size(), b.size()); k > 0; k--) {
+        if (a.compare(a.size() - k, k, b, 0, k) == 0) {
+            return k;
+        }
+    }
     return 0;
 }
 
@@ -103,11 +106,18 @@ int overlap(const string &a, const string &b) {
 //   2) Har unused j: len(j) - ov[i][j] + f(mask | j, j)
 int f(int mask, int i, const vector<string> &w, const vector<vector<int>> &ov, vector<vector<int>> &memo) {
     int n = w.size();
-    if (mask == (1 << n) - 1) return 0;
-    if (memo[mask][i] != -1) return memo[mask][i];
+    if (mask == (1 << n) - 1) {
+        return 0;
+    }
+    if (memo[mask][i] != -1) {
+        return memo[mask][i];
+    }
     int best = INF;
-    for (int j = 0; j < n; j++)
-        if (!(mask >> j & 1)) best = min(best, (int)w[j].size() - ov[i][j] + f(mask | 1 << j, j, w, ov, memo));
+    for (int j = 0; j < n; j++) {
+        if (!(mask >> j & 1)) {
+            best = min(best, (int)w[j].size() - ov[i][j] + f(mask | 1 << j, j, w, ov, memo));
+        }
+    }
     return memo[mask][i] = best;
 }
 
@@ -116,7 +126,9 @@ int solveME(const vector<string> &w, const vector<vector<int>> &ov) {
     int n = w.size();
     vector<vector<int>> memo(1 << n, vector<int>(n, -1));
     int best = INF;
-    for (int i = 0; i < n; i++) best = min(best, (int)w[i].size() + f(1 << i, i, w, ov, memo));
+    for (int i = 0; i < n; i++) {
+        best = min(best, (int)w[i].size() + f(1 << i, i, w, ov, memo));
+    }
     return best;
 }
 
@@ -127,16 +139,23 @@ int solveME(const vector<string> &w, const vector<vector<int>> &ov) {
 int solveTab(const vector<string> &w, const vector<vector<int>> &ov) {
     int n = w.size();
     vector<vector<int>> dp(1 << n, vector<int>(n, INF));
-    for (int i = 0; i < n; i++) dp[1 << i][i] = w[i].size();
-    for (int mask = 1; mask < (1 << n); mask++)
+    for (int i = 0; i < n; i++) {
+        dp[1 << i][i] = w[i].size();
+    }
+    for (int mask = 1; mask < (1 << n); mask++) {
         for (int i = 0; i < n; i++) {
-            if (dp[mask][i] >= INF) continue;
+            if (dp[mask][i] >= INF) {
+                continue;
+            }
             for (int j = 0; j < n; j++) {
-                if (mask >> j & 1) continue;
+                if (mask >> j & 1) {
+                    continue;
+                }
                 int nm = mask | 1 << j;
                 dp[nm][j] = min(dp[nm][j], dp[mask][i] + (int)w[j].size() - ov[i][j]);
             }
         }
+    }
     return *min_element(dp.back().begin(), dp.back().end());
 }
 
@@ -152,15 +171,24 @@ int main() {
     vector<string> w;
     for (auto &a : st) {
         bool inside = false;
-        for (auto &b : st)
-            if (a != b && b.find(a) != string::npos) inside = true;   // a kisi aur ke andar
-        if (!inside) w.push_back(a);
+        for (auto &b : st) {
+            if (a != b && b.find(a) != string::npos) {
+                inside = true;   // a kisi aur ke andar
+            }
+        }
+        if (!inside) {
+            w.push_back(a);
+        }
     }
     int n = w.size();
     vector<vector<int>> ov(n, vector<int>(n, 0));
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
-            if (i != j) ov[i][j] = overlap(w[i], w[j]);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i != j) {
+                ov[i][j] = overlap(w[i], w[j]);
+            }
+        }
+    }
     cout << solveTab(w, ov) << "\n";
     return 0;
 }
