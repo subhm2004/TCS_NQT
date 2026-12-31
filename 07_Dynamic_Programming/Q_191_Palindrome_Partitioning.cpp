@@ -83,8 +83,11 @@ using namespace std;
 vector<vector<char>> buildPal(const string &s) {
     int n = s.size();
     vector<vector<char>> pal(n, vector<char>(n, 0));
-    for (int i = n - 1; i >= 0; i--)
-        for (int j = i; j < n; j++) pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+    for (int i = n - 1; i >= 0; i--) {
+        for (int j = i; j < n; j++) {
+            pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+        }
+    }
     return pal;
 }
 
@@ -92,11 +95,18 @@ vector<vector<char>> buildPal(const string &s) {
 //   1) i == n -> 0
 //   2) Har j jahan s[i..j] palindrome: 1 + f(j+1)
 int f(int i, int n, const vector<vector<char>> &pal, vector<int> &memo) {
-    if (i == n) return 0;
-    if (memo[i] != -1) return memo[i];
+    if (i == n) {
+        return 0;
+    }
+    if (memo[i] != -1) {
+        return memo[i];
+    }
     int best = n;
-    for (int j = i; j < n; j++)
-        if (pal[i][j]) best = min(best, 1 + f(j + 1, n, pal, memo));
+    for (int j = i; j < n; j++) {
+        if (pal[i][j]) {
+            best = min(best, 1 + f(j + 1, n, pal, memo));
+        }
+    }
     return memo[i] = best;
 }
 
@@ -117,9 +127,13 @@ int solveTab(const string &s) {
     vector<vector<char>> pal = buildPal(s);
     vector<int> cut(n + 1, n);
     cut[0] = -1;
-    for (int j = 1; j <= n; j++)
-        for (int i = 0; i < j; i++)
-            if (pal[i][j - 1]) cut[j] = min(cut[j], cut[i] + 1);
+    for (int j = 1; j <= n; j++) {
+        for (int i = 0; i < j; i++) {
+            if (pal[i][j - 1]) {
+                cut[j] = min(cut[j], cut[i] + 1);
+            }
+        }
+    }
     return cut[n];
 }
 
