@@ -75,11 +75,12 @@ vector<int> bfs(int n, unordered_map<int, list<int>> &adj_List, int src) {
         int u = q.front();
         q.pop();
         order.push_back(u);
-        for (int v : adj_List[u])
+        for (int v : adj_List[u]) {
             if (!vis[v]) {
                 vis[v] = true;                         // push par hi visited
                 q.push(v);
             }
+        }
     }
     return order;
 }
@@ -94,7 +95,11 @@ int main() {
         adj_List[u].push_back(v);
         adj_List[v].push_back(u);                      // undirected
     }
-    for (auto &it : adj_List) it.second.sort();        // chhota neighbour pehle
-    for (int x : bfs(n, adj_List, 1)) cout << x << " ";
+    for (auto &it : adj_List) {
+        it.second.sort();        // chhota neighbour pehle
+    }
+    for (int x : bfs(n, adj_List, 1)) {
+        cout << x << " ";
+    }
     return 0;
 }
