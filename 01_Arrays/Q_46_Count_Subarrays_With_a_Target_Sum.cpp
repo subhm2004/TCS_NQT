@@ -69,7 +69,9 @@ long long subarraySum(const vector<long long> &a, long long target) {
     for (long long x : a) {
         s += x;
         auto it = cnt.find(s - target);
-        if (it != cnt.end()) ans += it->second;
+        if (it != cnt.end()) {
+            ans += it->second;
+        }
         cnt[s]++;
     }
     return ans;
@@ -79,7 +81,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     long long target;
     cin >> target;
     cout << subarraySum(a, target) << "\n";
