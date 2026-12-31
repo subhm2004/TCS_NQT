@@ -50,10 +50,13 @@ int main() {
     cin >> n;
     vector<char> comp(n + 1, 0);
     long long sum = 0;
-    for (long long p = 2; p <= n; p++)
+    for (long long p = 2; p <= n; p++) {
         if (!comp[p]) {
             sum += p;
-            for (long long q = p * p; q <= n; q += p) comp[q] = 1;
+            for (long long q = p * p; q <= n; q += p) {
+                comp[q] = 1;
+            }
         }
+    }
     cout << sum << "\n";
 }
