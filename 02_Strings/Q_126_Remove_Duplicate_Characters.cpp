@@ -45,10 +45,11 @@ int main() {
     string s, out;
     cin >> s;
     vector<bool> seen(256, false);
-    for (unsigned char c : s)
+    for (unsigned char c : s) {
         if (!seen[c]) {
             seen[c] = true;
             out += c;
         }
+    }
     cout << out << "\n";
 }
