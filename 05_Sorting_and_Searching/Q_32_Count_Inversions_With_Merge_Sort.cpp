@@ -64,14 +64,16 @@ using namespace std;
 //   3) Merge: right wala pehle gaya to inv += m - i
 //   4) tmp se wapas copy
 long long sortCount(vector<long long> &a, vector<long long> &tmp, int l, int r) {
-    if (r - l < 2) return 0;
+    if (r - l < 2) {
+        return 0;
+    }
     int m = (l + r) / 2;
     long long inv = sortCount(a, tmp, l, m) + sortCount(a, tmp, m, r);
     int i = l, j = m, k = l;
     while (i < m || j < r) {
-        if (j == r || (i < m && a[i] <= a[j]))
+        if (j == r || (i < m && a[i] <= a[j])) {
             tmp[k++] = a[i++];
-        else {
+        } else {
             inv += m - i;                              // left ke bache sab a[j] se bade
             tmp[k++] = a[j++];
         }
@@ -84,7 +86,9 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n), tmp(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     cout << sortCount(a, tmp, 0, n) << "\n";
     return 0;
 }
