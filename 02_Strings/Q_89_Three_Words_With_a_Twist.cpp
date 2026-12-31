@@ -58,10 +58,18 @@ bool vowel(char c) {
 int main() {
     string a, b, c;
     cin >> a >> b >> c;
-    for (char &x : a)
-        if (vowel(x)) x = '%';
-    for (char &x : b)
-        if (isalpha((unsigned char)x) && !vowel(x)) x = '#';
-    for (char &x : c) x = toupper(x);
+    for (char &x : a) {
+        if (vowel(x)) {
+            x = '%';
+        }
+    }
+    for (char &x : b) {
+        if (isalpha((unsigned char)x) && !vowel(x)) {
+            x = '#';
+        }
+    }
+    for (char &x : c) {
+        x = toupper(x);
+    }
     cout << a + b + c << "\n";
 }
