@@ -92,10 +92,16 @@ using namespace std;
 //   1) chhodo: f(i+1, c)
 //   2) w[i] <= c to lo: v[i] + f(i+1, c - w[i])
 long long f(int i, int c, const vector<int> &w, const vector<int> &v, vector<vector<long long>> &memo) {
-    if (i == (int)w.size()) return 0;
-    if (memo[i][c] != -1) return memo[i][c];
+    if (i == (int)w.size()) {
+        return 0;
+    }
+    if (memo[i][c] != -1) {
+        return memo[i][c];
+    }
     long long best = f(i + 1, c, w, v, memo);                               // chhodo
-    if (w[i] <= c) best = max(best, v[i] + f(i + 1, c - w[i], w, v, memo)); // lo
+    if (w[i] <= c) {
+        best = max(best, v[i] + f(i + 1, c - w[i], w, v, memo)); // lo
+    }
     return memo[i][c] = best;
 }
 
@@ -111,8 +117,11 @@ long long solveME(const vector<int> &w, const vector<int> &v, int W) {
 //   2) dp[c] = max(dp[c], dp[c - w[i]] + v[i])
 long long solveTab(const vector<int> &w, const vector<int> &v, int W) {
     vector<long long> dp(W + 1, 0);
-    for (size_t i = 0; i < w.size(); i++)
-        for (int c = W; c >= w[i]; c--) dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+    for (size_t i = 0; i < w.size(); i++) {
+        for (int c = W; c >= w[i]; c--) {
+            dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+        }
+    }
     return dp[W];
 }
 
@@ -120,7 +129,9 @@ int main() {
     int n, W;
     cin >> n >> W;
     vector<int> w(n), v(n);
-    for (int i = 0; i < n; i++) cin >> w[i] >> v[i];
+    for (int i = 0; i < n; i++) {
+        cin >> w[i] >> v[i];
+    }
     cout << solveTab(w, v, W) << "\n";
     return 0;
 }
