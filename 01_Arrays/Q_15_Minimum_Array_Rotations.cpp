@@ -59,13 +59,21 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n), b(n);
-    for (int &x : a) cin >> x;
-    for (int &x : b) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
+    for (int &x : b) {
+        cin >> x;
+    }
     int best = INT_MAX;
     for (int k = 0; k < n; k++) {  // k left rotations = n - k right rotations
         bool same = true;
-        for (int i = 0; i < n && same; i++) same = a[(i + k) % n] == b[i];
-        if (same) best = min({best, k, n - k});
+        for (int i = 0; i < n && same; i++) {
+            same = a[(i + k) % n] == b[i];
+        }
+        if (same) {
+            best = min({best, k, n - k});
+        }
     }
     cout << (best == INT_MAX ? -1 : best) << "\n";
 }
