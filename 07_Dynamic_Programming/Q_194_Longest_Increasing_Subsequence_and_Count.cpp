@@ -90,7 +90,9 @@ const long long MOD = 1e9 + 7;
 //   1) Length alag -> badi wali
 //   2) Barabar -> counts add
 pair<int, long long> better(pair<int, long long> x, pair<int, long long> y) {
-    if (x.first != y.first) return x.first > y.first ? x : y;
+    if (x.first != y.first) {
+        return x.first > y.first ? x : y;
+    }
     return {x.first, (x.second + y.second) % MOD};
 }
 
@@ -99,14 +101,17 @@ pair<int, long long> better(pair<int, long long> x, pair<int, long long> y) {
 //   2) Har j < i, a[j] < a[i]: f(j) ko better me jodo
 //   3) length + 1
 pair<int, long long> f(int i, const vector<int> &a, vector<pair<int, long long>> &memo) {
-    if (memo[i].first) return memo[i];
+    if (memo[i].first) {
+        return memo[i];
+    }
     pair<int, long long> best = {0, 1};
     bool any = false;
-    for (int j = 0; j < i; j++)
+    for (int j = 0; j < i; j++) {
         if (a[j] < a[i]) {
             best = any ? better(best, f(j, a, memo)) : f(j, a, memo);
             any = true;
         }
+    }
     return memo[i] = {best.first + 1, best.second};
 }
 
@@ -115,7 +120,9 @@ pair<int, long long> solveME(const vector<int> &a) {
     int n = a.size();
     vector<pair<int, long long>> memo(n, {0, 0});
     pair<int, long long> ans = f(0, a, memo);
-    for (int i = 1; i < n; i++) ans = better(ans, f(i, a, memo));
+    for (int i = 1; i < n; i++) {
+        ans = better(ans, f(i, a, memo));
+    }
     return ans;
 }
 
@@ -128,17 +135,22 @@ pair<int, long long> solveTab(const vector<int> &a) {
     int n = a.size();
     vector<int> len(n, 1);
     vector<long long> cnt(n, 1);
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < i; j++)
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) {
             if (a[j] < a[i]) {
                 if (len[j] + 1 > len[i]) {             // lambi mili: replace
                     len[i] = len[j] + 1;
                     cnt[i] = cnt[j];
-                } else if (len[j] + 1 == len[i])       // barabar: add
+                } else if (len[j] + 1 == len[i]) {       // barabar: add
                     cnt[i] = (cnt[i] + cnt[j]) % MOD;
+                }
             }
+        }
+    }
     pair<int, long long> ans = {len[0], cnt[0]};
-    for (int i = 1; i < n; i++) ans = better(ans, {len[i], cnt[i]});
+    for (int i = 1; i < n; i++) {
+        ans = better(ans, {len[i], cnt[i]});
+    }
     return ans;
 }
 
@@ -146,7 +158,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     pair<int, long long> ans = solveTab(a);
     cout << "LIS Length: " << ans.first << "\nCount: " << ans.second << "\n";
     return 0;
