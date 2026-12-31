@@ -54,10 +54,11 @@ int main() {
     cin >> n;
     while (n--) {
         cin >> c;
-        if (c == 'W')
+        if (c == 'W') {
             p += 3;
-        else if (c == 'D')
+        } else if (c == 'D') {
             p += 1;
+        }
     }
     cout << "Total Points: " << p << "\n"
          << (p >= 20   ? "Champion"
