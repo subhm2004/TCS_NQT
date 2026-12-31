@@ -23,7 +23,7 @@
   - Hal: pehle poori line getline se lo, phir stringstream se usme se number nikalo.
         string line; getline(cin, line);
         stringstream ss(line);
-        for (int x; ss >> x;) a.push_back(x);
+        for (int x; ss >> x;) { a.push_back(x); }
   - Uske baad cin >> k normal tarike se chalega.
 
   Agar array ke baad kuch nahi hai, to seedha IO_04 wala "EOF tak padho" use karo.
@@ -44,7 +44,9 @@ int main() {
     stringstream ss(line);
 
     vector<long long> a;
-    for (long long x; ss >> x;) a.push_back(x);
+    for (long long x; ss >> x;) {
+        a.push_back(x);
+    }
 
     long long k;
     cin >> k;
@@ -53,7 +55,9 @@ int main() {
     int greater = 0;
     for (long long x : a) {
         sum += x;
-        if (x > k) greater++;
+        if (x > k) {
+            greater++;
+        }
     }
 
     cout << "Count: " << a.size() << "\n";
