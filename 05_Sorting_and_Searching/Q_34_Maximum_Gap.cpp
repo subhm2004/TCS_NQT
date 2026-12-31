@@ -57,7 +57,9 @@ using namespace std;
 long long maximumGap(vector<int> a) {
     sort(a.begin(), a.end());
     long long best = 0;
-    for (size_t i = 1; i < a.size(); i++) best = max(best, (long long)a[i] - a[i - 1]);
+    for (size_t i = 1; i < a.size(); i++) {
+        best = max(best, (long long)a[i] - a[i - 1]);
+    }
     return best;
 }
 
@@ -65,7 +67,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << maximumGap(a) << "\n";
     return 0;
 }
