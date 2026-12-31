@@ -24,9 +24,9 @@
   HINGLISH ME SAMJHO
   - Number matrix:
         vector<vector<int>> g(r, vector<int>(c));
-        for (auto &row : g) for (int &x : row) cin >> x;
+        for (auto &row : g) { for (int &x : row) { cin >> x; } }
   - Character grid jisme space nahi: har row ek string hai, cin >> row kaafi hai.
-        vector<string> grid(r); for (auto &s : grid) cin >> s;
+        vector<string> grid(r); for (auto &s : grid) { cin >> s; }
         grid[i][j] se cell milega.
   - Grid me space ho ("# . . #") to char-by-char cin >> ch padho, cin space
     skip kar dega.
@@ -46,26 +46,37 @@ int main() {
     int r, c;
     cin >> r >> c;
     vector<vector<long long>> g(r, vector<long long>(c));
-    for (auto &row : g)
-        for (long long &x : row) cin >> x;
+    for (auto &row : g) {
+        for (long long &x : row) {
+            cin >> x;
+        }
+    }
 
     int r2, c2;
     cin >> r2 >> c2;
     vector<string> grid(r2);
-    for (string &s : grid) cin >> s;
+    for (string &s : grid) {
+        cin >> s;
+    }
 
     cout << "Row sums:";
     for (auto &row : g) {
         long long s = 0;
-        for (long long x : row) s += x;
+        for (long long x : row) {
+            s += x;
+        }
         cout << " " << s;
     }
     cout << "\n";
 
     int hashes = 0;
-    for (int i = 0; i < r2; i++)
-        for (int j = 0; j < c2 && j < (int)grid[i].size(); j++)
-            if (grid[i][j] == '#') hashes++;
+    for (int i = 0; i < r2; i++) {
+        for (int j = 0; j < c2 && j < (int)grid[i].size(); j++) {
+            if (grid[i][j] == '#') {
+                hashes++;
+            }
+        }
+    }
     cout << "Hash count: " << hashes << "\n";
     return 0;
 }
