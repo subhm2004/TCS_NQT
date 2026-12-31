@@ -49,11 +49,14 @@ int main() {
     int age, count = 0, total = 0;
     bool ok = true;
     while (cin >> age) {
-        if (age <= 0 || age > 120 || ++count > 20) ok = false;
+        if (age <= 0 || age > 120 || ++count > 20) {
+            ok = false;
+        }
         total += age < 17 ? 200 : age <= 40 ? 400 : 300;
     }
-    if (ok)
+    if (ok) {
         cout << "Total Income " << total << " INR\n";
-    else
+    } else {
         cout << "INVALID INPUT\n";
+    }
 }
