@@ -61,9 +61,13 @@ int main() {
     s += '$';
     int n = s.size();
     vector<string> r(n);
-    for (int i = 0; i < n; i++) r[i] = s.substr(i) + s.substr(0, i);   // i se rotation
+    for (int i = 0; i < n; i++) {
+        r[i] = s.substr(i) + s.substr(0, i);   // i se rotation
+    }
     sort(r.begin(), r.end());
-    for (auto &x : r) cout << x.back();                // aakhri characters
+    for (auto &x : r) {
+        cout << x.back();                // aakhri characters
+    }
     cout << "\n" << find(r.begin(), r.end(), s) - r.begin() << "\n";
     return 0;
 }
