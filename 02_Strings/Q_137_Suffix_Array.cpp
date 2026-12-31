@@ -66,9 +66,13 @@ vector<int> suffixArray(const string &s) {
         auto key = [&](int i) { return make_pair(rk[i], i + k < n ? rk[i + k] : -1); };
         sort(sa.begin(), sa.end(), [&](int a, int b) { return key(a) < key(b); });
         tmp[sa[0]] = 0;
-        for (int i = 1; i < n; i++) tmp[sa[i]] = tmp[sa[i - 1]] + (key(sa[i - 1]) < key(sa[i]));
+        for (int i = 1; i < n; i++) {
+            tmp[sa[i]] = tmp[sa[i - 1]] + (key(sa[i - 1]) < key(sa[i]));
+        }
         rk = tmp;
-        if (rk[sa[n - 1]] == n - 1) break;             // sab ranks alag — done
+        if (rk[sa[n - 1]] == n - 1) {
+            break;             // sab ranks alag — done
+        }
     }
     return sa;
 }
@@ -76,6 +80,8 @@ vector<int> suffixArray(const string &s) {
 int main() {
     string s;
     cin >> s;
-    for (int x : suffixArray(s)) cout << x << " ";
+    for (int x : suffixArray(s)) {
+        cout << x << " ";
+    }
     return 0;
 }
