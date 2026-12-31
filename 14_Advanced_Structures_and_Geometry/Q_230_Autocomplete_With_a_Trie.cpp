@@ -80,7 +80,9 @@ struct Node {
 void insert(Node *root, const string &s) {
     Node *u = root;
     for (char c : s) {
-        if (!u->next[c]) u->next[c] = new Node();
+        if (!u->next[c]) {
+            u->next[c] = new Node();
+        }
         u = u->next[c];
     }
     u->end = true;
@@ -90,7 +92,9 @@ void insert(Node *root, const string &s) {
 //   1) end -> w out me
 //   2) Har child: char jodo, recursion, hatao
 void collect(Node *u, string &w, vector<string> &out) {
-    if (u->end) out.push_back(w);
+    if (u->end) {
+        out.push_back(w);
+    }
     for (auto &[c, v] : u->next) {
         w.push_back(c);
         collect(v, w, out);
@@ -120,9 +124,15 @@ int main() {
             u = it->second;
         }
         vector<string> out;
-        if (u) collect(u, s, out);
-        if (out.empty()) cout << "No Suggestions";
-        for (size_t i = 0; i < out.size(); i++) cout << (i ? "," : "") << out[i];
+        if (u) {
+            collect(u, s, out);
+        }
+        if (out.empty()) {
+            cout << "No Suggestions";
+        }
+        for (size_t i = 0; i < out.size(); i++) {
+            cout << (i ? "," : "") << out[i];
+        }
         cout << "\n";
     }
     return 0;
