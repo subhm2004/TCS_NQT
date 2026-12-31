@@ -50,7 +50,9 @@ using namespace std;
 
 int digitSum(int x) {
     int s = 0;
-    for (; x; x /= 10) s += x % 10;
+    for (; x; x /= 10) {
+        s += x % 10;
+    }
     return s;
 }
 
@@ -58,6 +60,8 @@ int main() {
     int n, r;
     cin >> n >> r;
     int s = digitSum(n) * r;
-    while (s > 9) s = digitSum(s);
+    while (s > 9) {
+        s = digitSum(s);
+    }
     cout << s << "\n";
 }
