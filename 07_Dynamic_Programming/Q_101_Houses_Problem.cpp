@@ -87,8 +87,12 @@ using namespace std;
 //   2) memo me hai to wahi
 //   3) max(chhodo f(i+1), lo a[i] + f(i+2))
 long long f(int i, const vector<int> &a, vector<long long> &memo) {
-    if (i >= (int)a.size()) return 0;
-    if (memo[i] != -1) return memo[i];
+    if (i >= (int)a.size()) {
+        return 0;
+    }
+    if (memo[i] != -1) {
+        return memo[i];
+    }
     return memo[i] = max(f(i + 1, a, memo), a[i] + f(i + 2, a, memo));   // chhodo ya lo
 }
 
@@ -116,7 +120,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     cout << solveTab(a) << "\n";
     return 0;
 }
