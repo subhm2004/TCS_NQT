@@ -49,12 +49,16 @@ int main() {
     for (int i = 0; i < n; i++) {
         string line;
         getline(cin, line);
-        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
 
         stringstream ss(line);
         string word;
         int words = 0;
-        while (ss >> word) words++;
+        while (ss >> word) {
+            words++;
+        }
 
         cout << line << " -> " << words << " words\n";
     }
