@@ -66,10 +66,16 @@ vector<int> maxSlidingWindow(const vector<int> &a, int k) {
     vector<int> res;
     deque<int> d;
     for (int i = 0; i < (int)a.size(); i++) {
-        while (!d.empty() && a[d.back()] <= a[i]) d.pop_back();
+        while (!d.empty() && a[d.back()] <= a[i]) {
+            d.pop_back();
+        }
         d.push_back(i);
-        if (d.front() <= i - k) d.pop_front();         // window se bahar
-        if (i >= k - 1) res.push_back(a[d.front()]);
+        if (d.front() <= i - k) {
+            d.pop_front();         // window se bahar
+        }
+        if (i >= k - 1) {
+            res.push_back(a[d.front()]);
+        }
     }
     return res;
 }
@@ -78,7 +84,11 @@ int main() {
     int n, k;
     cin >> n >> k;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
-    for (int x : maxSlidingWindow(a, k)) cout << x << " ";
+    for (int &x : a) {
+        cin >> x;
+    }
+    for (int x : maxSlidingWindow(a, k)) {
+        cout << x << " ";
+    }
     return 0;
 }
