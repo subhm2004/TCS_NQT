@@ -45,6 +45,10 @@ using namespace std;
 int main() {
     vector<string> w;
     string s;
-    while (cin >> s) w.push_back(s);
-    for (int i = (int)w.size() - 1; i >= 0; i--) cout << w[i] << (i ? " " : "\n");
+    while (cin >> s) {
+        w.push_back(s);
+    }
+    for (int i = (int)w.size() - 1; i >= 0; i--) {
+        cout << w[i] << (i ? " " : "\n");
+    }
 }
