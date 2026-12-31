@@ -65,16 +65,22 @@ using namespace std;
 //   4) Na mile to ""
 string minWindow(const string &s, const string &t) {
     vector<int> need(256, 0);
-    for (unsigned char c : t) need[c]++;
+    for (unsigned char c : t) {
+        need[c]++;
+    }
     int missing = t.size(), start = 0, len = INT_MAX;
     for (int l = 0, r = 0; r < (int)s.size(); r++) {
-        if (need[(unsigned char)s[r]]-- > 0) missing--;          // zaroori char mila
+        if (need[(unsigned char)s[r]]-- > 0) {
+            missing--;          // zaroori char mila
+        }
         while (missing == 0) {
             if (r - l + 1 < len) {
                 len = r - l + 1;
                 start = l;
             }
-            if (++need[(unsigned char)s[l++]] > 0) missing++;    // zaroori char nikal gaya
+            if (++need[(unsigned char)s[l++]] > 0) {
+                missing++;    // zaroori char nikal gaya
+            }
         }
     }
     return len == INT_MAX ? "\"\"" : s.substr(start, len);
