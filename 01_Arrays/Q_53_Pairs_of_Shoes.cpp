@@ -56,12 +56,15 @@ int main() {
         cin >> s;
         char side = s.back();
         s.pop_back();
-        if (side == 'L')
+        if (side == 'L') {
             m[s].first++;
-        else
+        } else {
             m[s].second++;
+        }
     }
     int ans = 0;
-    for (auto &[size, p] : m) ans += min(p.first, p.second);
+    for (auto &[size, p] : m) {
+        ans += min(p.first, p.second);
+    }
     cout << ans << "\n";
 }
