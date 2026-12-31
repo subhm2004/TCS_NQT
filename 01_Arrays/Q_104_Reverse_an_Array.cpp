@@ -47,7 +47,13 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
-    for (int l = 0, r = n - 1; l < r; l++, r--) swap(a[l], a[r]);
-    for (int x : a) cout << x << " ";
+    for (int &x : a) {
+        cin >> x;
+    }
+    for (int l = 0, r = n - 1; l < r; l++, r--) {
+        swap(a[l], a[r]);
+    }
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
