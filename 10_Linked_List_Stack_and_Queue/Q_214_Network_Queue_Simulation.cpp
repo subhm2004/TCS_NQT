@@ -81,12 +81,13 @@ int main() {
         } else if (op == "DEQUEUE") {
             cout << k.front() << "\n";
             k.pop();
-        } else if (op == "PEEK")
+        } else if (op == "PEEK") {
             cout << k.front() << "\n";
-        else if (op == "SIZE")
+        } else if (op == "SIZE") {
             cout << k.size() << "\n";
-        else
+        } else {
             cout << (k.empty() ? "Empty" : "Not Empty") << "\n";
+        }
     }
     return 0;
 }
