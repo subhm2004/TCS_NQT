@@ -55,7 +55,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int k;
     cin >> k;
     int m = n - 1;
@@ -63,5 +65,7 @@ int main() {
         k %= m;
         rotate(a.begin() + 1, a.end() - k, a.end());
     }
-    for (int x : a) cout << x << " ";
+    for (int x : a) {
+        cout << x << " ";
+    }
 }
