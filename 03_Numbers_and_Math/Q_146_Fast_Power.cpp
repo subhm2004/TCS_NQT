@@ -45,9 +45,13 @@ int main() {
     long long b, e, r = 1;
     cin >> b >> e;
     while (e) {
-        if (e & 1) r *= b;
+        if (e & 1) {
+            r *= b;
+        }
         e >>= 1;
-        if (e) b *= b;
+        if (e) {
+            b *= b;
+        }
     }
     cout << r << "\n";
 }
