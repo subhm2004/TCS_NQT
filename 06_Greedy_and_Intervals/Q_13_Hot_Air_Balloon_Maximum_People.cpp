@@ -60,7 +60,9 @@ int maxPeople(vector<long long> w, long long x) {
     sort(w.begin(), w.end());
     int count = 0;
     for (long long v : w) {
-        if (v > x) break;                              // aage wale aur bhaari
+        if (v > x) {
+            break;                              // aage wale aur bhaari
+        }
         x -= v;
         count++;
     }
@@ -72,7 +74,9 @@ int main() {
     long long x;
     cin >> n >> x;
     vector<long long> w(n);
-    for (auto &v : w) cin >> v;
+    for (auto &v : w) {
+        cin >> v;
+    }
     cout << maxPeople(w, x) << "\n";
     return 0;
 }
