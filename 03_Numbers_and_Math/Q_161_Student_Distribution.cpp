@@ -71,7 +71,9 @@ long long power(long long b, long long e) {
     long long r = 1;
     b %= MOD;
     for (; e; e >>= 1) {
-        if (e & 1) r = r * b % MOD;
+        if (e & 1) {
+            r = r * b % MOD;
+        }
         b = b * b % MOD;
     }
     return r;
@@ -80,7 +82,9 @@ long long power(long long b, long long e) {
 int main() {
     const int M = 1000001;
     vector<long long> f(M + 1, 1);                     // f[i] = i! % MOD
-    for (int i = 1; i <= M; i++) f[i] = f[i - 1] * i % MOD;
+    for (int i = 1; i <= M; i++) {
+        f[i] = f[i - 1] * i % MOD;
+    }
     int t;
     cin >> t;
     while (t--) {
