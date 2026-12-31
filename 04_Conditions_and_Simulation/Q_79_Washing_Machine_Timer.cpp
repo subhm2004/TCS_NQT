@@ -47,15 +47,16 @@ using namespace std;
 int main() {
     int w;
     cin >> w;
-    if (w < 0)
+    if (w < 0) {
         cout << "INVALID INPUT\n";
-    else if (w > 7000)
+    } else if (w > 7000) {
         cout << "OVERLOADED\n";
-    else
+    } else {
         cout << "Time Estimated: "
              << (w == 0      ? 0
                  : w <= 2000 ? 25
                  : w <= 4000 ? 35
                              : 45)
              << " minutes\n";
+    }
 }
