@@ -53,6 +53,8 @@ using namespace std;
 int main() {
     long long n, k, r = 0;
     cin >> n >> k;
-    for (; n; n /= 10) r = r * 10 + n % 10;
+    for (; n; n /= 10) {
+        r = r * 10 + n % 10;
+    }
     cout << r << "\n" << (r % k == 0 ? "Approved" : "Pending") << "\n";
 }
