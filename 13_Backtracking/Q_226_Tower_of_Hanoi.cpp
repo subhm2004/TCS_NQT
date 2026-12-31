@@ -69,7 +69,9 @@ using namespace std;
 //   1) n == 0 -> return
 //   2) hanoi(n-1, from, via), print, hanoi(n-1, via, to)
 void hanoi(int n, char from, char to, char via) {
-    if (n == 0) return;
+    if (n == 0) {
+        return;
+    }
     hanoi(n - 1, from, via, to);
     cout << from << "->" << to << "\n";
     hanoi(n - 1, via, to, from);
