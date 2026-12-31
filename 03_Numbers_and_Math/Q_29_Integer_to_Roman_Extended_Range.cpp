@@ -58,10 +58,11 @@ int main() {
                                    {5, "V"},    {4, "IV"},   {1, "I"}};
     // paper me bade symbols diye hon to is table me upar jod do
     string out;
-    for (auto &[v, s] : r)
+    for (auto &[v, s] : r) {
         while (n >= v) {
             out += s;
             n -= v;
         }
+    }
     cout << out << "\n";
 }
