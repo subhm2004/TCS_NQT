@@ -74,10 +74,14 @@ int main() {
     vector<string> kids;
     if (yes[0] == 'Y' && getline(cin, line)) {
         stringstream ss(line);
-        while (getline(ss, name, ',')) kids.push_back(name);   // comma par todo
+        while (getline(ss, name, ',')) {
+            kids.push_back(name);   // comma par todo
+        }
     }
     cout << "TOTAL MEMBERS:" << kids.size() + 1 << "\nCOMISSION DETAILS\n"
          << parent << ": " << (kids.empty() ? 250 : 500 * kids.size()) << " INR\n";
-    for (auto &k : kids) cout << k << ": 250 INR\n";
+    for (auto &k : kids) {
+        cout << k << ": 250 INR\n";
+    }
     return 0;
 }
