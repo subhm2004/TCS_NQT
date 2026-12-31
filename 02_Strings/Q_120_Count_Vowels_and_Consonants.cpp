@@ -48,12 +48,14 @@ int main() {
     string s;
     getline(cin, s);
     int v = 0, c = 0;
-    for (unsigned char x : s)
+    for (unsigned char x : s) {
         if (isalpha(x)) {
-            if (string("aeiou").find(tolower(x)) != string::npos)
+            if (string("aeiou").find(tolower(x)) != string::npos) {
                 v++;
-            else
+            } else {
                 c++;
+            }
         }
+    }
     cout << "V:" << v << " C:" << c << "\n";
 }
