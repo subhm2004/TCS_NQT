@@ -53,7 +53,9 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    for (int &x : a) cin >> x;
+    for (int &x : a) {
+        cin >> x;
+    }
     int t, ans = -1;
     cin >> t;
     int lo = 0, hi = n - 1;
@@ -63,10 +65,11 @@ int main() {
             ans = mid;
             break;
         }
-        if (a[mid] < t)
+        if (a[mid] < t) {
             lo = mid + 1;
-        else
+        } else {
             hi = mid - 1;
+        }
     }
     cout << ans << "\n";
 }
