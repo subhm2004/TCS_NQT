@@ -51,10 +51,15 @@ int main() {
     int n;
     cin >> n;
     vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    for (auto &x : a) {
+        cin >> x;
+    }
     long long sum = accumulate(a.begin(), a.end(), 0LL);
     int count = 0;
-    for (long long x : a)
-        if (x * n > sum) count++;
+    for (long long x : a) {
+        if (x * n > sum) {
+            count++;
+        }
+    }
     cout << count << "\n";
 }
