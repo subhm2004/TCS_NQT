@@ -63,13 +63,17 @@ using namespace std;
 
 // ── add: position i par x jodo ──────────────────────────────────────────────
 void add(vector<long long> &t, int n, int i, long long x) {
-    for (; i <= n; i += i & -i) t[i] += x;
+    for (; i <= n; i += i & -i) {
+        t[i] += x;
+    }
 }
 
 // ── sum: 1 se i tak ka jod ──────────────────────────────────────────────────
 long long sum(const vector<long long> &t, int i) {
     long long s = 0;
-    for (; i > 0; i -= i & -i) s += t[i];
+    for (; i > 0; i -= i & -i) {
+        s += t[i];
+    }
     return s;
 }
 
@@ -88,8 +92,11 @@ int main() {
         string op;
         long long a, b;
         cin >> op >> a >> b;
-        if (op == "ADD") add(t, n, a, b);
-        else cout << sum(t, b) - sum(t, a - 1) << "\n";
+        if (op == "ADD") {
+            add(t, n, a, b);
+        } else {
+            cout << sum(t, b) - sum(t, a - 1) << "\n";
+        }
     }
     return 0;
 }
