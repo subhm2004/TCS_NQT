@@ -58,7 +58,7 @@ using namespace std;
 //   3) Asli range [l+1, r-1], length r - l - 1 — best update
 string longestPalindrome(const string &s) {
     int n = s.size(), st = 0, len = 0;
-    for (int c = 0; c < n; c++)
+    for (int c = 0; c < n; c++) {
         for (int e = 0; e < 2; e++) {                  // e = 0 odd, e = 1 even
             int l = c, r = c + e;
             while (l >= 0 && r < n && s[l] == s[r]) {
@@ -70,6 +70,7 @@ string longestPalindrome(const string &s) {
                 st = l + 1;
             }
         }
+    }
     return s.substr(st, len);
 }
 
