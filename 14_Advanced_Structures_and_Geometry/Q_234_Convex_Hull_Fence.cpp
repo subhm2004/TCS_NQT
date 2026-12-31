@@ -81,7 +81,9 @@ long long cross(pair<long long, long long> o, pair<long long, long long> a, pair
 //   4) Har chain ka last point agli chain ka pehla hai — pop_back
 vector<pair<long long, long long>> convexHull(vector<pair<long long, long long>> p) {
     sort(p.begin(), p.end(), [](auto &a, auto &b) {
-        if (a.second != b.second) return a.second < b.second;   // pehle y chhota
+        if (a.second != b.second) {
+            return a.second < b.second;   // pehle y chhota
+        }
         return a.first < b.first;                               // phir x chhota
     });
     p.erase(unique(p.begin(), p.end()), p.end());
@@ -90,8 +92,9 @@ vector<pair<long long, long long>> convexHull(vector<pair<long long, long long>>
     for (int pass = 0; pass < 2; pass++) {
         size_t start = hull.size();                             // isse pehle wale pichli chain ke
         for (auto &q : p) {
-            while (hull.size() >= start + 2 && cross(hull[hull.size() - 2], hull.back(), q) <= 0)
+            while (hull.size() >= start + 2 && cross(hull[hull.size() - 2], hull.back(), q) <= 0) {
                 hull.pop_back();                                // <= 0: seedhi line wale bhi hatao
+            }
             hull.push_back(q);
         }
         hull.pop_back();                                        // ye point agli chain shuru karega
@@ -116,11 +119,14 @@ int main() {
     int n;
     cin >> n;
     vector<pair<long long, long long>> p(n);                    // (x, y)
-    for (auto &pt : p) cin >> pt.first >> pt.second;
+    for (auto &pt : p) {
+        cin >> pt.first >> pt.second;
+    }
 
     vector<pair<long long, long long>> h = convexHull(p);
-    for (size_t i = 0; i < h.size(); i++)
+    for (size_t i = 0; i < h.size(); i++) {
         cout << (i ? " " : "") << "(" << h[i].first << "," << h[i].second << ")";
+    }
     cout << "\n";
     cout << fixed << setprecision(2) << "Perimeter: " << perimeter(h) << "\n";
     return 0;
