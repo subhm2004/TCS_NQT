@@ -93,9 +93,15 @@ using namespace std;
 //   2) a[i] == b[j] -> 1 + f(i+1, j+1)
 //   3) Warna max(f(i+1, j), f(i, j+1))
 int f(int i, int j, const string &a, const string &b, vector<vector<int>> &memo) {
-    if (i == (int)a.size() || j == (int)b.size()) return 0;
-    if (memo[i][j] != -1) return memo[i][j];
-    if (a[i] == b[j]) return memo[i][j] = 1 + f(i + 1, j + 1, a, b, memo);
+    if (i == (int)a.size() || j == (int)b.size()) {
+        return 0;
+    }
+    if (memo[i][j] != -1) {
+        return memo[i][j];
+    }
+    if (a[i] == b[j]) {
+        return memo[i][j] = 1 + f(i + 1, j + 1, a, b, memo);
+    }
     return memo[i][j] = max(f(i + 1, j, a, b, memo), f(i, j + 1, a, b, memo));
 }
 
@@ -112,11 +118,15 @@ int solveME(const string &a, const string &b) {
 int solveTab(const string &a, const string &b) {
     int n = a.size(), m = b.size();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
-    for (int i = 1; i <= n; i++)
+    for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
-            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
-            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            }
         }
+    }
     return dp[n][m];
 }
 
